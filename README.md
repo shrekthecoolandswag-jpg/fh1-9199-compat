@@ -18,10 +18,10 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - The documented FH1 executable set includes `default.xex`, `XMediaFacade_default.xex`, and `SpeechFacade_default.xex`.
 - Public Forza reverse-engineering work documents Kinect/NUI, speech, XAM messaging, audio, and facade-loading paths. Their actual requirements on retail 9199 still need ordinal-by-ordinal verification.
 - Candidate shims are implemented and host-tested for no-Kinect status, XStudio polling, FH1's `0xFE / 0x2B003` XAM message, and four Xenia-matched no-voice stubs. They are not yet installed into XAM.
-- The probe inspects actual loaded XEX2 export tables and distinguishes occupied slots, zero slots, and out-of-range candidates. Its latest Xbox 360 XEX build and import-audit self-test both pass.
+- The probe inspects actual loaded XEX2 export tables and distinguishes occupied slots, zero slots, and out-of-range candidates. The resident system-module installer plugin also builds as an Xbox 360 XEX; its worker is gated off while the FH1 import manifest remains provisional.
 - `docs/FH1_IMPORT_CANDIDATES.md` records FH1-related API candidates, the source of each name/ordinal mapping, and an important disc-revision mismatch.
 - `tools/xex_import_audit.py` now extracts import ordinals from local XEX modules using `xex2ool`, with synthetic tests in CI.
-- `probe/retail9199_export_probe.c` builds successfully as a standalone Xbox 360 XEX using the pinned Xenon Forge toolchain. Latest pretest bundle: [download probe, import-audit report, and loader patch records](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47699612960/artifacts/16008427036). Probe XEX SHA-256 `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1`; loader patch fragment SHA-256 `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`. The parser self-test decoded four imports and verified all record types and IAT/thunk ordinal pairs.
+- `probe/retail9199_export_probe.c` and `plugin/fh1_compat_plugin.c` both build with the pinned Xenon Forge toolchain. Latest pretest bundle: [download probe, resident plugin, import-audit report, and loader patch records](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47703564336/artifacts/16010036742). Probe XEX SHA-256 `0ac5243046ca41f3642ec6a309f45e21d0acbe0b9865ba9e19652b4e90696997`; resident plugin SHA-256 `ff08db68caf1e70572bd417c9d52fac5676125d6473b1d90624ca7089ca1d773`. The parser self-test decoded four imports and verified all record types and IAT/thunk ordinal pairs. The plugin remains disarmed until the exact FH1 import manifest is generated.
 
 ### Not established
 
@@ -56,9 +56,9 @@ The audit and header generator read local files only; they do not upload or modi
 
 The project intentionally does not globally spoof the kernel version. See [the compatibility architecture](docs/COMPATIBILITY_ARCHITECTURE.md) for why loader-gate bypasses and missing-export shims are separate problems.
 
-## Latest probe build
+## Latest build
 
-The standalone diagnostic XEX now builds and passes its import-audit self-test: [workflow run 47698952224](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224). The artifact is `fh1-9199-compat-pretest` (ID `16008486104`); the probe XEX SHA-256 is `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`. This is a diagnostic title, not the FH1 compatibility patch.
+The [latest Xbox 360 build](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47703564336) compiles both the standalone diagnostic title and the resident system-module plugin. The artifact `fh1-9199-compat-pretest` (ID `16010036742`) includes both XEX files, the diagnostic import-audit JSON, and loader patch records. This is a build artifact, not proof of FH1 compatibility or physical-console execution.
 
 ## Runtime export probe
 
