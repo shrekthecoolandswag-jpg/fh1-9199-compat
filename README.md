@@ -8,31 +8,49 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 
 **Research prototype — not a working compatibility patch.**
 
-What is established:
+### Established
 
 - Public XeBuild 9199 patch sources contain three relevant loader patch points:
   - `0x800785E4`: media-flags check path.
   - `0x800785E8`: XEX minimum-version check.
   - `0x800791C8`: import-library version mismatch path.
 - These checks can be bypassed, but that does **not** add missing kernel or XAM exports.
-- Forza uses three relevant XEX modules: `default.xex`, `XMediaFacade_default.xex`, and `SpeechFacade_default.xex`.
+- The documented FH1 executable set includes `default.xex`, `XMediaFacade_default.xex`, and `SpeechFacade_default.xex`.
 - Public Forza reverse-engineering work documents Kinect/NUI and voice-related paths. Their actual requirements on retail 9199 still need ordinal-by-ordinal verification.
-- Generic later-build ordinal maps must not be mistaken for exact 9199 export tables.
+- `tools/xex_import_audit.py` now extracts import ordinals from local XEX modules using `xex2ool`, with synthetic tests in CI.
+- `probe/retail9199_export_probe.c` and an independent build workflow have been added to query candidate exports on a retail 9199 console.
 
-Not established yet:
+### Not established
 
-- A complete, verified import-ordinal manifest for the exact game files on the user's disc.
+- A complete import manifest from the exact game files on the user's disc.
 - Complete retail-9199 kernel and XAM export inventories.
-- A runtime probe tested on retail 9199.
+- A successful run of the runtime probe on physical retail 9199.
 - Correct implementations for any missing APIs.
-- A successful launch or gameplay test on retail 9199.
+- A successful FH1 launch or gameplay test on retail 9199.
 
 ## Repository layout
 
-- `patches/9199/`: source fragment for the known loader-check patch points.
-- `tools/`: local-only XEX metadata/import analysis tools.
-- `docs/`: evidence ledger, architecture, and test plan.
-- `.github/workflows/`: independent CI/build checks.
+- `patches/9199/`: source fragment for known loader-check patch points.
+- `tools/`: local-only XEX metadata and import analysis tools.
+- `probe/`: read-only runtime export-presence probe.
+- `docs/`: evidence ledger, import-audit method, runtime-probe notes, implementation plan, and test matrix.
+- `.github/workflows/`: independent CI and probe-build workflows.
+
+## Local import audit
+
+Install `xex2ool` (from the acceleration project), then run:
+
+```sh
+python3 tools/xex_import_audit.py \
+  default.xex XMediaFacade_default.xex SpeechFacade_default.xex \
+  --output fh1-imports.json
+```
+
+The script reads local files only. It does not upload or modify them. See [the audit method](docs/IMPORT_AUDIT.md).
+
+## Runtime export probe
+
+The [probe build workflow](.github/workflows/build-probe.yml) produces a standalone title XEX. Its candidate ordinal list is explicitly provisional and must not be mistaken for the game's verified import manifest. See [runtime probe notes](docs/RUNTIME_PROBE.md).
 
 ## Safety and scope
 
@@ -40,15 +58,4 @@ The analysis tools are read-only and operate on files locally. They do not uploa
 
 No game binary is included. No title update is required for the initial research path.
 
-## Build status
-
-The initial repository commit contains research documentation and source fragments only. A passing CI job will mean the repository's static checks passed; it will not mean the game is compatible.
-
-## Sources
-
-- [XeBuild 9199 kernel patches](https://github.com/cOzInABox/XeBuild/blob/main/patches/9199/patches_kernel_9199.S)
-- [Xbox 360 XeBuild patch collection — 9199](https://github.com/mitchellwaite/xbox360_xebuild_patches/tree/main/src/KHV/9199)
-- [Forza Horizon 1 ReImagined](https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined)
-- [Pinyon Shift Forza research](https://github.com/arcanite24/pinyon-shift)
-- [xex2ool / acceleration](https://github.com/landaire/acceleration)
-- [Xenon Forge XEX format documentation](https://github.com/landaire/xenon-forge)
+A passing CI job means static or synthetic tests passed; it does not mean the game is compatible.
