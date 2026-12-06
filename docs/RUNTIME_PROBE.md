@@ -16,9 +16,11 @@ For each module it:
   outside the export-table range;
 - cross-checks each occupied candidate against `XexGetProcedureAddress`.
 
-It also runs the candidate shim self-tests and the synthetic export-slot
-overlay self-test. All tests operate on local data; the probe does not patch
-the live kernel or XAM modules, change NAND, or modify game files.
+It also checks kernel ordinals `0x00C4` and `0x00C7` as infrastructure
+candidates for querying/changing page protection, and runs the candidate shim
+self-tests plus the synthetic export-slot overlay self-test. All tests operate
+on local data; the probe does not patch the live kernel or XAM modules, change
+NAND, or modify game files.
 
 Results are displayed through XAM notifications and emitted through
 `DbgPrint` for environments that capture kernel debug output.
