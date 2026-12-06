@@ -48,6 +48,10 @@ A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 
 
 A standalone runtime probe has been added. It queries candidate ordinals in the live `xboxkrnl.exe` and `xam.xex` modules using `XexGetProcedureAddress`, and reports results through XAM notifications. Its candidate list is provisional and is not the game's import list.
 
+## Version-spoof decision
+
+The project will not globally report 17559 on a real 9199 kernel. A reported version does not add exports, and public 9199-target plugin code demonstrates that plugins may select different hard-coded addresses for 9199 versus 17559. The chosen design preserves the actual kernel version and targets the XEX loader gates plus only verified missing APIs. See [COMPATIBILITY_ARCHITECTURE.md](COMPATIBILITY_ARCHITECTURE.md).
+
 ## Unverified / open questions
 
 - Exact import ordinals for all three XEX files from the user's disc revision.
