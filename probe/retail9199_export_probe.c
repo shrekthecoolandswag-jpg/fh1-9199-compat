@@ -115,8 +115,11 @@ static void test_write_be32(u8 *p, u32 value)
 }
 static int run_export_overlay_selftest(void)
 {
-    u8 table[0x38] = {0};
+    u8 table[0x38];
+    volatile u8 *zero_table = table;
     u32 previous = 0xFFFFFFFF;
+    for (unsigned int i = 0; i < sizeof(table); ++i)
+        zero_table[i] = 0;
     test_write_be32(table + 0x00, 0x48000000);
     test_write_be32(table + 0x04, 0x00485645);
     test_write_be32(table + 0x08, 0x48000000);
