@@ -12,6 +12,8 @@ on:
       - "tests/test_xex_export_overlay.c"
       - "tests/test_fh1_shims.c"
       - "tools/xex_import_audit.py"
+      - "tools/generate_probe_imports.py"
+      - "tests/test_generate_probe_imports.py"
       - "tools/build_loader_patch_records.py"
       - "tests/test_xex_import_audit.py"
       - ".github/workflows/build-probe.yml"
@@ -41,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p xenon-forge-template/title xenon-forge-template/shims
-          cp probe/retail9199_export_probe.c probe/fh1_import_candidates.h xenon-forge-template/title/retail9199_export_probe.c
+          cp probe/retail9199_export_probe.c probe/fh1_import_candidates.h xenon-forge-template/title/
           cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h xenon-forge-template/shims/
           cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h xenon-forge-template/title/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
