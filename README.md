@@ -21,7 +21,7 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - The probe inspects actual loaded XEX2 export tables and distinguishes occupied slots, zero slots, and out-of-range candidates. The resident system-module installer plugin also builds as an Xbox 360 XEX; its worker is gated off while the FH1 import manifest remains provisional.
 - `docs/FH1_IMPORT_CANDIDATES.md` records FH1-related API candidates, the source of each name/ordinal mapping, and an important disc-revision mismatch.
 - `tools/xex_import_audit.py` now extracts import ordinals from local XEX modules using `xex2ool`, with synthetic tests in CI.
-- `probe/retail9199_export_probe.c` and `plugin/fh1_compat_plugin.c` both build with the pinned Xenon Forge toolchain. Latest pretest bundle: [download probe, resident plugin, import-audit report, and loader patch records](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47703564336/artifacts/16010036742). Probe XEX SHA-256 `0ac5243046ca41f3642ec6a309f45e21d0acbe0b9865ba9e19652b4e90696997`; resident plugin SHA-256 `ff08db68caf1e70572bd417c9d52fac5676125d6473b1d90624ca7089ca1d773`. The parser self-test decoded four imports and verified all record types and IAT/thunk ordinal pairs. The plugin remains disarmed until the exact FH1 import manifest is generated.
+- `probe/retail9199_export_probe.c` and `plugin/fh1_compat_plugin.c` both build with the pinned Xenon Forge toolchain. Latest pretest bundle: [download probe, resident plugin, both import-audit reports, and loader patch records](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47704090200/artifacts/16010651178). Probe XEX SHA-256 `0ac5243046ca41f3642ec6a309f45e21d0acbe0b9865ba9e19652b4e90696997`; resident plugin SHA-256 `ff08db68caf1e70572bd417c9d52fac5676125d6473b1d90624ca7089ca1d773`. The parser self-test decoded four imports and verified all record types and IAT/thunk ordinal pairs. The plugin remains disarmed until the exact FH1 import manifest is generated.
 
 ### Not established
 
@@ -58,7 +58,7 @@ The project intentionally does not globally spoof the kernel version. See [the c
 
 ## Latest build
 
-The [latest Xbox 360 build](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47703564336) compiles both the standalone diagnostic title and the resident system-module plugin. The artifact `fh1-9199-compat-pretest` (ID `16010036742`) includes both XEX files, the diagnostic import-audit JSON, and loader patch records. This is a build artifact, not proof of FH1 compatibility or physical-console execution.
+The [latest Xbox 360 build](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47704090200) compiles both the standalone diagnostic title and the resident system-module plugin. CI also audits the plugin's XEX import records and verifies its system load address. The artifact `fh1-9199-compat-pretest` (ID `16010651178`) includes both XEX files, both import-audit JSON reports, and loader patch records. This is a build artifact, not proof of FH1 compatibility or physical-console execution.
 
 ## Runtime export probe
 
