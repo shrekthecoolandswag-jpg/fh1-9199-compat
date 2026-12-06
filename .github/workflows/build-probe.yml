@@ -69,7 +69,7 @@ jobs:
           set -euo pipefail
           cargo install --git https://github.com/landaire/acceleration \
             --rev b4ea28a4e323ed567feee365c1a1e76d982e4a03 \
-            --package xex2ool --locked
+            xex2ool --locked
           python3 tools/xex_import_audit.py out/fh1_9199_export_probe.xex \
             --output out/probe-import-audit.json
           python3 - <<'PY'
