@@ -10,58 +10,60 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    env:
-      CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-      OXC_ROOT: /opt/openxechain
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout FH1 compatibility project
+        uses: actions/checkout@v4
 
-      - name: Install build dependencies
+      - name: Checkout pinned Xenon Forge project template
+        uses: actions/checkout@v4
+        with:
+          repository: landaire/xenon-forge-template
+          ref: 35d597aab20725b907bcd06ea32359025ec84f87
+          path: xenon-forge-template
+
+      - name: Install host build prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld cmake ninja-build gawk python3-yaml
+          sudo apt-get install -y build-essential clang cmake git curl python3
 
-      - name: Restore OpenXeChain sysroot cache
-        id: cache-oxc
-        uses: actions/cache/restore@v4
-        with:
-          path: /opt/openxechain/sysroot
-          key: oxc-sysroot-v2
-
-      - name: Build OpenXeChain toolchain
-        if: steps.cache-oxc.outputs.cache-hit != 'true'
-        run: |
-          sudo mkdir -p /opt/openxechain
-          sudo chown -R "$USER:$USER" /opt/openxechain
-          git config --global url."https://github.com/".insteadOf git@github.com:
-          git clone --recursive https://github.com/OpenXeChain/buildscript.git /opt/openxechain/src
-          git clone https://github.com/Jacckii/Xbox360-Series-Controllers-Bridge.git /tmp/bridge
-          OXC_ROOT=/opt/openxechain PARALLEL="$(nproc)" bash /tmp/bridge/toolchain/build-on-pi.sh || {
-            tail -n 100 /opt/openxechain/src/build/build.log
-            exit 1
-          }
-
-      - name: Save OpenXeChain sysroot cache
-        if: always() && steps.cache-oxc.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: /opt/openxechain/sysroot
-          key: oxc-sysroot-v2
-
-      - name: Build probe title
+      - name: Prepare standalone probe title
         run: |
           set -euo pipefail
-          TC=/opt/openxechain/sysroot
-          mkdir -p out
-          "$TC/bin/clang" -O2 -Wall -Wextra -msoft-float -fno-zero-initialized-in-bss \
-            probe/retail9199_export_probe.c -o out/fh1_9199_export_probe.exe
-          "$TC/bin/synthxex" -i out/fh1_9199_export_probe.exe \
-            -o out/fh1_9199_export_probe.xex -t title
-          test -s out/fh1_9199_export_probe.xex
-          ls -l out/fh1_9199_export_probe.xex
+          mkdir -p xenon-forge-template/title
+          cp probe/retail9199_export_probe.c xenon-forge-template/title/retail9199_export_probe.c
+          cat > xenon-forge-template/title/BUCK <<'EOF'
+          load("@xbox360//buck:xex.bzl", "xbox360_c_title")
 
-      - name: Upload probe artifact
+          xbox360_c_title(
+              name = "fh1-9199-export-probe",
+              srcs = ["retail9199_export_probe.c"],
+              deps = ["@xbox360//src/sdk:crt"],
+              manifest = "xex.toml",
+          )
+          EOF
+          cat > xenon-forge-template/title/xex.toml <<'EOF'
+          title_id = 0x46583931
+          version = "1.0.0.0"
+          EOF
+
+      - name: Bootstrap pinned Buck2
+        working-directory: xenon-forge-template
+        run: ./bootstrap.sh
+
+      - name: Build standalone Xbox 360 title
+        working-directory: xenon-forge-template
+        run: |
+          set -euo pipefail
+          ./bin/buck2 build //title:fh1-9199-export-probe --show-output
+          ./bin/buck2 build //title:fh1-9199-export-probe --out ../out/fh1_9199_export_probe.xex
+          test -s ../out/fh1_9199_export_probe.xex
+          file ../out/fh1_9199_export_probe.xex
+          sha256sum ../out/fh1_9199_export_probe.xex
+
+      - name: Upload standalone probe XEX
         uses: actions/upload-artifact@v4
         with:
           name: fh1-9199-export-probe
           path: out/fh1_9199_export_probe.xex
+          if-no-files-found: error
