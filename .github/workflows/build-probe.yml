@@ -5,6 +5,7 @@ on:
     paths:
       - "probe/**"
       - "tools/xex_import_audit.py"
+      - "tools/build_loader_patch_records.py"
       - "tests/test_xex_import_audit.py"
       - ".github/workflows/build-probe.yml"
   workflow_dispatch:
@@ -85,11 +86,19 @@ jobs:
           print("Probe import audit self-test passed:", module["import_count"], "imports")
           PY
 
-      - name: Upload standalone probe and parser report
+      - name: Generate XeBuild loader patch-table fragment
+        run: |
+          set -euo pipefail
+          python3 tools/build_loader_patch_records.py -o out/fh1_9199_patch_records.bin
+          test "$(stat -c %s out/fh1_9199_patch_records.bin)" = "48"
+          sha256sum out/fh1_9199_patch_records.bin
+
+      - name: Upload probe, audit report, and loader patch fragment
         uses: actions/upload-artifact@v4
         with:
-          name: fh1-9199-export-probe
+          name: fh1-9199-compat-pretest
           path: |
             out/fh1_9199_export_probe.xex
             out/probe-import-audit.json
+            out/fh1_9199_patch_records.bin
           if-no-files-found: error
