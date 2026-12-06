@@ -16,7 +16,7 @@ from generate_probe_imports import collect_imports
 
 SUMMARY_RE = re.compile(
     r"^(KRNL(?: support)?|XAM(?: support)?) "
-    r"b=(0x[0-9A-Fa-f]+) n=(0x[0-9A-Fa-f]+) "
+    r"b=(0x[0-9A-Fa-f]+) n=(0x[0-9A-Fa-f]+) q=(0x[0-9A-Fa-f]+) "
     r"p=(0x[0-9A-Fa-f]+) z=(0x[0-9A-Fa-f]+) "
     r"range=(0x[0-9A-Fa-f]+) mismatch=(0x[0-9A-Fa-f]+)$"
 )
@@ -58,10 +58,11 @@ def parse_probe_output(text: str) -> dict[str, Any]:
             summaries[label] = {
                 "base": int(match.group(2), 16),
                 "count": int(match.group(3), 16),
-                "present": int(match.group(4), 16),
-                "empty": int(match.group(5), 16),
-                "out_of_range": int(match.group(6), 16),
-                "resolver_mismatch": int(match.group(7), 16),
+                "requested": int(match.group(4), 16),
+                "present": int(match.group(5), 16),
+                "empty": int(match.group(6), 16),
+                "out_of_range": int(match.group(7), 16),
+                "resolver_mismatch": int(match.group(8), 16),
             }
             continue
         match = MISSING_RE.match(line)
@@ -120,6 +121,16 @@ def build_plan(report: dict[str, Any], probe_text: str) -> dict[str, Any]:
 
     if "KRNL" not in probe["summaries"] or "XAM" not in probe["summaries"]:
         raise ValueError("probe output is missing the KRNL or XAM summary")
+    if probe["summaries"]["KRNL"]["requested"] != len(kernel):
+        raise ValueError("KRNL probe output does not cover the exact import manifest")
+    if probe["summaries"]["XAM"]["requested"] != len(xam):
+        raise ValueError("XAM probe output does not cover the exact import manifest")
+    for label in ("KRNL", "XAM"):
+        summary = probe["summaries"][label]
+        reported_missing = len(probe["missing"].get(label, []))
+        expected_missing = summary["empty"] + summary["out_of_range"]
+        if reported_missing != expected_missing:
+            raise ValueError(f"{label} missing-ordinal output is incomplete")
 
     imports: list[dict[str, Any]] = []
     uncovered: list[dict[str, Any]] = []
