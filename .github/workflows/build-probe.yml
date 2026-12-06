@@ -53,7 +53,7 @@ jobs:
               name = "fh1_xam_shims",
               visibility = ["PUBLIC"],
               srcs = ["fh1_xam_shims.c", "fh1_xex_export_overlay.c"],
-              private_headers = ["fh1_xam_shims.h"],
+              private_headers = ["fh1_xam_shims.h", "fh1_xex_export_overlay.h"],
               compiler_flags = ["-Wall", "-Wextra", "-Werror"],
           )
           EOF
