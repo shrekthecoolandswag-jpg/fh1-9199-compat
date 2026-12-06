@@ -32,7 +32,7 @@ Classify as present, absent, unresolved, or not applicable. Do not mark an impor
 
 ## Phase 4 — loader architecture
 
-Determine whether 9199 resolves imports through export table bounds and whether a compatibility export can be exposed before game import binding. Preserve module identity and version semantics unless exact loader analysis proves a safe alternative.
+Determine the exact 9199 internal import-binding path and whether a compatibility export can be exposed before game import binding. Do not assume a detour on the public `XexGetProcedureAddress` export intercepts the loader. Preserve module identity and the real kernel version; do not globally spoof 17559. See [the compatibility architecture](COMPATIBILITY_ARCHITECTURE.md).
 
 A post-load IAT patch is insufficient if the stock loader rejects the module before entry point execution.
 
