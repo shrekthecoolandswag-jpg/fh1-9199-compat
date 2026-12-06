@@ -26,7 +26,44 @@ static void make_table(uint8_t *table, size_t size) {
     put32(table + 0x2C, 0x00001000); /* existing export */
 }
 
+
+static void test_xex_header_locator(void) {
+    uint8_t header[0x240] = {0};
+    uint32_t table_va = 0;
+
+    put32(header + 0x00, 0x58455832); /* XEX2 */
+    put32(header + 0x08, 0x00000180); /* optional-header region */
+    put32(header + 0x10, 0x00000040); /* security-info offset */
+    put32(header + 0x40, 0x00000184); /* security-info size */
+    put32(header + 0x40 + 0x160, 0x82003000);
+    assert(FH1GetXexExportTableAddress(header, &table_va) == FH1_EXPORT_PATCH_OK);
+    assert(table_va == 0x82003000);
+
+    put32(header, 0);
+    assert(FH1GetXexExportTableAddress(header, &table_va) == FH1_EXPORT_PATCH_BAD_XEX_HEADER);
+    put32(header, 0x58455832);
+    put32(header + 0x40, 0x00000100);
+    assert(FH1GetXexExportTableAddress(header, &table_va) == FH1_EXPORT_PATCH_BAD_SECURITY_INFO);
+    put32(header + 0x40, 0x00000184);
+    put32(header + 0x40 + 0x160, 0);
+    assert(FH1GetXexExportTableAddress(header, &table_va) == FH1_EXPORT_PATCH_NO_EXPORT_TABLE);
+}
+
+static void test_export_table_info(void) {
+    uint8_t table[0x38];
+    uint32_t image_base = 0, count = 0, base = 0, empty = 0;
+    make_table(table, sizeof(table));
+    assert(FH1GetXexExportTableInfo(table, sizeof(table), &image_base,
+        &count, &base, &empty) == FH1_EXPORT_PATCH_OK);
+    assert(image_base == 0x82000000);
+    assert(count == 3 && base == 0x01F4 && empty == 2);
+    assert(FH1GetXexExportTableInfo(table, 0x30, &image_base,
+        &count, &base, &empty) == FH1_EXPORT_PATCH_TABLE_TOO_SMALL);
+}
+
 int main(void) {
+    test_xex_header_locator();
+    test_export_table_info();
     uint8_t table[0x38];
     uint32_t previous = 0xFFFFFFFF;
 
