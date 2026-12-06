@@ -145,6 +145,19 @@ class CompatibilityPlannerTests(unittest.TestCase):
         self.assertFalse(plan["all_import_slots_present_or_shimmable"])
         self.assertFalse(plan["ready_for_enabled_installer_build"])
 
+
+    def test_read_only_xam_pages_block_installer_readiness(self):
+        output = probe_output(protection="0x00000002/0x00000002")
+        plan = build_plan(import_report(), output)
+        self.assertTrue(plan["all_import_slots_present_or_shimmable"])
+        self.assertFalse(plan["installer_prerequisites_ready"])
+        self.assertFalse(plan["ready_for_enabled_installer_build"])
+
+    def test_execute_readwrite_xam_pages_allow_protection_preflight(self):
+        output = probe_output(protection="0x00000040/0x00000040")
+        plan = build_plan(import_report(), output)
+        self.assertTrue(plan["installer_prerequisites_ready"])
+
     def test_missing_page_protection_support_blocks_installer(self):
         output = probe_output(
             kernel_support=(
