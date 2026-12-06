@@ -58,18 +58,20 @@ Build and parser evidence:
 
 ## Candidate shim implementation
 
-The repository now includes `shims/fh1_xam_shims.c` and its header. The candidate
-functions cover:
-- no-Kinect NUI status initialization;
-- unanswered XStudio polling;
-- Xenia-documented voice-disabled behavior;
-- FH1's `0xFE / 0x2B003` XAM message through synchronous and overlapped XMsg
-  entry points, while forwarding unrelated messages to the original handler.
+The repository includes candidate shims for the source-verified FH1 paths:
+- `XamNuiGetDeviceStatus`: zero the 24-byte status structure and return
+  `0xC0050006` (no Kinect);
+- `XamXStudioRequest`: leave the output untouched and preserve the request value
+  in the return register;
+- XAM app `0xFE`, message `0x2B003`: return success through
+  `XMsgSystemProcessCall`, `XMsgInProcessCall`, and immediate overlapped
+  `XMsgStartIORequest[Ex]`, while forwarding unrelated messages.
 
-Host unit tests pass in CI. The current Xbox 360 probe build also compiles this
-shim library and runs a small in-title self-test. These functions are still not
-installed into the 9199 XAM export table, and the NUI return-register behavior
-remains ambiguous between the inspected references.
+The voice-device creation/microphone functions are deliberately not shimmed:
+the public evidence identifies voice paths but does not establish a safe ABI and
+return contract for those APIs. Host unit tests pass in CI, and the Xbox 360
+probe includes an in-title self-test of the implemented helpers. The helpers are
+not yet installed into the 9199 XAM export table.
 
 ## Version-spoof decision
 
@@ -78,10 +80,12 @@ The project will not globally report 17559 on a real 9199 kernel. A reported ver
 ## Unverified / open questions
 
 - Exact import ordinals for all three XEX files from the user's disc revision.
-- Exact retail 9199 `xboxkrnl.exe` export range and occupied ordinals.
-- Exact retail 9199 `xam.xex` export range and occupied ordinals.
-- Physical-console execution of the successfully built runtime probe.
-- Whether the loader permits a safe pre-resolution compatibility export layer on retail 9199.
+- Physical-console execution of the runtime probe to capture the actual 9199
+  `xboxkrnl.exe` and `xam.xex` export ranges, occupied slots, and empty slots.
+- Exact import ordinals for all three XEX files from the user's disc revision.
+- Physical-console execution of the runtime probe to capture the actual 9199
+  `xboxkrnl.exe` and `xam.xex` export ranges, occupied slots, and empty slots.
+- Whether a safe pre-resolution compatibility export layer can be installed before FH1's imports are bound. The repository has a tested helper that fills an existing empty export slot, but no resident launcher/plugin that locates and patches XAM at the required time.
 - Signatures and semantic contracts for each missing API.
 - Runtime behaviour of any proposed shim.
 - Cold launch, gameplay, save/load, audio, input, and dashboard-return behaviour.
