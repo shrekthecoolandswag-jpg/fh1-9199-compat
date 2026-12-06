@@ -11,7 +11,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-SUPPORTED_LIBRARIES = {"xboxkrnl.exe": "kernel", "xam.xex": "xam"}
+SUPPORTED_LIBRARIES = {
+    "xboxkrnl.exe": "kernel", "xboxkrnl": "kernel",
+    "xam.xex": "xam", "xam": "xam",
+}
 
 
 def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[str]]:
@@ -88,7 +91,8 @@ def render_header(kernel: list[int], xam: list[int], source_modules: list[str]) 
             + f"#define {name.upper()}_COUNT {len(values)}"
         )
 
-    module_comment = ", ".join(source_modules)
+    safe_modules = [Path(name.replace(chr(92), "/")).name.replace("*/", "* /").replace("\n", " ") for name in source_modules]
+    module_comment = ", ".join(safe_modules)
     return (
         "/* Generated from a local FH1 XEX import-audit report.\n"
         f" * Source modules: {module_comment}\n"
