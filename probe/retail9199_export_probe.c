@@ -534,13 +534,13 @@ int main(void)
     long kernel_status, xam_status;
 
     g_probe_status[1] = 1;
-    g_probe_log = fopen("Usb:\\\\fh1_9199_probe.log", "wb");
+    g_probe_log = fopen("Usb:\\fh1_9199_probe.log", "wb");
     if (!g_probe_log) {
-        DbgPrint("fh1probe: could not open Usb:\\\\fh1_9199_probe.log\\n");
+        DbgPrint("fh1probe: could not open Usb:\\fh1_9199_probe.log\\n");
         return 3;
     }
     (void)fprintf(g_probe_log, "FH1 9199 export probe log\\n");
-    (void)fprintf(g_probe_log, "Output: Usb:\\\\fh1_9199_probe.log\\n");
+    (void)fprintf(g_probe_log, "Output: Usb:\\fh1_9199_probe.log\\n");
     (void)fflush(g_probe_log);
     kernel_status = XexGetModuleHandle("xboxkrnl.exe", &kernel);
     xam_status = XexGetModuleHandle("xam.xex", &xam);
@@ -585,6 +585,6 @@ int main(void)
         }
         g_probe_log = 0;
     }
-    queue_ascii("USB LOG COMPLETE: Usb:\\\\fh1_9199_probe.log");
+    queue_ascii("USB LOG COMPLETE: Usb:\\fh1_9199_probe.log");
     return 0;
 }
