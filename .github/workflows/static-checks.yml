@@ -1,0 +1,24 @@
+name: Static checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check repository structure and patch fragment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s docs/STATUS.md
+          test -s patches/9199/fh1_loader_checks.S
+          grep -q 'KMAKEPATCH 0x800785E4' patches/9199/fh1_loader_checks.S
+          grep -q 'KMAKEPATCH 0x800785E8' patches/9199/fh1_loader_checks.S
+          grep -q 'KMAKEPATCH 0x800791C8' patches/9199/fh1_loader_checks.S
+          grep -q 'li %r3, 0' patches/9199/fh1_loader_checks.S
+          echo "Static source checks passed; this is not a console compatibility test."
