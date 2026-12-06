@@ -42,6 +42,7 @@ It does not:
 - preserve wrapper chains or synchronize concurrent callers;
 - change the export table's module ID or version;
 - change memory protection for a live system module;
+- change memory protection for a live system module;
 - install a hook before the title's imports are resolved;
 - establish that a zero slot exists for any FH1-required ordinal;
 - prove that retail 9199 uses precisely the same code path as the reference
