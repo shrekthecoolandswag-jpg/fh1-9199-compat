@@ -104,9 +104,11 @@ static void test_resident_external_target_and_below_base_rejection(void) {
 
 static void test_wrapper_targets_must_be_resident_and_aligned(void) {
     FH1_INSTALL_TARGETS targets;
-    uint32_t *addresses = (uint32_t *)&targets;
-    for (size_t i = 0; i < sizeof(targets) / sizeof(uint32_t); ++i)
-        addresses[i] = 0x91C00100u + (uint32_t)i * 4u;
+    targets = (FH1_INSTALL_TARGETS){
+        0x91C00100u, 0x91C00104u, 0x91C00108u, 0x91C0010Cu,
+        0x91C00110u, 0x91C00114u, 0x91C00118u, 0x91C0011Cu,
+        0x91C00120u, 0x91C00124u
+    };
     assert(FH1ValidateTargetsResidentInRange(
         &targets, 0x91C00000u, 0x10000u));
     targets.xam_voice_create = 0x91D00000u;
