@@ -46,7 +46,13 @@ XEX import binding depends on module export tables and ordinal resolution. A gen
 
 A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 (`UsbdIsDeviceAuthenticated`) is not publicly exported on 9199; it uses a private 9199 address instead. This illustrates why export presence must be checked per build.
 
-A standalone runtime probe has been added. It queries candidate ordinals in the live `xboxkrnl.exe` and `xam.xex` modules using `XexGetProcedureAddress`, and reports results through XAM notifications. Its candidate list is provisional and is not the game's import list.
+A standalone runtime probe has been built successfully as an Xbox 360 XEX in CI using the pinned Xenon Forge toolchain. It queries candidate ordinals in the live `xboxkrnl.exe` and `xam.xex` modules using `XexGetProcedureAddress`, and reports results through XAM notifications. Its candidate list is provisional and is not the game's import list.
+
+Build evidence:
+- Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47694134082
+- Artifact ID: `16005838690`; size: 3,681 bytes
+- XEX SHA-256: `2a35911bc6b0329eca142996363be81541e0d2a93fbcd8220b01bac671fbc2d5`
+- This is compile/package success only; no physical-console execution has occurred.
 
 ## Version-spoof decision
 
@@ -57,7 +63,7 @@ The project will not globally report 17559 on a real 9199 kernel. A reported ver
 - Exact import ordinals for all three XEX files from the user's disc revision.
 - Exact retail 9199 `xboxkrnl.exe` export range and occupied ordinals.
 - Exact retail 9199 `xam.xex` export range and occupied ordinals.
-- Successful compilation and physical-console execution of the runtime probe.
+- Physical-console execution of the successfully built runtime probe.
 - Whether the loader permits a safe pre-resolution compatibility export layer on retail 9199.
 - Signatures and semantic contracts for each missing API.
 - Runtime behaviour of any proposed shim.
