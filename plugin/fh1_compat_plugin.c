@@ -60,21 +60,6 @@ static int module_export_table(PLDR_DATA_TABLE_ENTRY module,
     return 1;
 }
 
-static int targets_resident_in_module(PLDR_DATA_TABLE_ENTRY module,
-                                      const FH1_INSTALL_TARGETS *targets) {
-    uint32_t image_base, image_end;
-    const uint32_t *addresses = (const uint32_t *)targets;
-    if (!module || !module->ImageBase || !targets) return 0;
-    image_base = (uint32_t)(uintptr_t)module->ImageBase;
-    image_end = image_base + module->SizeOfNtImage;
-    if (image_end <= image_base) return 0;
-    for (size_t i = 0; i < sizeof(*targets) / sizeof(uint32_t); ++i) {
-        if (!addresses[i] || (addresses[i] & 3u) ||
-            addresses[i] < image_base || addresses[i] >= image_end) return 0;
-    }
-    return 1;
-}
-
 static void fh1_compat_worker(void *context) {
     PLDR_DATA_TABLE_ENTRY self = (PLDR_DATA_TABLE_ENTRY)context;
     PLDR_DATA_TABLE_ENTRY kernel = NULL;
@@ -120,7 +105,9 @@ static void fh1_compat_worker(void *context) {
     g_query_protect = (FH1_MM_QUERY_PROTECT_FN)query_address;
     g_set_protect = (FH1_MM_SET_PROTECT_FN)set_address;
     FH1GetDefaultShimTargets(&targets);
-    if (!targets_resident_in_module(self, &targets)) {
+    if (!self || !FH1ValidateTargetsResidentInRange(
+            &targets, (uint32_t)(uintptr_t)self->ImageBase,
+            self->SizeOfNtImage)) {
         DbgPrint("fh1compat: wrapper targets are not resident in this module\\n");
         return;
     }
