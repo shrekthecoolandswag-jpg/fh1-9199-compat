@@ -43,7 +43,7 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
             name = library.get("name")
             if not isinstance(name, str):
                 raise ValueError(f"{module_name}: library has no name")
-            normalized = name.lower()
+            normalized = name.strip().lower()
             if normalized not in SUPPORTED_LIBRARIES:
                 raise ValueError(
                     f"{module_name}: unsupported import library {name!r}; "
