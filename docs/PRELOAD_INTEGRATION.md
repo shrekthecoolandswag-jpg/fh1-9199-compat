@@ -9,6 +9,10 @@ now contains `plugin/fh1_compat_plugin.c`, a system-module XEX entrypoint. Its
 modules, validates their export tables, resolves the page-protection support
 functions, and calls the orchestration API. The build workflow compiles this
 as a system module at `0x91c00000` with `SMALL_PAGES` and `DLL` module flags.
+The latest CI run [47704090200](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47704090200)
+builds both XEX files, parses the plugin's import records, and verifies the
+plugin's `0x91C00000` load address. Artifact `16010651178` includes the plugin
+XEX and its import-audit report.
 
 The plugin intentionally stays disarmed while `FH1_IMPORT_MANIFEST_EXACT` is
 false. It is a real resident-module entrypoint, but this is **not yet a
