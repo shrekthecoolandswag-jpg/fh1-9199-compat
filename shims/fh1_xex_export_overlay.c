@@ -107,6 +107,52 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
     return FH1_EXPORT_PATCH_OK;
 }
 
+
+FH1_EXPORT_PATCH_RESULT FH1InstallEmptyXexExportSlots(
+    void *table, size_t table_size, uint32_t module_image_base,
+    const FH1_SHIM_EXPORT *exports, size_t export_count,
+    FH1_SHIM_INSTALL_REPORT *report) {
+    uint32_t image_base = 0;
+    FH1_SHIM_INSTALL_REPORT local_report = {0, 0, 0, 0};
+    FH1_EXPORT_PATCH_RESULT result;
+
+    if (!table || !module_image_base || (export_count && !exports) ||
+        export_count > 0x10000u) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
+    }
+
+    result = FH1GetXexExportTableInfo(table, table_size, &image_base,
+                                     NULL, NULL, NULL);
+    if (result != FH1_EXPORT_PATCH_OK || image_base != module_image_base) {
+        return FH1_EXPORT_PATCH_INVALID_TABLE;
+    }
+
+    for (size_t i = 0; i < export_count; ++i) {
+        uint32_t previous = 0;
+        result = FH1PatchEmptyXexExportSlot(
+            table, table_size, exports[i].ordinal,
+            exports[i].target_address, &previous);
+        if (result == FH1_EXPORT_PATCH_OK) {
+            local_report.installed++;
+        } else if (result == FH1_EXPORT_PATCH_SLOT_OCCUPIED) {
+            local_report.already_present++;
+        } else if (result == FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE) {
+            local_report.out_of_range++;
+        } else {
+            local_report.rejected++;
+            if (report) {
+                *report = local_report;
+            }
+            return result;
+        }
+    }
+
+    if (report) {
+        *report = local_report;
+    }
+    return FH1_EXPORT_PATCH_OK;
+}
+
 FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
     void *table, size_t table_size, uint16_t ordinal,
     uint32_t target_address, uint32_t *previous_value) {
