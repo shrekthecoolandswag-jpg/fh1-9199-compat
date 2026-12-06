@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "probe/**"
+      - "tools/xex_import_audit.py"
+      - "tests/test_xex_import_audit.py"
       - ".github/workflows/build-probe.yml"
   workflow_dispatch:
 
