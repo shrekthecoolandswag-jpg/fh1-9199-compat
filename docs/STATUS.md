@@ -52,11 +52,12 @@ kernel page-protection support candidates (`MmQueryAddressProtect` and
 The candidate list is provisional and is not the game's import list.
 
 Build and parser evidence:
-- Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47696829996
-- Artifact: `fh1-9199-compat-pretest`, ID `16007122347`; ZIP size 6,362 bytes (probe XEX, JSON audit report, and loader patch records)
-- Probe XEX SHA-256: `374a69ed28a617c4d8285fbda21e913b2ea2a4f97f19c5ffa5998c15262dbbd6`
+- Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224
+- Artifact: `fh1-9199-compat-pretest`, ID `16008486104`; ZIP size 8,056 bytes (probe XEX, JSON audit report, and loader patch records)
+- Probe XEX size: 98,304 bytes
+- Probe XEX SHA-256: `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`
 - Loader patch fragment SHA-256: `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`
-- The parser self-test passed against the generated probe XEX and decoded 4 imports.
+- The parser self-test passed against the generated probe XEX and decoded 4 imports; all record types and IAT/thunk ordinal pairs validated.
 - No physical-console execution has occurred.
 
 ## Candidate shim implementation
