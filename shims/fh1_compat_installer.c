@@ -471,3 +471,36 @@ void FH1GetDefaultShimTargets(FH1_INSTALL_TARGETS *targets) {
     targets->xmsg_start_io_request_ex =
         (uint32_t)(uintptr_t)&wrapper_xmsg_start_io_request_ex;
 }
+
+FH1_INSTALL_STATUS FH1InstallBeforeImportResolution(
+    const void *kernel_table, size_t kernel_table_size,
+    void *xam_table, size_t xam_table_size,
+    const uint16_t *kernel_imports, size_t kernel_import_count,
+    const uint16_t *xam_imports, size_t xam_import_count,
+    int manifest_is_exact, const FH1_INSTALL_TARGETS *targets,
+    FH1_QUERY_ADDRESS_PROTECT query_protect,
+    FH1_SET_ADDRESS_PROTECT set_protect,
+    FH1_INSTALL_RESULT *result) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_STATUS status;
+    FH1_INSTALL_RESULT local_result;
+
+    status = FH1BuildXamShimInstallPlan(
+        kernel_table, kernel_table_size, xam_table, xam_table_size,
+        kernel_imports, kernel_import_count, xam_imports, xam_import_count,
+        manifest_is_exact, targets, &plan);
+    if (status != FH1_INSTALL_OK) {
+        if (result) {
+            for (size_t i = 0; i < sizeof(*result); ++i) {
+                ((uint8_t *)result)[i] = 0;
+            }
+            result->status = status;
+        }
+        return status;
+    }
+
+    local_result = FH1ApplyXamShimInstallPlan(
+        xam_table, xam_table_size, &plan, query_protect, set_protect);
+    if (result) *result = local_result;
+    return local_result.status;
+}
