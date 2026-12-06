@@ -50,6 +50,12 @@ The viable compatibility options, in order, are:
 A post-load IAT patch cannot solve an import failure that prevents the title
 from reaching its entry point.
 
+The repository now has a bounded XEX export-table slot writer. It validates the
+three-word export-table signature, ordinal base/count, table size, and that the
+selected slot is still zero before writing a relative target offset. It can only
+fill an already-present ordinal slot; it cannot extend the table or locate the
+export-table pointer inside a loaded XAM module. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
+
 ## Layer 3: title behaviour
 
 A resolved function can still behave incorrectly. NUI/Kinect, speech, XAM
@@ -64,6 +70,7 @@ The repository currently contains:
   for the matching XeBuild patch-table fragment;
 - a local XEX import-audit tool with synthetic tests and a generated-XEX self-test;
 - a read-only runtime export probe, with FH1-related and broader candidate ordinals;
+- a bounded export-table slot writer with host tests and a synthetic in-title self-test;
 - candidate C shims for no-device NUI/voice behaviour and FH1's XAM app message,
   with host-side unit tests and cross-compilation checks in CI;
 - evidence and test documentation.
