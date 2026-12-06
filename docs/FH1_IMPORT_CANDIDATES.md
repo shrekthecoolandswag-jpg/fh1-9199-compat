@@ -44,6 +44,7 @@ copyrighted game binaries are included here.
 | xam.xex | `XamVoiceCreate` | `0x030C` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
 | xam.xex | `XamVoiceHeadsetPresent` | `0x030D` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
 | xam.xex | `XamVoiceClose` | `0x030F` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
+| xam.xex | `XamVoiceSubmitPacket` | `0x030E` | FH1's public network tracing source identifies this voice API path | Call path documented; ordinal from Xenia table |
 | xam.xex | `XamVoiceGetMicArrayStatus` | `0x0318` | Speech facade's voice/microphone path | Public reverse-engineering evidence; ordinal from Xenia table |
 | xam.xex | `XamVoiceIsActiveProcess` | `0x0497` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
 
