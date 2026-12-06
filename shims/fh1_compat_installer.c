@@ -271,6 +271,9 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
 
     for (size_t i = 0; i < page_count; ++i) {
         set_protect(pages[i], FH1_INSTALL_PAGE_SIZE, FH1_INSTALL_PAGE_READWRITE);
+        /* Include this page in rollback even if the verification query fails:
+         * the protection call may have succeeded despite an unexpected value. */
+        ++changed_pages;
         if ((query_protect(pages[i]) & 0xFFu) != FH1_INSTALL_PAGE_READWRITE) {
             restore_pages(pages, old_protections, changed_pages,
                           query_protect, set_protect,
@@ -280,7 +283,6 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
                 FH1_INSTALL_PROTECTION_FAILED;
             return result;
         }
-        ++changed_pages;
     }
 
     g_original_xmsg_in_process_call =
