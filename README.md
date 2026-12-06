@@ -19,13 +19,13 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - Public Forza reverse-engineering work documents Kinect/NUI, speech, XAM messaging, audio, and facade-loading paths. Their actual requirements on retail 9199 still need ordinal-by-ordinal verification.
 - `docs/FH1_IMPORT_CANDIDATES.md` records FH1-related API candidates, the source of each name/ordinal mapping, and an important disc-revision mismatch.
 - `tools/xex_import_audit.py` now extracts import ordinals from local XEX modules using `xex2ool`, with synthetic tests in CI.
-- `probe/retail9199_export_probe.c` and an independent build workflow have been added to query candidate exports on a retail 9199 console.
+- `probe/retail9199_export_probe.c` builds successfully as a standalone Xbox 360 XEX using the pinned Xenon Forge toolchain. Latest artifact: [FH1 export probe build](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47694134082), SHA-256 `2a35911bc6b0329eca142996363be81541e0d2a93fbcd8220b01bac671fbc2d5`.
 
 ### Not established
 
 - A complete import manifest from the exact game files on the user's disc.
 - Complete retail-9199 kernel and XAM export inventories.
-- A successful run of the runtime probe on physical retail 9199.
+- A successful run of the built runtime probe on physical retail 9199.
 - Correct implementations for any missing APIs.
 - A successful FH1 launch or gameplay test on retail 9199.
 
@@ -55,7 +55,7 @@ The project intentionally does not globally spoof the kernel version. See [the c
 
 ## Runtime export probe
 
-The [probe build workflow](.github/workflows/build-probe.yml) produces a standalone title XEX. Its candidate ordinal list is explicitly provisional and must not be mistaken for the game's verified import manifest. See [runtime probe notes](docs/RUNTIME_PROBE.md).
+The [probe build workflow](.github/workflows/build-probe.yml) now produces a standalone title XEX successfully. Its candidate ordinal list is explicitly provisional and must not be mistaken for the game's verified import manifest. See [runtime probe notes](docs/RUNTIME_PROBE.md).
 
 ## Safety and scope
 
