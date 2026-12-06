@@ -28,6 +28,32 @@ uint32_t FH1Shim_XamXStudioRequest(uint32_t request, void *output) {
     return request;
 }
 
+
+uint32_t FH1Shim_XamVoiceIsActiveProcess(void) {
+    /* Xenia's no-voice implementation short-circuits voice initialization. */
+    return 0;
+}
+
+uint32_t FH1Shim_XamVoiceCreate(uint32_t unknown0, uint32_t unknown1,
+                                void **voice_out) {
+    (void)unknown0;
+    (void)unknown1;
+    if (voice_out) {
+        *voice_out = 0;
+    }
+    return FH1_ERROR_ACCESS_DENIED;
+}
+
+uint32_t FH1Shim_XamVoiceClose(void *voice) {
+    (void)voice;
+    return 0;
+}
+
+uint32_t FH1Shim_XamVoiceHeadsetPresent(void *voice) {
+    (void)voice;
+    return 0;
+}
+
 uint32_t FH1Shim_XMsgSystemProcessCall(
     FH1_XMsgSystemProcessCallFn original,
     uint32_t app, uint32_t message, void *buffer, uint32_t size) {
