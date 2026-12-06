@@ -82,9 +82,6 @@ The project will not globally report 17559 on a real 9199 kernel. A reported ver
 - Exact import ordinals for all three XEX files from the user's disc revision.
 - Physical-console execution of the runtime probe to capture the actual 9199
   `xboxkrnl.exe` and `xam.xex` export ranges, occupied slots, and empty slots.
-- Exact import ordinals for all three XEX files from the user's disc revision.
-- Physical-console execution of the runtime probe to capture the actual 9199
-  `xboxkrnl.exe` and `xam.xex` export ranges, occupied slots, and empty slots.
 - Whether a safe pre-resolution compatibility export layer can be installed before FH1's imports are bound. The repository has a tested helper that fills an existing empty export slot, but no resident launcher/plugin that locates and patches XAM at the required time.
 - Signatures and semantic contracts for each missing API.
 - Runtime behaviour of any proposed shim.
