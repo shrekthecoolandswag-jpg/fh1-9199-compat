@@ -33,9 +33,11 @@ For each imported ordinal, record:
 
 Classify as present, absent, unresolved, or not applicable. Do not mark an import absent merely because a later-build map labels it as a new API.
 
-## Phase 4 — loader architecture
+## Phase 4 — pre-import integration
 
-Determine the exact 9199 internal import-binding path and whether a compatibility export can be exposed before game import binding. Do not assume a detour on the public `XexGetProcedureAddress` export intercepts the loader. Preserve module identity and the real kernel version; do not globally spoof 17559. See [the compatibility architecture](COMPATIBILITY_ARCHITECTURE.md).
+A resident system-module entrypoint now exists at `plugin/fh1_compat_plugin.c`. Its `DllMain` starts a system worker; the worker locates the loaded kernel and XAM modules, validates their export tables, resolves the page-protection support APIs, obtains resident wrapper addresses, and calls `FH1InstallBeforeImportResolution`. CI builds the plugin XEX at `0x91c00000` and audits its imports and load address.
+
+The plugin remains deliberately disarmed while `FH1_IMPORT_MANIFEST_EXACT` is false. It still needs a boot-time system-plugin loader configuration and physical-console proof that it loads and completes before FH1 import binding. A detour on public `XexGetProcedureAddress` is not presumed to intercept internal loader binding; the design instead pre-populates XAM export slots before launching the title. Preserve module identity and the real kernel version; do not globally spoof 17559. See [the compatibility architecture](COMPATIBILITY_ARCHITECTURE.md) and [pre-import integration contract](PRELOAD_INTEGRATION.md).
 
 A post-load IAT patch is insufficient if the stock loader rejects the module before entry point execution.
 
