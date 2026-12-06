@@ -8,7 +8,6 @@
 
 #define KERNEL_BASE 0x82000000u
 #define XAM_BASE 0x90000000u
-#define XAM_END 0x90100000u
 #define KERNEL_FIRST 0x00C4u
 #define XAM_FIRST 0x01F4u
 #define XAM_COUNT (0x03EFu - XAM_FIRST + 1u)
@@ -75,7 +74,6 @@ static FH1_INSTALL_STATUS build_plan(FH1_INSTALL_PLAN *plan,
     FH1_INSTALL_TARGETS targets;
     memset(&targets, 0, sizeof(targets));
     targets.xmsg_in_process_call = target;
-    targets.xam_image_end = XAM_END;
     return FH1BuildXamShimInstallPlan(
         kernel_table, sizeof(kernel_table), xam_table, sizeof(xam_table),
         NULL, 0, xam_imports, 1, exact, &targets, plan);
