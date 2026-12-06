@@ -31,6 +31,8 @@ SUPPORTED_XAM_SHIMS = {
     0x030D: "XamVoiceHeadsetPresent",
     0x030F: "XamVoiceClose",
 }
+WRITABLE_PAGE_PROTECTIONS = {0x04, 0x08, 0x40, 0x80}
+
 XMSG_WRAPPERS = {
     0x01F4: "XMsgInProcessCall",
     0x01F6: "XMsgSystemProcessCall",
@@ -160,7 +162,8 @@ def build_plan(report: dict[str, Any], probe_text: str) -> dict[str, Any]:
         and 0x00C7 not in kernel_support_missing
         and kernel_support.get("present", 0) == 2
         and bool(probe["xam_page_protection"])
-        and all(probe["xam_page_protection"])
+        and all(value in WRITABLE_PAGE_PROTECTIONS
+                for value in probe["xam_page_protection"])
     )
     overlapped_ready = (
         xam_support.get("count", 0) > 0
