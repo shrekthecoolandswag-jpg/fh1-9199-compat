@@ -53,8 +53,9 @@ from reaching its entry point.
 The repository now has XEX2 export-table inspection helpers and a bounded slot
 writer. Given a loaded XEX header base, they locate the export-table pointer in
 security info, validate the table signature and ordinal bounds, and can fill an
-existing zero slot with a relative target offset. They do not locate the XEX
-header base from a module entry, extend the table, change memory protection, or
+existing zero slot with a relative target offset. They do not install themselves: the caller must locate the XEX header base,
+provide a writable table, handle memory protection, preserve wrapper chains,
+and run before the importing title is loaded. They cannot extend the table or
 install a pre-import loader hook. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
 
 ## Layer 3: title behaviour
