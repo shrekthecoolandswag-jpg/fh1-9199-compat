@@ -163,11 +163,11 @@ def build_plan(report: dict[str, Any], probe_text: str) -> dict[str, Any]:
         and all(probe["xam_page_protection"])
     )
     overlapped_ready = (
-        xam_support.get("count", 0) > 0
+        xam_support.get("count", 0) == 2
         and xam_support.get("resolver_mismatch", 0) == 0
+        and 0x01F5 not in xam_support_missing
         and 0x03EF not in xam_support_missing
-        and xam_support.get("present", 0) == 1
-        and classify_ordinal("xam", 0x01F5, probe)[0] == "present"
+        and xam_support.get("present", 0) == 2
     )
 
     no_mismatches = all(
