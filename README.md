@@ -31,7 +31,8 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 
 ## Repository layout
 
-- `patches/9199/`: source fragment for known loader-check patch points.
+- `patches/9199/`: source fragment for known loader-check patch points; `tools/build_loader_patch_records.py` generates the matching 48-byte XeBuild patch-table fragment.
+- `docs/LOADER_PATCH.md`: record layout, generation instructions, and limits.
 - `tools/`: local-only XEX metadata and import analysis tools.
 - `probe/`: read-only runtime export-presence probe.
 - `docs/`: evidence ledger, compatibility architecture, FH1 import candidates, import-audit method, runtime-probe notes, implementation plan, and test matrix.
