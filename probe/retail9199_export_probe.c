@@ -462,6 +462,10 @@ static unsigned int probe_list(MODULE_HANDLE module, const char *label,
         append_char(line, &n, '=');
         append_hex32(line, &n, view.count);
         append_char(line, &n, ' ');
+        append_char(line, &n, 'q');
+        append_char(line, &n, '=');
+        append_hex32(line, &n, count);
+        append_char(line, &n, ' ');
         append_char(line, &n, 'p');
         append_char(line, &n, '=');
         append_hex32(line, &n, present_count);
