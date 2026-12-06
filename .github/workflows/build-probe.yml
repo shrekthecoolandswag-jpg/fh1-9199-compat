@@ -133,6 +133,29 @@ jobs:
           print("Probe import audit self-test passed:", module["import_count"], "imports")
           PY
 
+      - name: Validate resident plugin XEX imports and load address
+        run: |
+          set -euo pipefail
+          python3 tools/xex_import_audit.py out/fh1_9199_compat_plugin.xex \
+            --output out/plugin-import-audit.json
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          report = json.loads(Path("out/plugin-import-audit.json").read_text())
+          module = report["modules"][0]
+          assert module["import_count"] > 0, "system plugin has no imports"
+          assert module["all_record_types_valid"], "plugin import record types are invalid"
+          assert module["all_iat_thunk_ordinals_match"], "plugin IAT/thunk ordinals mismatch"
+          info = json.loads(subprocess.check_output([
+              "xex2ool", "-f", "json", "info", "out/fh1_9199_compat_plugin.xex"
+          ], text=True))
+          assert info["load_address"] == 0x91C00000, (
+              f"unexpected system plugin load address: {info.get('load_address')!r}"
+          )
+          print("Resident plugin XEX audit passed at 0x91C00000")
+          PY
+
       - name: Generate XeBuild loader patch-table fragment
         run: |
           set -euo pipefail
@@ -148,5 +171,6 @@ jobs:
             out/fh1_9199_export_probe.xex
             out/fh1_9199_compat_plugin.xex
             out/probe-import-audit.json
+            out/plugin-import-audit.json
             out/fh1_9199_patch_records.bin
           if-no-files-found: error
