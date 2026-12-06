@@ -34,7 +34,7 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - `patches/9199/`: source fragment for known loader-check patch points.
 - `tools/`: local-only XEX metadata and import analysis tools.
 - `probe/`: read-only runtime export-presence probe.
-- `docs/`: evidence ledger, import-audit method, runtime-probe notes, implementation plan, and test matrix.
+- `docs/`: evidence ledger, compatibility architecture, FH1 import candidates, import-audit method, runtime-probe notes, implementation plan, and test matrix.
 - `.github/workflows/`: independent CI and probe-build workflows.
 
 ## Local import audit
@@ -48,6 +48,10 @@ python3 tools/xex_import_audit.py \
 ```
 
 The script reads local files only. It does not upload or modify them. See [the audit method](docs/IMPORT_AUDIT.md).
+
+## Compatibility design
+
+The project intentionally does not globally spoof the kernel version. See [the compatibility architecture](docs/COMPATIBILITY_ARCHITECTURE.md) for why loader-gate bypasses and missing-export shims are separate problems.
 
 ## Runtime export probe
 
