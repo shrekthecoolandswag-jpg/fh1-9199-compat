@@ -9,6 +9,8 @@
 
 ## Phase 2 — establish exact 9199 exports
 
+Current progress: the standalone probe now builds successfully as an Xbox 360 XEX in CI. Its physical-console run remains outstanding; until then, there is no exact 9199 export inventory.
+
 Preferred evidence order:
 
 1. Exact retail 9199 kernel/XAM binaries with provenance and hashes, if publicly available.
