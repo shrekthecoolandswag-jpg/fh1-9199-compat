@@ -134,6 +134,27 @@ class CompatibilityPlannerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exact FH1 import manifest"):
             build_plan(import_report(), probe_output(complete=False))
 
+
+    def test_rejects_truncated_missing_ordinal_notifications(self):
+        output = probe_output(
+            xam_summary=(
+                "XAM b=0x00000000 n=0x00000900 q=0x00000006 p=0x00000005 z=0x00000001 "
+                "range=0x00000000 mismatch=0x00000000"
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "missing-ordinal output is incomplete"):
+            build_plan(import_report(), output)
+
+    def test_rejects_probe_that_checked_fewer_ordinals_than_manifest(self):
+        output = probe_output(
+            xam_summary=(
+                "XAM b=0x00000000 n=0x00000900 q=0x00000005 p=0x00000005 z=0x00000000 "
+                "range=0x00000000 mismatch=0x00000000"
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "does not cover the exact import manifest"):
+            build_plan(import_report(), output)
+
     def test_resolver_mismatch_blocks_installer_readiness(self):
         output = probe_output(
             xam_summary=(
