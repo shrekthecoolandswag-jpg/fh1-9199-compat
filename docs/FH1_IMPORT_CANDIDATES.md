@@ -25,6 +25,7 @@ copyrighted game binaries are included here.
 | xboxkrnl | `XexUnloadImage` | `0x01A1` | Media facade is unloaded after front-end video playback | API path inferred from module lifecycle; ordinal from Xenia table |
 | xboxkrnl | `XAudioSubmitRenderDriverFrame` | `0x01F5` | FH1 audio runtime calls this render-frame submission API | Call path documented; ordinal from Xenia table |
 | xboxkrnl | `KeSetCurrentStackPointers` | `0x009B` | FH1's XAPI fiber/context-switch code calls it | Call path documented; ordinal from Xenia table |
+| xboxkrnl | `KeTimeStampBundle` | `0x00A6` / `0x00AD` | FH1 has a documented dependency; older 1640 export map and current Xenia map assign different ordinals | Dependency documented; ordinal mapping conflict unresolved |
 | xboxkrnl | `MmCreateKernelStack` | `0x00BB` | FH1 fiber creation allocates a kernel stack | Call path documented; ordinal from Xenia table |
 | xboxkrnl | `MmDeleteKernelStack` | `0x00BC` | FH1 fiber deletion releases a kernel stack | Call path documented; ordinal from Xenia table |
 | xam.xex | `XMsgInProcessCall` | `0x01F4` | FH1's XAM/Live message family is documented in its import analysis | Family documented; ordinal from Xenia table |
@@ -43,7 +44,10 @@ The ordinal column is cross-referenced against the public Xenia export tables:
 - `xam_table.inc`
 
 Those tables are useful for translating names to candidate ordinals, but they
-are not asserted to be the exact export tables from the target 9199 console.
+are not asserted to be the exact export tables from the target 9199 console. The
+`KeTimeStampBundle` discrepancy (0xA6 in an older 1640 map versus 0xAD in the
+current Xenia map) is a concrete example of why an ordinal/name pairing must be
+matched to a specific build.
 The probe therefore reports *candidate ordinal presence*, not a definitive
 name-to-export binding for 9199.
 
