@@ -141,6 +141,21 @@ static void test_apply_and_restore_protection(void) {
     assert(get_be32(xam_table + 0x2C) == 0x10000u);
 }
 
+static void test_invalid_patch_kind_rejected_before_protection_change(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_RESULT result;
+    init_fixture();
+    assert(build_plan(&plan, 0x91001000u, 1) == FH1_INSTALL_OK);
+    plan.patches[0].kind = 99u;
+    result = FH1ApplyXamShimInstallPlan(
+        xam_table, sizeof(xam_table), &plan,
+        query_protection, set_protection);
+    assert(result.status == FH1_INSTALL_PATCH_FAILED);
+    assert(result.restored_page_count == 0u);
+    assert(current_protection == 0x02u);
+    assert(get_be32(xam_table + 0x2C) == 0x3000u);
+}
+
 static void test_tampered_plan_target_rejected_and_rolled_back(void) {
     FH1_INSTALL_PLAN plan;
     FH1_INSTALL_RESULT result;
@@ -162,6 +177,7 @@ int main(void) {
     test_duplicate_import_ordinals_rejected();
     test_empty_slot_fill_plan();
     test_apply_and_restore_protection();
+    test_invalid_patch_kind_rejected_before_protection_change();
     test_tampered_plan_target_rejected_and_rolled_back();
     puts("FH1 installer host tests passed");
     return 0;
