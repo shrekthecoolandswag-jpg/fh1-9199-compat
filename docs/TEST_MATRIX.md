@@ -8,6 +8,8 @@ Build and tooling rows may pass in CI. Console-behaviour rows are not marked pas
 | Import ordinal extraction | Complete per-module ordinal manifest | Tool + synthetic CI tests ready; exact disc revision not audited |
 | Probe XEX build | Reproducible standalone title XEX | Passed in CI; SHA-256 `2a35911bc6b0329eca142996363be81541e0d2a93fbcd8220b01bac671fbc2d5` |
 | Import-audit parser self-test | Decode a real generated XEX record stream | Passed against probe XEX; 4 imports decoded |
+| FH1 shim host tests | NUI/speech no-device and XAM message dispatch semantics | Passed in CI |
+| FH1 shim Xbox cross-compile | Compile shim C for Xbox 360 PowerPC | In current probe build workflow |
 | 9199 kernel export inventory | Exact-build evidence for each imported ordinal | Probe built; physical-console run pending |
 | 9199 XAM export inventory | Exact-build evidence for each imported ordinal | Probe built; physical-console run pending |
 | Loader patch records | Reproducible XeBuild-format patch-table fragment | Generator and synthetic record tests pass in CI; full XeBuild kernel build not performed |
