@@ -165,3 +165,48 @@ FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
     write_be32(bytes + XEX_EXPORT_HEADER_SIZE + index * 4u, relative);
     return FH1_EXPORT_PATCH_OK;
 }
+
+
+FH1_EXPORT_PATCH_RESULT FH1ReplaceXexExportSlot(
+    void *table, size_t table_size, uint16_t ordinal,
+    uint32_t target_address, uint32_t *previous_value) {
+    uint8_t *bytes = (uint8_t *)table;
+    uint32_t image_base, count, base, index, current, relative;
+
+    if (!table || table_size < XEX_EXPORT_HEADER_SIZE || !target_address ||
+        (target_address & 3u)) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
+    }
+    if (read_be32(bytes + 0x00) != XEX_EXPORT_MAGIC_0 ||
+        read_be32(bytes + 0x04) != XEX_EXPORT_MAGIC_1 ||
+        read_be32(bytes + 0x08) != XEX_EXPORT_MAGIC_2) {
+        return FH1_EXPORT_PATCH_BAD_EXPORT_TABLE;
+    }
+
+    image_base = read_be32(bytes + 0x20) << 16;
+    count = read_be32(bytes + 0x24);
+    base = read_be32(bytes + 0x28);
+    if (!image_base || base > 0xFFFFu || count > 0x10000u - base) {
+        return FH1_EXPORT_PATCH_INVALID_TABLE;
+    }
+    if (count > (uint32_t)((table_size - XEX_EXPORT_HEADER_SIZE) / 4u)) {
+        return FH1_EXPORT_PATCH_TABLE_TOO_SMALL;
+    }
+    if ((uint32_t)ordinal < base) {
+        return FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE;
+    }
+
+    index = (uint32_t)ordinal - base;
+    if (index >= count) {
+        return FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE;
+    }
+
+    current = read_be32(bytes + XEX_EXPORT_HEADER_SIZE + index * 4u);
+    if (previous_value) *previous_value = current;
+    if (!current) return FH1_EXPORT_PATCH_SLOT_EMPTY;
+
+    relative = target_address - image_base;
+    if (!relative) return FH1_EXPORT_PATCH_INVALID_TARGET;
+    write_be32(bytes + XEX_EXPORT_HEADER_SIZE + index * 4u, relative);
+    return FH1_EXPORT_PATCH_OK;
+}
