@@ -35,6 +35,9 @@ The generator emits:
 
 Expected size: 48 bytes. The generator prints the SHA-256 for the exact output.
 
+The CI pretest bundle contains the generated fragment. Its SHA-256 is
+`1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`.
+
 ## What this does not do
 
 These records bypass only the documented loader gates. They do not add missing
