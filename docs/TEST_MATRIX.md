@@ -7,9 +7,11 @@ Build and tooling rows may pass in CI. Console-behaviour rows are not marked pas
 | XEX metadata extraction | Three module reports, hashes and versions | Tool ready; exact disc modules not available in this environment |
 | Import ordinal extraction | Complete per-module ordinal manifest | Tool + synthetic CI tests ready; exact disc revision not audited |
 | Exact probe-header generation | Validate FH1 title ID, all three modules, and produce kernel/XAM ordinal arrays | Generator tests pass in CI; exact disc report not available here |
-| Probe XEX build | Reproducible standalone title XEX | Passed in CI; SHA-256 `2a35911bc6b0329eca142996363be81541e0d2a93fbcd8220b01bac671fbc2d5` |
+| Probe XEX build | Reproducible standalone title XEX | Passed in CI; SHA-256 `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1` |
 | Import-audit parser self-test | Decode a real generated XEX record stream | Passed against probe XEX; 4 imports decoded |
-| FH1 shim host tests | NUI/speech no-device, XAM message dispatch, and voice no-device semantics | Passed in CI |
+| FH1 shim host tests | NUI/XStudio no-device, XAM message dispatch, and source-matched voice no-device semantics | Passed in CI |
+| XEX export overlay tests | Validate export-table headers, fill empty slots, replace occupied slots, and reject invalid ranges | Passed in CI |
+| Compatibility preflight planner | Compare exact imports with runtime export slots and classify shim coverage | Synthetic tests pass in CI; real 9199 output not available yet |
 | FH1 shim Xbox cross-compile | Compile shim C for Xbox 360 PowerPC | Passed in CI |
 | Probe shim self-test | Run candidate shim logic in the Xbox title | Included in probe; physical-console run pending |
 | 9199 kernel export inventory | Exact-build evidence for each imported ordinal | Probe built; physical-console run pending |
