@@ -116,6 +116,10 @@ FH1_INSTALL_STATUS FH1InstallBeforeImportResolution(
     FH1_SET_ADDRESS_PROTECT set_protect,
     FH1_INSTALL_RESULT *result);
 
+/* Verifies every wrapper target is aligned and inside the resident module image. */
+int FH1ValidateTargetsResidentInRange(const FH1_INSTALL_TARGETS *targets,
+                                     uint32_t image_base, uint32_t image_size);
+
 /* Returns addresses of this module's forwarding wrappers. The module must be
  * loaded in a system address range above the XAM image base and remain resident
  * for as long as any patched export can be called. Caller must verify this. */
