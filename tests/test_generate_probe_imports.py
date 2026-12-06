@@ -75,6 +75,21 @@ class ProbeImportGeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ordinal mismatch"):
             collect_imports(report)
 
+
+    def test_accepts_facade_modules_without_execution_id(self):
+        report = {
+            "format": "fh1-9199-import-audit-v1",
+            "modules": [
+                {"module": "default.xex", "title_id": FH1_TITLE_ID, "libraries": []},
+                {"module": "XMediaFacade_default.xex", "title_id": None, "libraries": []},
+                {"module": "SpeechFacade_default.xex", "title_id": 0, "libraries": []},
+            ],
+        }
+        kernel, xam, modules = collect_imports(report)
+        self.assertEqual(kernel, [])
+        self.assertEqual(xam, [])
+        self.assertEqual(len(modules), 3)
+
     def test_rejects_wrong_title_id(self):
         report = {
             "format": "fh1-9199-import-audit-v1",
