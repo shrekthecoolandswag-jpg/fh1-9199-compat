@@ -94,6 +94,34 @@ static void test_resident_external_target_and_below_base_rejection(void) {
            FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT);
 }
 
+static void test_duplicate_import_ordinals_rejected(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_TARGETS targets;
+    const uint16_t imports[] = {0x01F4u, 0x01F4u};
+    init_fixture();
+    memset(&targets, 0, sizeof(targets));
+    targets.xmsg_in_process_call = 0x91001000u;
+    assert(FH1BuildXamShimInstallPlan(
+        kernel_table, sizeof(kernel_table), xam_table, sizeof(xam_table),
+        NULL, 0, imports, 2, 1, &targets, &plan) ==
+        FH1_INSTALL_INVALID_ARGUMENT);
+}
+
+static void test_empty_slot_fill_plan(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_TARGETS targets;
+    const uint16_t imports[] = {0x030Cu};
+    init_fixture();
+    memset(&targets, 0, sizeof(targets));
+    targets.xam_voice_create = 0x91002000u;
+    assert(FH1BuildXamShimInstallPlan(
+        kernel_table, sizeof(kernel_table), xam_table, sizeof(xam_table),
+        NULL, 0, imports, 1, 1, &targets, &plan) == FH1_INSTALL_OK);
+    assert(plan.patch_count == 1u);
+    assert(plan.patches[0].kind == FH1_INSTALL_FILL_EMPTY);
+    assert(plan.patches[0].previous_value == 0u);
+}
+
 static void test_apply_and_restore_protection(void) {
     FH1_INSTALL_PLAN plan;
     FH1_INSTALL_RESULT result;
@@ -131,6 +159,8 @@ static void test_tampered_plan_target_rejected_and_rolled_back(void) {
 int main(void) {
     test_provisional_manifest_rejected();
     test_resident_external_target_and_below_base_rejection();
+    test_duplicate_import_ordinals_rejected();
+    test_empty_slot_fill_plan();
     test_apply_and_restore_protection();
     test_tampered_plan_target_rejected_and_rolled_back();
     puts("FH1 installer host tests passed");
