@@ -50,6 +50,15 @@ The workflow uses a pinned Xenon Forge Xbox 360 toolchain and emits
 generated probe XEX, checks IAT/thunk record consistency, and generates the
 48-byte XeBuild loader-patch fragment.
 
+For an exact local FH1 import manifest, run `tools/xex_import_audit.py` on the
+three local modules, then run `tools/generate_probe_imports.py` on its JSON
+report to replace `probe/fh1_import_candidates.h`. That generated header marks
+the probe as an exact import manifest and causes it to check every unique
+kernel/XAM ordinal imported by those audited modules. The generator rejects
+unknown import libraries and malformed records instead of dropping them.
+The XEX files stay on the local machine; only the generated ordinal header is
+needed for a custom probe build.
+
 ## Run and interpret
 
 Launch the generated XEX as a normal title on the retail 9199 console. It
