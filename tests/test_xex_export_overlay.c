@@ -28,7 +28,6 @@ static void make_table(uint8_t *table, size_t size) {
 
 int main(void) {
     uint8_t table[0x38];
-    uint8_t before[sizeof(table)];
     uint32_t previous = 0xFFFFFFFF;
 
     make_table(table, sizeof(table));
@@ -49,14 +48,17 @@ int main(void) {
     assert(FH1PatchEmptyXexExportSlot(table, 0x30, 0x01F5,
         0x90001000, NULL) == FH1_EXPORT_PATCH_TABLE_TOO_SMALL);
 
-    memcpy(before, table, sizeof(table));
     put32(table, 0);
     assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
         0x90001000, NULL) == FH1_EXPORT_PATCH_BAD_MAGIC);
     put32(table, 0x48000000);
     assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
         0x90001002, NULL) == FH1_EXPORT_PATCH_INVALID_ARGUMENT);
-    (void)before;
+
+    make_table(table, sizeof(table));
+    put32(table + 0x28, 0x10000);
+    assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
+        0x90001000, NULL) == FH1_EXPORT_PATCH_INVALID_TABLE);
 
     puts("XEX export overlay unit tests passed");
     return 0;
