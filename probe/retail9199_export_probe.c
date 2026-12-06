@@ -17,8 +17,7 @@
 
 typedef uint32_t u32;
 typedef uint16_t u16;
-typedef void *HMODULE;
-typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, u32 areas,
+typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
                                  const u16 *text, void *context);
 
 #define ORD_XNotifyQueueUI 656
