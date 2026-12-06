@@ -10,7 +10,7 @@ Build and tooling rows may pass in CI. Console-behaviour rows are not marked pas
 | Import-audit parser self-test | Decode a real generated XEX record stream | Passed against probe XEX; 4 imports decoded |
 | 9199 kernel export inventory | Exact-build evidence for each imported ordinal | Probe built; physical-console run pending |
 | 9199 XAM export inventory | Exact-build evidence for each imported ordinal | Probe built; physical-console run pending |
-| Loader patch build | XeBuild toolchain output and patch record validation | Source fragment only |
+| Loader patch records | Reproducible XeBuild-format patch-table fragment | Generator and synthetic record tests pass in CI; full XeBuild kernel build not performed |
 | Compatibility layer build | Reproducible CI artifact | Not started |
 | Loader acceptance | Console boots title past import binding | Not tested |
 | Main menu | Stable menu and controller input | Not tested |
