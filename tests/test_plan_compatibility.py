@@ -38,19 +38,19 @@ def probe_output(kernel_summary=None, xam_summary=None, kernel_support=None,
                  xam_support=None, missing_lines="", protection="0x00000004/0x00000004",
                  complete=True, exact=True, shim_pass=True, overlay_pass=True):
     kernel_summary = kernel_summary or (
-        "KRNL b=0x00000000 n=0x00000200 p=0x00000001 z=0x00000000 "
+        "KRNL b=0x00000000 n=0x00000200 q=0x00000001 p=0x00000001 z=0x00000000 "
         "range=0x00000000 mismatch=0x00000000"
     )
     xam_summary = xam_summary or (
-        "XAM b=0x00000000 n=0x00000900 p=0x00000006 z=0x00000000 "
+        "XAM b=0x00000000 n=0x00000900 q=0x00000006 p=0x00000006 z=0x00000000 "
         "range=0x00000000 mismatch=0x00000000"
     )
     kernel_support = kernel_support or (
-        "KRNL support b=0x00000000 n=0x00000100 p=0x00000002 z=0x00000000 "
+        "KRNL support b=0x00000000 n=0x00000100 q=0x00000002 p=0x00000002 z=0x00000000 "
         "range=0x00000000 mismatch=0x00000000"
     )
     xam_support = xam_support or (
-        "XAM support b=0x00000000 n=0x00001000 p=0x00000002 z=0x00000000 "
+        "XAM support b=0x00000000 n=0x00001000 q=0x00000002 p=0x00000002 z=0x00000000 "
         "range=0x00000000 mismatch=0x00000000"
     )
     lines = [
@@ -86,7 +86,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
     def test_empty_nui_slot_is_classified_as_supported_shim(self):
         output = probe_output(
             xam_summary=(
-                "XAM b=0x00000000 n=0x00000900 p=0x00000005 z=0x00000001 "
+                "XAM b=0x00000000 n=0x00000900 q=0x00000006 p=0x00000005 z=0x00000001 "
                 "range=0x00000000 mismatch=0x00000000"
             ),
             missing_lines="XAM miss: 0x0885",
@@ -102,11 +102,11 @@ class CompatibilityPlannerTests(unittest.TestCase):
         report = import_report(kernel=(0x1000,), xam=(0x01F4,))
         output = probe_output(
             kernel_summary=(
-                "KRNL b=0x00000100 n=0x00000010 p=0x00000000 z=0x00000000 "
+                "KRNL b=0x00000100 n=0x00000010 q=0x00000001 p=0x00000000 z=0x00000000 "
                 "range=0x00000001 mismatch=0x00000000"
             ),
             xam_summary=(
-                "XAM b=0x00000000 n=0x00000900 p=0x00000001 z=0x00000000 "
+                "XAM b=0x00000000 n=0x00000900 q=0x00000001 p=0x00000001 z=0x00000000 "
                 "range=0x00000000 mismatch=0x00000000"
             ),
             missing_lines="KRNL miss: 0x1000",
@@ -119,7 +119,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
         report = import_report(kernel=(), xam=(0x030E,))
         output = probe_output(
             xam_summary=(
-                "XAM b=0x00000000 n=0x00000900 p=0x00000000 z=0x00000001 "
+                "XAM b=0x00000000 n=0x00000900 q=0x00000001 p=0x00000000 z=0x00000001 "
                 "range=0x00000000 mismatch=0x00000000"
             ),
             missing_lines="XAM miss: 0x030E",
@@ -137,7 +137,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
     def test_resolver_mismatch_blocks_installer_readiness(self):
         output = probe_output(
             xam_summary=(
-                "XAM b=0x00000000 n=0x00000900 p=0x00000006 z=0x00000000 "
+                "XAM b=0x00000000 n=0x00000900 q=0x00000006 p=0x00000006 z=0x00000000 "
                 "range=0x00000000 mismatch=0x00000001"
             )
         )
@@ -161,7 +161,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
     def test_missing_page_protection_support_blocks_installer(self):
         output = probe_output(
             kernel_support=(
-                "KRNL support b=0x00000000 n=0x00000100 p=0x00000001 z=0x00000001 "
+                "KRNL support b=0x00000000 n=0x00000100 q=0x00000002 p=0x00000001 z=0x00000001 "
                 "range=0x00000000 mismatch=0x00000000"
             ),
             missing_lines="KRNL support miss: 0x00C7",
