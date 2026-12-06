@@ -29,10 +29,10 @@ GitHub Actions workflow: [Build retail 9199 export probe](../.github/workflows/b
 The workflow uses the pinned Xenon Forge Xbox 360 toolchain and emits `fh1_9199_export_probe.xex`.
 
 Latest successful pretest bundle:
-- Workflow run: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47696342728
-- Artifact: [download pretest bundle](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47696342728/artifacts/16006668681) (`fh1-9199-compat-pretest`, 6,041-byte ZIP)
-- Artifact ID: `16006054511`
-- Probe XEX SHA-256: `e6efae49b9bb7802f381763524129899287b47aeb92b8772bbeccee7f0361f70`
+- Workflow run: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47696829996
+- Artifact: [download pretest bundle](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47696829996/artifacts/16006668681) (`fh1-9199-compat-pretest`, 6,362-byte ZIP)
+- Artifact ID: `16007122347`
+- Probe XEX SHA-256: `374a69ed28a617c4d8285fbda21e913b2ea2a4f97f19c5ffa5998c15262dbbd6`
 - Loader patch-table fragment SHA-256: `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`
 - Parser self-test: passed against the generated probe XEX; decoded 4 imports and validated the ordered record types/ordinals.
 
