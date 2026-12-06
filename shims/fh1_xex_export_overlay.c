@@ -16,10 +16,16 @@ static uint32_t read_be32(const uint8_t *p) {
 }
 
 static void write_be32(uint8_t *p, uint32_t value) {
+#if defined(__powerpc__) || defined(__PPC__) || defined(__ppc__)
+    /* Export slots are naturally aligned; a single 32-bit store avoids a
+     * transient partially-written pointer while the loader reads the table. */
+    *(volatile uint32_t *)p = value;
+#else
     p[0] = (uint8_t)(value >> 24);
     p[1] = (uint8_t)(value >> 16);
     p[2] = (uint8_t)(value >> 8);
     p[3] = (uint8_t)value;
+#endif
 }
 
 FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableAddress(
