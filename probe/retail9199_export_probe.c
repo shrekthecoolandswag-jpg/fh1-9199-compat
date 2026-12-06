@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include <xbox360/xboxkrnl.h>
 #include <xbox360/xam.h>
+#include "fh1_xam_shims.h"
 
 typedef uint32_t u32;
 typedef uint16_t u16;
@@ -58,6 +59,108 @@ static const u16 kernel_candidates[] = {
     0x31F, 0x323, 0x324, 0x332, 0x333, 0x334, 0x335,
     0x34D, 0x350, 0x351, 0x353, 0x355, 0x357
 };
+
+static unsigned int g_shim_completion_count;
+static void *g_shim_completed_overlapped;
+static u32 g_shim_completion_result;
+static u32 g_shim_last_error;
+
+static u32 shim_original_system(u32 app, u32 message, void *buffer, u32 size)
+{
+    (void)app; (void)message; (void)buffer; (void)size;
+    return 0x12345678;
+}
+static u32 shim_original_inproc(u32 app, u32 message, void *arg1, void *arg2)
+{
+    (void)app; (void)message; (void)arg1; (void)arg2;
+    return 0x12345679;
+}
+static u32 shim_original_start(u32 app, u32 message, void *overlapped,
+                               void *buffer, u32 size)
+{
+    (void)app; (void)message; (void)overlapped; (void)buffer; (void)size;
+    return 0x1234567A;
+}
+static u32 shim_original_start_ex(u32 app, u32 message, void *overlapped,
+                                  void *buffer, u32 size, u32 unknown)
+{
+    (void)app; (void)message; (void)overlapped; (void)buffer; (void)size; (void)unknown;
+    return 0x1234567B;
+}
+static void shim_complete(void *overlapped, u32 result)
+{
+    g_shim_completion_count++;
+    g_shim_completed_overlapped = overlapped;
+    g_shim_completion_result = result;
+}
+static void shim_set_last_error(u32 error)
+{
+    g_shim_last_error = error;
+}
+
+static int run_shim_selftest(void)
+{
+    FH1_NUI_DEVICE_STATUS status = {1, 2, 3, 4, 5, 6};
+    u32 output_sentinel = 0xA5A5A5A5;
+    void *voice = (void *)1;
+    int overlapped_token = 7;
+
+    if (FH1Shim_XamNuiGetDeviceStatus(&status) != FH1_NUI_NO_DEVICE_RESULT)
+        return 0;
+    if (status.unknown0 || status.unknown1 || status.unknown2 ||
+        status.status || status.unknown4 || status.unknown5)
+        return 0;
+    if (FH1Shim_XamXStudioRequest(FH1_XSTUDIO_REQUEST_NUI, &output_sentinel) !=
+        FH1_XSTUDIO_REQUEST_NUI || output_sentinel != 0xA5A5A5A5)
+        return 0;
+    if (FH1Shim_XamVoiceIsActiveProcess() != 0)
+        return 0;
+    if (FH1Shim_XamVoiceCreate(0, 0xF, &voice) != FH1_ERROR_ACCESS_DENIED || voice)
+        return 0;
+    if (FH1Shim_XamVoiceClose(0) != 0 || FH1Shim_XamVoiceHeadsetPresent(0) != 0)
+        return 0;
+
+    if (FH1Shim_XMsgSystemProcessCall(shim_original_system, FH1_XAM_APP_ID,
+        FH1_XAM_MSG_GAMES_USED, 0, 0) != 0)
+        return 0;
+    if (FH1Shim_XMsgSystemProcessCall(shim_original_system, 1, 2, 0, 0) !=
+        0x12345678)
+        return 0;
+    if (FH1Shim_XMsgInProcessCall(shim_original_inproc, FH1_XAM_APP_ID,
+        FH1_XAM_MSG_GAMES_USED, 0, 0) != 0)
+        return 0;
+    if (FH1Shim_XMsgInProcessCall(shim_original_inproc, 1, 2, 0, 0) !=
+        0x12345679)
+        return 0;
+
+    g_shim_completion_count = 0;
+    g_shim_completed_overlapped = 0;
+    g_shim_completion_result = 0xFFFFFFFF;
+    g_shim_last_error = 0xFFFFFFFF;
+    if (FH1Shim_XMsgStartIORequest(shim_original_start, shim_complete,
+        shim_set_last_error, FH1_XAM_APP_ID, FH1_XAM_MSG_GAMES_USED,
+        &overlapped_token, 0, 0) != FH1_ERROR_IO_PENDING)
+        return 0;
+    if (g_shim_completion_count != 1 ||
+        g_shim_completed_overlapped != &overlapped_token ||
+        g_shim_completion_result != 0 || g_shim_last_error != 0)
+        return 0;
+    if (FH1Shim_XMsgStartIORequestEx(shim_original_start_ex, shim_complete,
+        shim_set_last_error, FH1_XAM_APP_ID, FH1_XAM_MSG_GAMES_USED,
+        &overlapped_token, 0, 0, 0) != FH1_ERROR_IO_PENDING)
+        return 0;
+    if (g_shim_completion_count != 2 || g_shim_last_error != 0)
+        return 0;
+    if (FH1Shim_XMsgStartIORequest(shim_original_start, shim_complete,
+        shim_set_last_error, 1, 2, 0, 0, 0) != 0x1234567A)
+        return 0;
+    if (FH1Shim_XMsgStartIORequestEx(shim_original_start_ex, shim_complete,
+        shim_set_last_error, 1, 2, 0, 0, 0, 7) != 0x1234567B)
+        return 0;
+
+    return 1;
+}
+
 static const u16 xam_candidates[] = {
     /* FH1 code paths / facade APIs */
     0x01F4, /* XMsgInProcessCall */
@@ -195,6 +298,7 @@ int main(void)
     }
 
     queue_ascii("FH1 9199 export probe starting");
+    queue_ascii(run_shim_selftest() ? "FH1 shim self-test: PASS" : "FH1 shim self-test: FAIL");
     g_probe_status[2] = probe_list(kernel, "KRNL", kernel_candidates,
                                    sizeof(kernel_candidates) / sizeof(kernel_candidates[0]));
     g_probe_status[3] = probe_list(xam, "XAM", xam_candidates,
