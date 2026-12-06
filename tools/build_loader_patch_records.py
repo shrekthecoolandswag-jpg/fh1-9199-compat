@@ -7,6 +7,7 @@ kernel. Words are emitted big-endian, matching the PowerPC patch table.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import struct
 from pathlib import Path
 
@@ -14,9 +15,9 @@ KERNEL_BASE = 0x80000000
 SENTINEL = 0xFFFFFFFF
 
 PATCHES = (
-    (0x800785E4, (0x48000010,)),                 # b 0x10
+    (0x800785E4, (0x48000010,)),  # b 0x10
     (0x800785E8, (0x60000000, 0x60000000, 0x60000000)),  # nop x3
-    (0x800791C8, (0x38600000,)),                 # li r3, 0
+    (0x800791C8, (0x38600000,)),  # li r3, 0
 )
 
 
@@ -34,20 +35,17 @@ def build_patch_records() -> bytes:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("-o", "--output", type=Path, required=True,
-                        help="output path for the patch-table fragment")
+    parser.add_argument(
+        "-o", "--output", type=Path, required=True,
+        help="output path for the patch-table fragment",
+    )
     args = parser.parse_args()
     data = build_patch_records()
     args.output.write_bytes(data)
     print(f"Wrote {len(data)} bytes to {args.output}")
-    print(f"Patch-table fragment SHA-256: __HASH__")
+    print(f"Patch-table fragment SHA-256: {hashlib.sha256(data).hexdigest()}")
     return 0
 
 
 if __name__ == "__main__":
-    import hashlib
-    # Keep the digest calculation in the command-line path only.
-    import sys
-    source = build_patch_records()
-    # Replace the placeholder print without duplicating output generation.
-    main()
+    raise SystemExit(main())
