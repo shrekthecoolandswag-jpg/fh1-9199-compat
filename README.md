@@ -16,7 +16,8 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
   - `0x800791C8`: import-library version mismatch path.
 - These checks can be bypassed, but that does **not** add missing kernel or XAM exports.
 - The documented FH1 executable set includes `default.xex`, `XMediaFacade_default.xex`, and `SpeechFacade_default.xex`.
-- Public Forza reverse-engineering work documents Kinect/NUI and voice-related paths. Their actual requirements on retail 9199 still need ordinal-by-ordinal verification.
+- Public Forza reverse-engineering work documents Kinect/NUI, speech, XAM messaging, audio, and facade-loading paths. Their actual requirements on retail 9199 still need ordinal-by-ordinal verification.
+- `docs/FH1_IMPORT_CANDIDATES.md` records FH1-related API candidates, the source of each name/ordinal mapping, and an important disc-revision mismatch.
 - `tools/xex_import_audit.py` now extracts import ordinals from local XEX modules using `xex2ool`, with synthetic tests in CI.
 - `probe/retail9199_export_probe.c` and an independent build workflow have been added to query candidate exports on a retail 9199 console.
 
