@@ -61,9 +61,33 @@ jobs:
           file ../out/fh1_9199_export_probe.xex
           sha256sum ../out/fh1_9199_export_probe.xex
 
-      - name: Upload standalone probe XEX
+      - name: Install pinned xex2ool for parser self-test
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Validate import-audit parser against generated probe
+        run: |
+          set -euo pipefail
+          cargo install --git https://github.com/landaire/acceleration \
+            --rev b4ea28a4e323ed567feee365c1a1e76d982e4a03 \
+            --package xex2ool --locked
+          python3 tools/xex_import_audit.py out/fh1_9199_export_probe.xex \
+            --output out/probe-import-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("out/probe-import-audit.json").read_text())
+          module = report["modules"][0]
+          assert module["import_count"] > 0, "probe XEX has no decoded imports"
+          assert module["all_record_types_valid"], "unexpected IAT/thunk record types"
+          assert module["all_iat_thunk_ordinals_match"], "IAT/thunk ordinal mismatch"
+          print("Probe import audit self-test passed:", module["import_count"], "imports")
+          PY
+
+      - name: Upload standalone probe and parser report
         uses: actions/upload-artifact@v4
         with:
           name: fh1-9199-export-probe
-          path: out/fh1_9199_export_probe.xex
+          path: |
+            out/fh1_9199_export_probe.xex
+            out/probe-import-audit.json
           if-no-files-found: error
