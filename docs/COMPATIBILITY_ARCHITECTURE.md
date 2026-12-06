@@ -55,8 +55,7 @@ writer. Given a loaded XEX header base, they locate the export-table pointer in
 security info, validate the table signature and ordinal bounds, and can fill an
 existing zero slot with a relative target offset. They do not install themselves: the caller must locate the XEX header base,
 provide a writable table, handle memory protection, preserve wrapper chains,
-and run before the importing title is loaded. They cannot extend the table or
-install a pre-import loader hook. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
+and run before the importing title is loaded. They cannot extend the table or install a pre-import loader hook. The installer library now exposes `FH1InstallBeforeImportResolution` for a resident host to call, but the host/plugin entrypoint and module-discovery path are not implemented. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md) and [PRELOAD_INTEGRATION.md](PRELOAD_INTEGRATION.md).
 
 ## Layer 3: title behaviour
 
