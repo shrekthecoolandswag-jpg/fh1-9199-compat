@@ -23,6 +23,9 @@ jobs:
           test -s docs/COMPATIBILITY_ARCHITECTURE.md
           test -s patches/9199/fh1_loader_checks.S
           test -s tools/xex_import_audit.py
+          test -s tools/generate_probe_imports.py
+          test -s probe/fh1_import_candidates.h
+          test -s tests/test_generate_probe_imports.py
           test -s tools/build_loader_patch_records.py
           test -s shims/fh1_xam_shims.c
           test -s shims/fh1_xam_shims.h
@@ -34,7 +37,7 @@ jobs:
           grep -q 'KMAKEPATCH 0x800785E8' patches/9199/fh1_loader_checks.S
           grep -q 'KMAKEPATCH 0x800791C8' patches/9199/fh1_loader_checks.S
           grep -q 'li %r3, 0' patches/9199/fh1_loader_checks.S
-          python3 -m py_compile tools/xex_metadata.py tools/xex_import_audit.py tools/build_loader_patch_records.py tests/test_xex_import_audit.py tests/test_loader_patch_records.py
+          python3 -m py_compile tools/xex_metadata.py tools/xex_import_audit.py tools/build_loader_patch_records.py tests/test_xex_import_audit.py tests/test_loader_patch_records.py tests/test_generate_probe_imports.py
           python3 -m unittest discover -s tests -v
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xam_shims.c tests/test_fh1_shims.c -o /tmp/fh1-shims-test
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xex_export_overlay.c tests/test_xex_export_overlay.c -o /tmp/fh1-export-overlay-test
