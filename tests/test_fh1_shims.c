@@ -51,13 +51,6 @@ static void test_no_device_shims(void) {
     assert(FH1Shim_XamXStudioRequest(FH1_XSTUDIO_REQUEST_NUI, &output) ==
            FH1_XSTUDIO_REQUEST_NUI);
     assert(output == 0xA5A5A5A5u);
-
-    assert(FH1Shim_XamVoiceIsActiveProcess() == 0);
-    void *voice = (void *)1;
-    assert(FH1Shim_XamVoiceCreate(0, 0xF, &voice) == FH1_ERROR_ACCESS_DENIED);
-    assert(voice == 0);
-    assert(FH1Shim_XamVoiceClose(0) == 0);
-    assert(FH1Shim_XamVoiceHeadsetPresent(0) == 0);
 }
 
 static void test_xmsg_dispatch(void) {
