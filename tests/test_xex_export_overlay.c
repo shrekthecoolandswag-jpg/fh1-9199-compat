@@ -32,7 +32,7 @@ static void test_xex_header_locator(void) {
     uint32_t table_va = 0;
 
     put32(header + 0x00, 0x58455832); /* XEX2 */
-    put32(header + 0x08, 0x00000180); /* optional-header region */
+    put32(header + 0x08, 0x00000240); /* loaded header allocation size */
     put32(header + 0x10, 0x00000040); /* security-info offset */
     put32(header + 0x40, 0x00000184); /* security-info size */
     put32(header + 0x40 + 0x160, 0x82003000);
@@ -47,6 +47,8 @@ static void test_xex_header_locator(void) {
     put32(header + 0x40, 0x00000184);
     put32(header + 0x40 + 0x160, 0);
     assert(FH1GetXexExportTableAddress(header, &table_va) == FH1_EXPORT_PATCH_NO_EXPORT_TABLE);
+    put32(header + 0x10, 0x00000200);
+    assert(FH1GetXexExportTableAddress(header, &table_va) == FH1_EXPORT_PATCH_BAD_SECURITY_INFO);
 }
 
 static void test_export_table_info(void) {
