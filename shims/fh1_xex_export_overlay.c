@@ -78,7 +78,8 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
     imagebase_word = read_be32(bytes + 0x20);
     count = read_be32(bytes + 0x24);
     base = read_be32(bytes + 0x28);
-    if (!imagebase_word || base > 0xFFFFu || count > 0x10000u - base) {
+    if (!imagebase_word || imagebase_word > 0xFFFFu ||
+        base > 0xFFFFu || count > 0x10000u - base) {
         return FH1_EXPORT_PATCH_INVALID_TABLE;
     }
     if (count > (available_size - XEX_EXPORT_HEADER_SIZE) / 4u) {
