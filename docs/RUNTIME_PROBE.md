@@ -61,6 +61,15 @@ unknown import libraries and malformed records instead of dropping them.
 The XEX files stay on the local machine; only the generated ordinal header is
 needed for a custom probe build.
 
+## Latest verified build
+
+- [Successful GitHub Actions run](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224)
+- Artifact ID: `16008486104` (`fh1-9199-compat-pretest`, expires 2027-03-06)
+- Probe XEX: 98,304 bytes; SHA-256 `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`
+- Artifact ZIP SHA-256: `12fbe57772ee342a8a39f24610a3db09f3d26086b09a359bf43f2ab93540bcfe`
+
+The ZIP contains the probe XEX, the audit JSON for that diagnostic probe title, and the 48-byte loader patch records. The audit JSON is a build self-test; it is **not** FH1's import manifest. The committed probe header remains provisional until generated from the three local FH1 modules.
+
 ## Run and interpret
 
 Launch the generated XEX as a normal title on the retail 9199 console. It
