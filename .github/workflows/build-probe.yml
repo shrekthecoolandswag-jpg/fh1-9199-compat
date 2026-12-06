@@ -10,6 +10,7 @@ on:
       - "probe/**"
       - "shims/**"
       - "tests/test_xex_export_overlay.c"
+      - "tests/test_fh1_compat_installer.c"
       - "tests/test_fh1_shims.c"
       - "tools/xex_import_audit.py"
       - "tools/generate_probe_imports.py"
