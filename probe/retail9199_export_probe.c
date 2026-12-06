@@ -465,9 +465,9 @@ int main(void)
     queue_ascii(run_shim_selftest() ? "FH1 shim self-test: PASS" : "FH1 shim self-test: FAIL");
     queue_ascii(run_export_overlay_selftest() ? "Export overlay self-test: PASS" : "Export overlay self-test: FAIL");
     g_probe_status[2] = probe_list(kernel, "KRNL", fh1_kernel_candidates,
-                                   FH1_KERNEL_CANDIDATE_COUNT);
+                                   FH1_KERNEL_CANDIDATES_COUNT);
     g_probe_status[3] = probe_list(xam, "XAM", fh1_xam_candidates,
-                                   FH1_XAM_CANDIDATE_COUNT);
+                                   FH1_XAM_CANDIDATES_COUNT);
     g_probe_status[4] = g_notify_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii("FH1 probe complete; candidate-only results");
