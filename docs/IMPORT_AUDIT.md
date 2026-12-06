@@ -53,6 +53,11 @@ The script only reads the supplied XEX files. The extracted PE images are
 temporary and deleted when the command exits. The JSON report contains module
 hashes, library versions, ordinals, raw descriptors, and consistency checks.
 
+CI also self-tests the parser against the generated export-probe XEX. That test
+passed and decoded four imports, including the ordered type-0/type-1 handling.
+This validates the parser against a generated XEX, not against FH1's actual
+disc modules.
+
 ## Interpretation limits
 
 - A structurally decoded ordinal is not proof that retail 9199 exports it.
