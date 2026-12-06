@@ -59,6 +59,6 @@ The example is illustrative, not a result from a real console. Record the exact 
 
 - Xenia's XEX loader documents the import descriptor layout: the first big-endian word at each import record contains a record type in the top byte and ordinal in the low 16 bits.
   https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/cpu/xex_module.cc
-- The public XEX parser exposes the paired IAT/thunk record addresses.
+- The public XEX parser exposes the ordered import-record address list; type-0 variable records may not have a type-1 thunk partner.
   https://github.com/landaire/acceleration/blob/main/crates/xex2/src/imports.rs
 - The probe uses the documented XAM notification export ordinal 656 as found in public Xbox 360 export maps and existing 9199 plugin code. It is only an output channel; it is not part of FH1's import requirements.
