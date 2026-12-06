@@ -102,6 +102,26 @@ static void test_resident_external_target_and_below_base_rejection(void) {
            FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT);
 }
 
+static void test_wrapper_targets_must_be_resident_and_aligned(void) {
+    FH1_INSTALL_TARGETS targets;
+    uint32_t *addresses = (uint32_t *)&targets;
+    for (size_t i = 0; i < sizeof(targets) / sizeof(uint32_t); ++i)
+        addresses[i] = 0x91C00100u + (uint32_t)i * 4u;
+    assert(FH1ValidateTargetsResidentInRange(
+        &targets, 0x91C00000u, 0x10000u));
+    targets.xam_voice_create = 0x91D00000u;
+    assert(!FH1ValidateTargetsResidentInRange(
+        &targets, 0x91C00000u, 0x10000u));
+    targets.xam_voice_create = 0x91C00103u;
+    assert(!FH1ValidateTargetsResidentInRange(
+        &targets, 0x91C00000u, 0x10000u));
+    targets.xam_voice_create = 0u;
+    assert(!FH1ValidateTargetsResidentInRange(
+        &targets, 0x91C00000u, 0x10000u));
+    assert(!FH1ValidateTargetsResidentInRange(
+        &targets, 0xFFFFF000u, 0x2000u));
+}
+
 static void test_duplicate_import_ordinals_rejected(void) {
     FH1_INSTALL_PLAN plan;
     FH1_INSTALL_TARGETS targets;
@@ -243,6 +263,7 @@ static void test_tampered_plan_target_rejected_and_rolled_back(void) {
 int main(void) {
     test_provisional_manifest_rejected();
     test_resident_external_target_and_below_base_rejection();
+    test_wrapper_targets_must_be_resident_and_aligned();
     test_duplicate_import_ordinals_rejected();
     test_empty_slot_fill_plan();
     test_apply_and_restore_protection();
