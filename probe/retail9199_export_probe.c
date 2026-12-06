@@ -133,6 +133,30 @@ static int run_export_overlay_selftest(void)
     if (FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F7,
                                   0x90003000, &previous) != FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE)
         return 0;
+    {
+        FH1_SHIM_EXPORT exports[] = {
+            {0x01F4, 0x90002000},
+            {0x01F5, 0x90001000},
+            {0x01F7, 0x90003000}
+        };
+        FH1_SHIM_INSTALL_REPORT report = {0, 0, 0, 0};
+        for (unsigned int i = 0; i < sizeof(table); ++i)
+            zero_table[i] = 0;
+        test_write_be32(table + 0x00, 0x48000000);
+        test_write_be32(table + 0x04, 0x00485645);
+        test_write_be32(table + 0x08, 0x48000000);
+        test_write_be32(table + 0x20, 0x00008200);
+        test_write_be32(table + 0x24, 3);
+        test_write_be32(table + 0x28, 0x01F4);
+        test_write_be32(table + 0x2C, 0x00001000);
+        if (FH1InstallEmptyXexExportSlots(table, sizeof(table), 0x82000000,
+            exports, sizeof(exports) / sizeof(exports[0]), &report) != FH1_EXPORT_PATCH_OK)
+            return 0;
+        if (report.installed != 1 || report.already_present != 1 ||
+            report.out_of_range != 1 || report.rejected != 0 ||
+            test_read_be32(table + 0x30) != 0x0E001000)
+            return 0;
+    }
     return 1;
 }
 
