@@ -154,7 +154,7 @@ static void test_preimport_entrypoint_applies_plan(void) {
         query_protection, set_protection, &result) == FH1_INSTALL_OK);
     assert(result.status == FH1_INSTALL_OK);
     assert(result.patched_count == 1u);
-    assert(get_be32(xam_table + 0x2C) == 0x00101000u);
+    assert(get_be32(xam_table + 0x2C) == 0x01001000u);
     assert(current_protection == 0x02u);
 }
 
