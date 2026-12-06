@@ -50,9 +50,12 @@ Source-backed candidate shims now exist for the confirmed FH1 no-device paths:
   overlapped XMsg entry points, while unrelated messages are forwarded.
 
 These helpers have host tests and a synthetic in-title self-test, but are not
-installed into XAM. Do not add voice-device or other speculative APIs until the
-exact ABI and semantics are verified. Final shim selection depends on the
-verified FH1 import manifest and retail-9199 export inventory.
+installed into XAM. The four voice stubs (`XamVoiceIsActiveProcess`,
+`XamVoiceCreate`, `XamVoiceClose`, and `XamVoiceHeadsetPresent`) follow the
+published Xenia no-voice contracts. Do not add `XamVoiceSubmitPacket`,
+`XamVoiceGetMicArrayStatus`, or other speculative APIs until their exact ABI and
+semantics are verified. Final shim selection depends on the verified FH1 import
+manifest and retail-9199 export inventory.
 
 Every integrated shim needs:
 - verified calling convention and signature;
