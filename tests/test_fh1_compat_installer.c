@@ -16,6 +16,9 @@
 static uint8_t kernel_table[TABLE_BYTES(4u)];
 static uint8_t xam_table[TABLE_BYTES(XAM_COUNT)] __attribute__((aligned(4096)));
 static uint32_t current_protection = 0x02u;
+static int fail_query_protection;
+static int fail_write_protection;
+static int fail_restore_protection;
 
 static void put_be32(uint8_t *p, uint32_t v) {
     p[0] = (uint8_t)(v >> 24);
@@ -47,12 +50,14 @@ static void set_slot(uint8_t *table, uint32_t first,
 
 static uint32_t query_protection(void *address) {
     (void)address;
-    return current_protection;
+    return fail_query_protection ? 0u : current_protection;
 }
 
 static void set_protection(void *address, uint32_t size, uint32_t protection) {
     (void)address;
     assert(size == FH1_INSTALL_PAGE_SIZE);
+    if (protection == FH1_INSTALL_PAGE_READWRITE && fail_write_protection) return;
+    if (protection != FH1_INSTALL_PAGE_READWRITE && fail_restore_protection) return;
     current_protection = protection;
 }
 
@@ -66,6 +71,9 @@ static void init_fixture(void) {
     set_slot(xam_table, XAM_FIRST, 0x01F5u, 0x4000u);
     set_slot(xam_table, XAM_FIRST, 0x03EFu, 0x5000u);
     current_protection = 0x02u;
+    fail_query_protection = 0;
+    fail_write_protection = 0;
+    fail_restore_protection = 0;
 }
 
 static FH1_INSTALL_STATUS build_plan(FH1_INSTALL_PLAN *plan,
@@ -141,6 +149,50 @@ static void test_apply_and_restore_protection(void) {
     assert(get_be32(xam_table + 0x2C) == 0x10000u);
 }
 
+static void test_missing_protection_query_fails_without_writes(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_RESULT result;
+    init_fixture();
+    assert(build_plan(&plan, 0x90010000u, 1) == FH1_INSTALL_OK);
+    fail_query_protection = 1;
+    result = FH1ApplyXamShimInstallPlan(
+        xam_table, sizeof(xam_table), &plan,
+        query_protection, set_protection);
+    assert(result.status == FH1_INSTALL_PROTECTION_FAILED);
+    assert(result.patched_count == 0u);
+    assert(get_be32(xam_table + 0x2C) == 0x3000u);
+}
+
+static void test_page_write_enable_failure_fails_without_slot_changes(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_RESULT result;
+    init_fixture();
+    assert(build_plan(&plan, 0x90010000u, 1) == FH1_INSTALL_OK);
+    fail_write_protection = 1;
+    result = FH1ApplyXamShimInstallPlan(
+        xam_table, sizeof(xam_table), &plan,
+        query_protection, set_protection);
+    assert(result.status == FH1_INSTALL_PROTECTION_FAILED);
+    assert(result.patched_count == 0u);
+    assert(current_protection == 0x02u);
+    assert(get_be32(xam_table + 0x2C) == 0x3000u);
+}
+
+static void test_page_restore_failure_is_reported(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_RESULT result;
+    init_fixture();
+    assert(build_plan(&plan, 0x90010000u, 1) == FH1_INSTALL_OK);
+    fail_restore_protection = 1;
+    result = FH1ApplyXamShimInstallPlan(
+        xam_table, sizeof(xam_table), &plan,
+        query_protection, set_protection);
+    assert(result.status == FH1_INSTALL_PROTECTION_RESTORE_FAILED);
+    assert(result.patched_count == 1u);
+    assert(current_protection == FH1_INSTALL_PAGE_READWRITE);
+    assert(get_be32(xam_table + 0x2C) == 0x10000u);
+}
+
 static void test_preimport_entrypoint_applies_plan(void) {
     FH1_INSTALL_RESULT result;
     FH1_INSTALL_TARGETS targets;
@@ -194,6 +246,9 @@ int main(void) {
     test_duplicate_import_ordinals_rejected();
     test_empty_slot_fill_plan();
     test_apply_and_restore_protection();
+    test_missing_protection_query_fails_without_writes();
+    test_page_write_enable_failure_fails_without_slot_changes();
+    test_page_restore_failure_is_reported();
     test_preimport_entrypoint_applies_plan();
     test_invalid_patch_kind_rejected_before_protection_change();
     test_tampered_plan_target_rejected_and_rolled_back();
