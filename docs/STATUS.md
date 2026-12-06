@@ -70,11 +70,13 @@ The repository includes candidate shims for the source-verified FH1 paths:
   `XMsgSystemProcessCall`, `XMsgInProcessCall`, and immediate overlapped
   `XMsgStartIORequest[Ex]`, while forwarding unrelated messages.
 
-The voice-device creation/microphone functions are deliberately not shimmed:
-the public evidence identifies voice paths but does not establish a safe ABI and
-return contract for those APIs. Host unit tests pass in CI, and the Xbox 360
-probe includes an in-title self-test of the implemented helpers. The helpers are
-not yet installed into the 9199 XAM export table.
+The voice stubs now match the public Xenia contracts: `XamVoiceIsActiveProcess`
+returns 0, `XamVoiceCreate` clears its output and returns access denied, and
+`XamVoiceClose` / `XamVoiceHeadsetPresent` return 0. `XamVoiceSubmitPacket` and
+`XamVoiceGetMicArrayStatus` remain probe-only because their no-device contracts
+are not established. Host unit tests pass in CI, and the Xbox 360 probe includes
+an in-title self-test of the implemented helpers. The helpers are not yet
+installed into the 9199 XAM export table.
 
 ## Version-spoof decision
 
