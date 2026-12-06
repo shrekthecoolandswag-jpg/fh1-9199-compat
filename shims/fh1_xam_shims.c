@@ -1,4 +1,5 @@
 #include "fh1_xam_shims.h"
+#include <stddef.h>
 
 _Static_assert(sizeof(FH1_NUI_DEVICE_STATUS) == 24,
                "FH1 NUI device status must remain 24 bytes");
