@@ -8,6 +8,17 @@
 #define ORD_XMSG_COMPLETE_IO_REQUEST 0x01F5u
 #define ORD_RTL_SET_LAST_ERROR 0x03EFu
 
+typedef uint32_t (*FH1_XMsgCompleteIORequestFn)(
+    void *overlapped, uint32_t result, uint32_t extended_error, uint32_t length);
+typedef void (*FH1_RtlSetLastErrorFn)(uint32_t error);
+
+static FH1_XMsgSystemProcessCallFn g_original_xmsg_system_process_call;
+static FH1_XMsgInProcessCallFn g_original_xmsg_in_process_call;
+static FH1_XMsgStartIORequestFn g_original_xmsg_start_io_request;
+static FH1_XMsgStartIORequestExFn g_original_xmsg_start_io_request_ex;
+static FH1_XMsgCompleteIORequestFn g_original_xmsg_complete_io_request;
+static FH1_RtlSetLastErrorFn g_original_rtl_set_last_error;
+
 static uint32_t read_be32(const uint8_t *p) {
     return ((uint32_t)p[0] << 24) |
            ((uint32_t)p[1] << 16) |
@@ -128,10 +139,6 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
     plan->xam_slot_count = xam_count;
     plan->xam_base_ordinal = xam_base;
     plan->xam_table_size = XEX_EXPORT_HEADER_SIZE + xam_count * 4u;
-    if (targets->xam_image_end <= xam_image_base) {
-        return FH1_INSTALL_INVALID_ARGUMENT;
-    }
-    plan->xam_image_end = targets->xam_image_end;
 
     for (size_t i = 0; i < xam_import_count; ++i) {
         uint16_t ordinal = xam_imports[i];
@@ -145,8 +152,7 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
         }
 
         if (wrapper) {
-            if (!previous || !target || (target & 3u) ||
-                target < xam_image_base || target >= targets->xam_image_end) {
+            if (!previous || !target || (target & 3u)) {
                 return FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT;
             }
             if (!append_patch(plan, ordinal, FH1_INSTALL_REPLACE_EXISTING,
@@ -173,8 +179,7 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
         }
 
         if (!previous) {
-            if (!target || (target & 3u) ||
-                target < xam_image_base || target >= targets->xam_image_end) {
+            if (!target || (target & 3u)) {
                 return FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT;
             }
             if (!append_patch(plan, ordinal, FH1_INSTALL_FILL_EMPTY,
@@ -215,6 +220,7 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
     uintptr_t table_address, first_page, last_page;
     uint32_t image_base, slot_count, base, empty_slots;
     int restore_failed = 0;
+    int rollback_failed = 0;
 
     for (size_t i = 0; i < sizeof(result); ++i) ((uint8_t *)&result)[i] = 0;
     result.status = FH1_INSTALL_INVALID_ARGUMENT;
@@ -227,8 +233,7 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
         image_base != plan->xam_image_base ||
         slot_count != plan->xam_slot_count ||
         base != plan->xam_base_ordinal ||
-        plan->xam_table_size > xam_table_size ||
-        plan->xam_image_end <= image_base) {
+        plan->xam_table_size > xam_table_size) {
         result.status = FH1_INSTALL_BAD_EXPORT_TABLE;
         return result;
     }
@@ -281,17 +286,30 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
         }
     }
 
+    g_original_xmsg_in_process_call =
+        (FH1_XMsgInProcessCallFn)(uintptr_t)plan->original_xmsg_in_process_call;
+    g_original_xmsg_system_process_call =
+        (FH1_XMsgSystemProcessCallFn)(uintptr_t)plan->original_xmsg_system_process_call;
+    g_original_xmsg_start_io_request =
+        (FH1_XMsgStartIORequestFn)(uintptr_t)plan->original_xmsg_start_io_request;
+    g_original_xmsg_start_io_request_ex =
+        (FH1_XMsgStartIORequestExFn)(uintptr_t)plan->original_xmsg_start_io_request_ex;
+    g_original_xmsg_complete_io_request =
+        (FH1_XMsgCompleteIORequestFn)(uintptr_t)plan->original_xmsg_complete_io_request;
+    g_original_rtl_set_last_error =
+        (FH1_RtlSetLastErrorFn)(uintptr_t)plan->original_rtl_set_last_error;
+
     for (size_t i = 0; i < plan->patch_count; ++i) {
         const FH1_INSTALL_PATCH *patch = &plan->patches[i];
         uint32_t current, relative;
         if (!get_slot_value(xam_table, xam_table_size, base, slot_count,
                             patch->ordinal, &current) ||
-            current != patch->previous_value) {
-            result.status = FH1_INSTALL_PATCH_FAILED;
-            break;
-        }
-        if (patch->target_address <= image_base ||
-            patch->target_address >= plan->xam_image_end) {
+            current != patch->previous_value ||
+            (patch->kind == FH1_INSTALL_FILL_EMPTY && current != 0) ||
+            (patch->kind == FH1_INSTALL_REPLACE_EXISTING && current == 0) ||
+            (patch->kind != FH1_INSTALL_FILL_EMPTY &&
+             patch->kind != FH1_INSTALL_REPLACE_EXISTING) ||
+            (patch->target_address & 3u)) {
             result.status = FH1_INSTALL_PATCH_FAILED;
             break;
         }
@@ -308,10 +326,19 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
     if (patched_count != plan->patch_count) {
         while (patched_count) {
             const FH1_INSTALL_PATCH *patch = &plan->patches[--patched_count];
-            FH1SetXexExportSlotValue(xam_table, xam_table_size,
-                                     patch->ordinal, patch->previous_value);
+            if (FH1SetXexExportSlotValue(xam_table, xam_table_size,
+                    patch->ordinal, patch->previous_value) != FH1_EXPORT_PATCH_OK) {
+                rollback_failed = 1;
+            }
         }
-        result.status = FH1_INSTALL_PATCH_FAILED;
+        g_original_xmsg_in_process_call = 0;
+        g_original_xmsg_system_process_call = 0;
+        g_original_xmsg_start_io_request = 0;
+        g_original_xmsg_start_io_request_ex = 0;
+        g_original_xmsg_complete_io_request = 0;
+        g_original_rtl_set_last_error = 0;
+        result.status = rollback_failed ? FH1_INSTALL_ROLLBACK_FAILED :
+                                           FH1_INSTALL_PATCH_FAILED;
     } else {
         result.status = FH1_INSTALL_OK;
         result.patched_count = (uint32_t)patched_count;
@@ -330,3 +357,78 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
     return result;
 }
 
+static void complete_overlapped(void *overlapped, uint32_t result) {
+    if (g_original_xmsg_complete_io_request) {
+        g_original_xmsg_complete_io_request(overlapped, result, 0, 0);
+    }
+}
+
+static void set_last_error(uint32_t error) {
+    if (g_original_rtl_set_last_error) g_original_rtl_set_last_error(error);
+}
+
+static uint32_t wrapper_nui_get_device_status(FH1_NUI_DEVICE_STATUS *status) {
+    return FH1Shim_XamNuiGetDeviceStatus(status);
+}
+static uint32_t wrapper_xstudio_request(uint32_t request, void *output) {
+    return FH1Shim_XamXStudioRequest(request, output);
+}
+static uint32_t wrapper_voice_is_active_process(void) {
+    return FH1Shim_XamVoiceIsActiveProcess();
+}
+static uint32_t wrapper_voice_create(uint32_t unknown0, uint32_t unknown1,
+                                     void **voice_out) {
+    return FH1Shim_XamVoiceCreate(unknown0, unknown1, voice_out);
+}
+static uint32_t wrapper_voice_headset_present(void *voice) {
+    return FH1Shim_XamVoiceHeadsetPresent(voice);
+}
+static uint32_t wrapper_voice_close(void *voice) {
+    return FH1Shim_XamVoiceClose(voice);
+}
+static uint32_t wrapper_xmsg_in_process_call(uint32_t app, uint32_t message,
+                                             void *arg1, void *arg2) {
+    return FH1Shim_XMsgInProcessCall(g_original_xmsg_in_process_call,
+                                     app, message, arg1, arg2);
+}
+static uint32_t wrapper_xmsg_system_process_call(uint32_t app, uint32_t message,
+                                                  void *buffer, uint32_t size) {
+    return FH1Shim_XMsgSystemProcessCall(g_original_xmsg_system_process_call,
+                                         app, message, buffer, size);
+}
+static uint32_t wrapper_xmsg_start_io_request(uint32_t app, uint32_t message,
+                                               void *overlapped, void *buffer,
+                                               uint32_t buffer_size) {
+    return FH1Shim_XMsgStartIORequest(g_original_xmsg_start_io_request,
+        complete_overlapped, set_last_error, app, message, overlapped,
+        buffer, buffer_size);
+}
+static uint32_t wrapper_xmsg_start_io_request_ex(uint32_t app, uint32_t message,
+                                                  void *overlapped, void *buffer,
+                                                  uint32_t buffer_size,
+                                                  uint32_t unknown) {
+    return FH1Shim_XMsgStartIORequestEx(g_original_xmsg_start_io_request_ex,
+        complete_overlapped, set_last_error, app, message, overlapped,
+        buffer, buffer_size, unknown);
+}
+
+void FH1GetDefaultShimTargets(FH1_INSTALL_TARGETS *targets) {
+    if (!targets) return;
+    targets->xam_nui_get_device_status =
+        (uint32_t)(uintptr_t)&wrapper_nui_get_device_status;
+    targets->xam_xstudio_request = (uint32_t)(uintptr_t)&wrapper_xstudio_request;
+    targets->xam_voice_is_active_process =
+        (uint32_t)(uintptr_t)&wrapper_voice_is_active_process;
+    targets->xam_voice_create = (uint32_t)(uintptr_t)&wrapper_voice_create;
+    targets->xam_voice_headset_present =
+        (uint32_t)(uintptr_t)&wrapper_voice_headset_present;
+    targets->xam_voice_close = (uint32_t)(uintptr_t)&wrapper_voice_close;
+    targets->xmsg_in_process_call =
+        (uint32_t)(uintptr_t)&wrapper_xmsg_in_process_call;
+    targets->xmsg_system_process_call =
+        (uint32_t)(uintptr_t)&wrapper_xmsg_system_process_call;
+    targets->xmsg_start_io_request =
+        (uint32_t)(uintptr_t)&wrapper_xmsg_start_io_request;
+    targets->xmsg_start_io_request_ex =
+        (uint32_t)(uintptr_t)&wrapper_xmsg_start_io_request_ex;
+}
