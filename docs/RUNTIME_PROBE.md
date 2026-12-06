@@ -17,8 +17,10 @@ For each module it:
 - cross-checks each occupied candidate against `XexGetProcedureAddress`.
 
 It also checks kernel ordinals `0x00C4` and `0x00C7` as infrastructure
-candidates for querying/changing page protection, and runs the candidate shim
-self-tests plus the synthetic export-slot overlay self-test. All tests operate
+candidates for querying/changing page protection, checks XAM ordinal `0x03EF`
+(`RtlSetLastError`) for overlapped-message completion, reports the XAM export
+pages' current protection flags, and runs the candidate shim self-tests plus
+the synthetic export-slot overlay self-test. All tests operate
 on local data; the probe does not patch the live kernel or XAM modules, change
 NAND, or modify game files.
 
