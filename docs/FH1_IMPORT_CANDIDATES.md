@@ -34,8 +34,6 @@ copyrighted game binaries are included here.
 | xam.xex | `XMsgStartIORequest` | `0x01F7` | FH1's XAM/Live message family is documented in its import analysis | Family documented; ordinal from Xenia table |
 | xam.xex | `XMsgCancelIORequest` | `0x01F8` | Same | Family documented; ordinal from Xenia table |
 | xam.xex | `XMsgStartIORequestEx` | `0x01FC` | Same | Family documented; ordinal from Xenia table |
-| xam.xex | `XMsgCompleteIORequest` | `0x01F5` | FH1 imports the XMsg family for XAM/Live app messages | Family documented; ordinal from Xenia table |
-| xam.xex | `XMsgCancelIORequest` | `0x01F8` | Same | Family documented; ordinal from Xenia table |
 | xam.xex | `NetDll_XNetGetTitleXnAddr` | `0x0049` | FH1 imports this network helper | Import documented; ordinal from Xenia table |
 | xam.xex | `XNetLogonGetTitleID` | `0x0136` | FH1 imports this logon helper | Import documented; ordinal from Xenia table |
 | xam.xex | `XGetAVPack` | `0x03CB` | Pinyon Shift records a confirmed import thunk for this API in the main image | Confirmed import in the documented USA image; ordinal agrees with Xenia table |
