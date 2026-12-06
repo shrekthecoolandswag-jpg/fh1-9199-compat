@@ -209,6 +209,9 @@ FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
         return FH1_EXPORT_PATCH_SLOT_OCCUPIED;
     }
 
+    if (target_address < image_base) {
+        return FH1_EXPORT_PATCH_INVALID_TARGET;
+    }
     relative = target_address - image_base;
     if (!relative) {
         return FH1_EXPORT_PATCH_INVALID_TARGET;
@@ -263,6 +266,7 @@ FH1_EXPORT_PATCH_RESULT FH1ReplaceXexExportSlot(
     if (previous_value) *previous_value = current;
     if (!current) return FH1_EXPORT_PATCH_SLOT_EMPTY;
 
+    if (target_address < image_base) return FH1_EXPORT_PATCH_INVALID_TARGET;
     relative = target_address - image_base;
     if (!relative) return FH1_EXPORT_PATCH_INVALID_TARGET;
     write_be32(bytes + XEX_EXPORT_HEADER_SIZE + index * 4u, relative);
