@@ -1,0 +1,141 @@
+#include "fh1_compat_installer.h"
+#include "fh1_xex_export_overlay.h"
+
+#include <assert.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+#define KERNEL_BASE 0x82000000u
+#define XAM_BASE 0x90000000u
+#define XAM_END 0x90100000u
+#define KERNEL_FIRST 0x00C4u
+#define XAM_FIRST 0x01F4u
+#define XAM_COUNT (0x03EFu - XAM_FIRST + 1u)
+#define TABLE_BYTES(n) (0x2Cu + (n) * 4u)
+
+static uint8_t kernel_table[TABLE_BYTES(4u)];
+static uint8_t xam_table[TABLE_BYTES(XAM_COUNT)] __attribute__((aligned(4096)));
+static uint32_t current_protection = 0x02u;
+
+static void put_be32(uint8_t *p, uint32_t v) {
+    p[0] = (uint8_t)(v >> 24);
+    p[1] = (uint8_t)(v >> 16);
+    p[2] = (uint8_t)(v >> 8);
+    p[3] = (uint8_t)v;
+}
+
+static uint32_t get_be32(const uint8_t *p) {
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
+           ((uint32_t)p[2] << 8) | p[3];
+}
+
+static void init_table(uint8_t *table, uint32_t count,
+                       uint32_t first, uint32_t image_base) {
+    memset(table, 0, TABLE_BYTES(count));
+    put_be32(table + 0x00, 0x48000000u);
+    put_be32(table + 0x04, 0x00485645u);
+    put_be32(table + 0x08, 0x48000000u);
+    put_be32(table + 0x20, image_base >> 16);
+    put_be32(table + 0x24, count);
+    put_be32(table + 0x28, first);
+}
+
+static void set_slot(uint8_t *table, uint32_t first,
+                     uint16_t ordinal, uint32_t value) {
+    put_be32(table + 0x2C + ((uint32_t)ordinal - first) * 4u, value);
+}
+
+static uint32_t query_protection(void *address) {
+    (void)address;
+    return current_protection;
+}
+
+static void set_protection(void *address, uint32_t size, uint32_t protection) {
+    (void)address;
+    assert(size == FH1_INSTALL_PAGE_SIZE);
+    current_protection = protection;
+}
+
+static void init_fixture(void) {
+    init_table(kernel_table, 4u, KERNEL_FIRST, KERNEL_BASE);
+    set_slot(kernel_table, KERNEL_FIRST, 0x00C4u, 0x1000u);
+    set_slot(kernel_table, KERNEL_FIRST, 0x00C7u, 0x2000u);
+
+    init_table(xam_table, XAM_COUNT, XAM_FIRST, XAM_BASE);
+    set_slot(xam_table, XAM_FIRST, 0x01F4u, 0x3000u);
+    set_slot(xam_table, XAM_FIRST, 0x01F5u, 0x4000u);
+    set_slot(xam_table, XAM_FIRST, 0x03EFu, 0x5000u);
+    current_protection = 0x02u;
+}
+
+static FH1_INSTALL_STATUS build_plan(FH1_INSTALL_PLAN *plan,
+                                     uint32_t target, int exact) {
+    const uint16_t xam_imports[] = {0x01F4u};
+    FH1_INSTALL_TARGETS targets;
+    memset(&targets, 0, sizeof(targets));
+    targets.xmsg_in_process_call = target;
+    targets.xam_image_end = XAM_END;
+    return FH1BuildXamShimInstallPlan(
+        kernel_table, sizeof(kernel_table), xam_table, sizeof(xam_table),
+        NULL, 0, xam_imports, 1, exact, &targets, plan);
+}
+
+static void test_provisional_manifest_rejected(void) {
+    FH1_INSTALL_PLAN plan;
+    init_fixture();
+    assert(build_plan(&plan, XAM_BASE + 0x10000u, 0) ==
+           FH1_INSTALL_PROVISIONAL_MANIFEST);
+}
+
+static void test_external_or_out_of_range_targets_rejected(void) {
+    FH1_INSTALL_PLAN plan;
+    init_fixture();
+    assert(build_plan(&plan, 0x91001000u, 1) ==
+           FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT);
+    assert(build_plan(&plan, XAM_BASE - 4u, 1) ==
+           FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT);
+}
+
+static void test_apply_and_restore_protection(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_RESULT result;
+    init_fixture();
+    assert(build_plan(&plan, XAM_BASE + 0x10000u, 1) == FH1_INSTALL_OK);
+    assert(plan.patch_count == 1u);
+    assert(plan.patches[0].kind == FH1_INSTALL_REPLACE_EXISTING);
+    assert(plan.patches[0].previous_value == 0x3000u);
+
+    result = FH1ApplyXamShimInstallPlan(
+        xam_table, sizeof(xam_table), &plan,
+        query_protection, set_protection);
+    assert(result.status == FH1_INSTALL_OK);
+    assert(result.patched_count == 1u);
+    assert(result.restored_page_count >= 1u);
+    assert(current_protection == 0x02u);
+    assert(get_be32(xam_table + 0x2C) == 0x10000u);
+}
+
+static void test_tampered_plan_target_rejected_and_rolled_back(void) {
+    FH1_INSTALL_PLAN plan;
+    FH1_INSTALL_RESULT result;
+    init_fixture();
+    assert(build_plan(&plan, XAM_BASE + 0x10000u, 1) == FH1_INSTALL_OK);
+    plan.patches[0].target_address = XAM_BASE - 4u;
+    result = FH1ApplyXamShimInstallPlan(
+        xam_table, sizeof(xam_table), &plan,
+        query_protection, set_protection);
+    assert(result.status == FH1_INSTALL_PATCH_FAILED);
+    assert(result.patched_count == 0u);
+    assert(current_protection == 0x02u);
+    assert(get_be32(xam_table + 0x2C) == 0x3000u);
+}
+
+int main(void) {
+    test_provisional_manifest_rejected();
+    test_external_or_out_of_range_targets_rejected();
+    test_apply_and_restore_protection();
+    test_tampered_plan_target_rejected_and_rolled_back();
+    puts("FH1 installer host tests passed");
+    return 0;
+}
