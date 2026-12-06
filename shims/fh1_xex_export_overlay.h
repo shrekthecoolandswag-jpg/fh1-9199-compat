@@ -8,6 +8,18 @@
 extern "C" {
 #endif
 
+typedef struct FH1_SHIM_EXPORT {
+    uint16_t ordinal;
+    uint32_t target_address;
+} FH1_SHIM_EXPORT;
+
+typedef struct FH1_SHIM_INSTALL_REPORT {
+    uint32_t installed;
+    uint32_t already_present;
+    uint32_t out_of_range;
+    uint32_t rejected;
+} FH1_SHIM_INSTALL_REPORT;
+
 typedef enum FH1_EXPORT_PATCH_RESULT {
     FH1_EXPORT_PATCH_OK = 0,
     FH1_EXPORT_PATCH_INVALID_ARGUMENT,
@@ -44,6 +56,11 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
  * This does not grow the export table, change its module ID/version, or install
  * a loader hook. It only edits a validated in-range empty ordinal slot.
  */
+FH1_EXPORT_PATCH_RESULT FH1InstallEmptyXexExportSlots(
+    void *table, size_t table_size, uint32_t module_image_base,
+    const FH1_SHIM_EXPORT *exports, size_t export_count,
+    FH1_SHIM_INSTALL_REPORT *report);
+
 FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
     void *table, size_t table_size, uint16_t ordinal,
     uint32_t target_address, uint32_t *previous_value);
