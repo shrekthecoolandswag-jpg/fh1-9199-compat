@@ -51,7 +51,7 @@ static XNotifyQueueUI_t g_notify;
 
 
 static const u16 kernel_support_candidates[] = { 0x00C4, 0x00C7 };
-static const u16 xam_support_candidates[] = { 0x03EF };
+static const u16 xam_support_candidates[] = { 0x01F5, 0x03EF };
 
 static unsigned int g_shim_completion_count;
 static void *g_shim_completed_overlapped;
