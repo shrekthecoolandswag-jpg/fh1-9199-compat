@@ -492,8 +492,6 @@ int main(void)
     queue_ascii("FH1 9199 export probe starting");
     report_module_layout(kernel, "KRNL");
     report_module_layout(xam, "XAM");
-    report_export_table(kernel, "KRNL exports");
-    report_export_table(xam, "XAM exports");
     queue_ascii(run_shim_selftest() ? "FH1 shim self-test: PASS" : "FH1 shim self-test: FAIL");
     queue_ascii(run_export_overlay_selftest() ? "Export overlay self-test: PASS" : "Export overlay self-test: FAIL");
     g_probe_status[2] = probe_list(kernel, "KRNL", kernel_candidates,
