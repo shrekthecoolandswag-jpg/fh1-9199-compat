@@ -483,6 +483,6 @@ int main(void)
                sizeof(kernel_support_candidates) / sizeof(kernel_support_candidates[0]));
     g_probe_status[4] = g_notify_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
-    queue_ascii("FH1 probe complete; candidate-only results");
+    queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 probe complete; exact imports" : "FH1 probe complete; candidate-only results");
     return 0;
 }
