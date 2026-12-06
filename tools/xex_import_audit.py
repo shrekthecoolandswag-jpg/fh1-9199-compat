@@ -38,41 +38,100 @@ def read_be32(image: bytes, address: int, load_address: int) -> int:
     return struct.unpack_from(">I", image, offset)[0]
 
 
-def decode_import_pairs(library: dict[str, Any], image: bytes,
-                        load_address: int) -> list[dict[str, Any]]:
-    records = library.get("records")
-    if not isinstance(records, list) or len(records) % 2:
-        raise ValueError(
-            f"{library.get('name', '<unnamed>')}: import record list is not "
-            "an even-length IAT/thunk address sequence"
-        )
+def decode_import_records(
+    library: dict[str, Any], image: bytes, load_address: int
+) -> list[dict[str, Any]]:
+    """Decode the ordered XEX import-record stream.
 
-    decoded = []
-    for index in range(0, len(records), 2):
-        iat_address, thunk_address = records[index:index + 2]
-        if not isinstance(iat_address, int) or not isinstance(thunk_address, int):
+    Type 0 records create IAT imports. A following type 1 record with the same
+    ordinal supplies that import's function thunk. Variable imports may have
+    only a type 0 record, so the raw record count need not be even.
+    """
+    records = library.get("records")
+    if not isinstance(records, list):
+        raise ValueError(f"{library.get('name', '<unnamed>')}: missing import records")
+
+    decoded: list[dict[str, Any]] = []
+    previous_import: dict[str, Any] | None = None
+
+    for record_index, address in enumerate(records):
+        if not isinstance(address, int):
             raise ValueError("non-integer address in xex2ool import records")
 
-        iat_word = read_be32(image, iat_address, load_address)
-        thunk_word = read_be32(image, thunk_address, load_address)
-        iat_type = (iat_word >> 24) & 0xFF
-        thunk_type = (thunk_word >> 24) & 0xFF
-        iat_ordinal = iat_word & 0xFFFF
-        thunk_ordinal = thunk_word & 0xFFFF
+        word = read_be32(image, address, load_address)
+        record_type = (word >> 24) & 0xFF
+        ordinal = word & 0xFFFF
+        common = {
+            "record_index": record_index,
+            "ordinal": ordinal,
+            "ordinal_hex": f"0x{ordinal:04X}",
+            "record_type": record_type,
+            "record_address": f"0x{address:08X}",
+            "raw_descriptor": f"0x{word:08X}",
+        }
+
+        if record_type == 0:
+            entry = {
+                "index": len(decoded),
+                "ordinal": ordinal,
+                "ordinal_hex": f"0x{ordinal:04X}",
+                "iat_address": f"0x{address:08X}",
+                "thunk_address": None,
+                "iat_record_type": 0,
+                "thunk_record_type": None,
+                "iat_thunk_ordinals_match": None,
+                "record_types_valid": True,
+                "raw_iat_descriptor": f"0x{word:08X}",
+                "raw_thunk_descriptor": None,
+                "import_kind": "variable_or_unpaired",
+            }
+            decoded.append(entry)
+            previous_import = entry
+            continue
+
+        if record_type == 1:
+            if previous_import is None or previous_import["thunk_address"] is not None:
+                decoded.append({
+                    **common,
+                    "index": len(decoded),
+                    "iat_address": None,
+                    "thunk_address": f"0x{address:08X}",
+                    "iat_record_type": None,
+                    "thunk_record_type": 1,
+                    "iat_thunk_ordinals_match": False,
+                    "record_types_valid": False,
+                    "raw_iat_descriptor": None,
+                    "raw_thunk_descriptor": f"0x{word:08X}",
+                    "import_kind": "orphan_thunk",
+                })
+                continue
+
+            previous_import["thunk_address"] = f"0x{address:08X}"
+            previous_import["thunk_record_type"] = 1
+            previous_import["iat_thunk_ordinals_match"] = (
+                previous_import["ordinal"] == ordinal
+            )
+            previous_import["record_types_valid"] = True
+            previous_import["raw_thunk_descriptor"] = f"0x{word:08X}"
+            previous_import["import_kind"] = "function"
+            previous_import = None
+            continue
 
         decoded.append({
-            "index": index // 2,
-            "ordinal": iat_ordinal,
-            "ordinal_hex": f"0x{iat_ordinal:04X}",
-            "iat_address": f"0x{iat_address:08X}",
-            "thunk_address": f"0x{thunk_address:08X}",
-            "iat_record_type": iat_type,
-            "thunk_record_type": thunk_type,
-            "iat_thunk_ordinals_match": iat_ordinal == thunk_ordinal,
-            "record_types_valid": iat_type == 0 and thunk_type == 1,
-            "raw_iat_descriptor": f"0x{iat_word:08X}",
-            "raw_thunk_descriptor": f"0x{thunk_word:08X}",
+            **common,
+            "index": len(decoded),
+            "iat_address": None,
+            "thunk_address": None,
+            "iat_record_type": None,
+            "thunk_record_type": None,
+            "iat_thunk_ordinals_match": False,
+            "record_types_valid": False,
+            "raw_iat_descriptor": None,
+            "raw_thunk_descriptor": None,
+            "import_kind": "unknown_record_type",
         })
+        previous_import = None
+
     return decoded
 
 
@@ -99,7 +158,7 @@ def inspect_xex(path: Path, xex2ool: str) -> dict[str, Any]:
 
     library_reports = []
     for library in libraries:
-        decoded = decode_import_pairs(library, image, load_address)
+        decoded = decode_import_records(library, image, load_address)
         library_reports.append({
             "name": library.get("name"),
             "import_id": library.get("import_id"),
@@ -107,37 +166,52 @@ def inspect_xex(path: Path, xex2ool: str) -> dict[str, Any]:
             "version": library.get("version"),
             "version_min": library.get("version_min"),
             "record_count": len(library.get("records", [])),
-            "import_count": sum(1 for entry in decoded if entry["iat_address"] is not None),
+            "import_count": sum(
+                1 for entry in decoded if entry["iat_address"] is not None
+            ),
+            "all_record_types_valid": all(entry["record_types_valid"] for entry in decoded),
+            "all_iat_thunk_ordinals_match": all(
+                entry["iat_thunk_ordinals_match"] is not False for entry in decoded
+            ),
             "imports": decoded,
         })
 
     all_imports = [entry for lib in library_reports for entry in lib["imports"]]
+    execution_info = info.get("execution_info") or {}
     return {
         "module": path.name,
         "sha256": digest,
-        "title_id": (info.get("execution_info") or {}).get("title_id"),
-        "media_id": (info.get("execution_info") or {}).get("media_id"),
-        "version": (info.get("execution_info") or {}).get("version"),
-        "base_version": (info.get("execution_info") or {}).get("base_version"),
+        "title_id": execution_info.get("title_id"),
+        "media_id": execution_info.get("media_id"),
+        "version": execution_info.get("version"),
+        "base_version": execution_info.get("base_version"),
         "load_address": f"0x{load_address:08X}",
         "image_size": info.get("image_size"),
         "extracted_image_size": len(image),
         "library_count": len(library_reports),
-        "import_count": len(all_imports),
-        "all_record_types_valid": all(x["record_types_valid"] for x in all_imports),
-        "all_iat_thunk_ordinals_match": all(x["iat_thunk_ordinals_match"] for x in all_imports),
+        "import_count": sum(1 for entry in all_imports if entry["iat_address"] is not None),
+        "all_record_types_valid": all(entry["record_types_valid"] for entry in all_imports),
+        "all_iat_thunk_ordinals_match": all(
+            entry["iat_thunk_ordinals_match"] is not False for entry in all_imports
+        ),
         "libraries": library_reports,
     }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("xex", nargs="+", type=Path,
-                        help="XEX modules to audit (e.g. default.xex and facade modules)")
-    parser.add_argument("--xex2ool", default="xex2ool",
-                        help="xex2ool executable (default: xex2ool on PATH)")
-    parser.add_argument("-o", "--output", type=Path,
-                        help="write JSON report to this path instead of stdout")
+    parser.add_argument(
+        "xex", nargs="+", type=Path,
+        help="XEX modules to audit (e.g. default.xex and facade modules)",
+    )
+    parser.add_argument(
+        "--xex2ool", default="xex2ool",
+        help="xex2ool executable (default: xex2ool on PATH)",
+    )
+    parser.add_argument(
+        "-o", "--output", type=Path,
+        help="write JSON report to this path instead of stdout",
+    )
     args = parser.parse_args()
 
     executable = shutil.which(args.xex2ool)
@@ -147,17 +221,19 @@ def main() -> int:
     report = {
         "format": "fh1-9199-import-audit-v1",
         "method": (
-            "xex2ool parses XEX import-library address pairs and extracts the "
-            "decrypted PE image. Each descriptor is read big-endian at its "
-            "virtual address minus the XEX load address. Descriptor type is "
-            "the top byte; ordinal is the low 16 bits."
+            "xex2ool parses the ordered XEX import-record addresses and extracts "
+            "the decrypted PE image. Each descriptor is read big-endian at its "
+            "virtual address minus the XEX load address. Type 0 records are IAT "
+            "imports; a following type 1 record with the same ordinal is the "
+            "function thunk. Variable imports may have only type 0. Descriptor "
+            "type is the top byte; ordinal is the low 16 bits."
         ),
         "modules": [inspect_xex(path, executable) for path in args.xex],
         "limitations": [
             "Ordinal extraction is structural; it does not prove an export exists on retail 9199.",
             "Library version metadata is not proof of API presence or absence.",
             "Names must be resolved against an exact-build export inventory.",
-            "This tool does not modify XEX files or create a compatibility patch."
+            "This tool does not modify XEX files or create a compatibility patch.",
         ],
     }
     rendered = json.dumps(report, indent=2) + "\n"
