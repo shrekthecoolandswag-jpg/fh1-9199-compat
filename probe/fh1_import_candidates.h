@@ -15,7 +15,7 @@ static const uint16_t fh1_kernel_candidates[] = {
     0x0318, 0x031F, 0x0323, 0x0324, 0x0332, 0x0333, 0x0334, 0x0335,
     0x034D, 0x0350, 0x0351, 0x0353, 0x0355, 0x0357
 };
-#define FH1_KERNEL_CANDIDATE_COUNT \
+#define FH1_KERNEL_CANDIDATES_COUNT \
     ((unsigned int)(sizeof(fh1_kernel_candidates) / sizeof(fh1_kernel_candidates[0])))
 
 static const uint16_t fh1_xam_candidates[] = {
@@ -27,7 +27,7 @@ static const uint16_t fh1_xam_candidates[] = {
     0x086C, 0x086D, 0x0870, 0x0873, 0x0880, 0x0881, 0x0883,
     0x0895, 0x08DD
 };
-#define FH1_XAM_CANDIDATE_COUNT \
+#define FH1_XAM_CANDIDATES_COUNT \
     ((unsigned int)(sizeof(fh1_xam_candidates) / sizeof(fh1_xam_candidates[0])))
 
 #endif
