@@ -282,69 +282,205 @@ static void report_module_layout(MODULE_HANDLE module, const char *label)
     queue_ascii(line);
 }
 
+
+typedef struct FH1_EXPORT_VIEW {
+    const volatile u8 *table;
+    u32 image_base;
+    u32 first_ordinal;
+    u32 count;
+} FH1_EXPORT_VIEW;
+
+static u32 read_be32_volatile(const volatile u8 *p)
+{
+    return ((u32)p[0] << 24) | ((u32)p[1] << 16) |
+           ((u32)p[2] << 8) | (u32)p[3];
+}
+
+static int get_export_view(MODULE_HANDLE module, FH1_EXPORT_VIEW *view)
+{
+    const volatile u8 *xex = (const volatile u8 *)module->XexHeaderBase;
+    const volatile u8 *security;
+    const volatile u8 *table;
+    u32 header_size, security_offset, export_table_va;
+    u32 image_start = (u32)module->ImageBase;
+    u32 image_end = image_start + module->SizeOfNtImage;
+    u32 count, base;
+    u32 table_va;
+
+    if (!xex || !view || read_be32_volatile(xex) != 0x58455832)
+        return 0; /* XEX2 only */
+    header_size = read_be32_volatile(xex + 0x08);
+    security_offset = read_be32_volatile(xex + 0x10);
+    if (header_size < 0x18 || security_offset > header_size ||
+        header_size - security_offset < 0x164)
+        return 0;
+
+    security = xex + security_offset;
+    export_table_va = read_be32_volatile(security + 0x160);
+    if (!export_table_va || image_end < image_start ||
+        image_end - image_start < 0x2C ||
+        export_table_va < image_start ||
+        export_table_va > image_end - 0x2C)
+        return 0;
+
+    table_va = export_table_va;
+    table = (const volatile u8 *)table_va;
+    if (read_be32_volatile(table + 0x00) != 0x48000000 ||
+        read_be32_volatile(table + 0x04) != 0x00485645 ||
+        read_be32_volatile(table + 0x08) != 0x48000000)
+        return 0;
+
+    count = read_be32_volatile(table + 0x24);
+    base = read_be32_volatile(table + 0x28);
+    if (count > 0x10000 || base > 0xFFFF || base + count > 0x10000)
+        return 0;
+    if (count > (image_end - table_va - 0x2C) / 4)
+        return 0;
+
+    view->table = table;
+    view->image_base = read_be32_volatile(table + 0x20) << 16;
+    view->first_ordinal = base;
+    view->count = count;
+    if (view->image_base != image_start)
+        return 0;
+    return 1;
+}
+
 static unsigned int probe_list(MODULE_HANDLE module, const char *label,
                                const u16 *ordinals, unsigned int count)
 {
     unsigned int missing[64];
     unsigned int missing_count = 0;
     unsigned int present_count = 0;
+    unsigned int empty_count = 0;
+    unsigned int range_count = 0;
+    unsigned int mismatch_count = 0;
+    FH1_EXPORT_VIEW view;
 
-    for (unsigned int i = 0; i < count; i++) {
-        void *address = 0;
-        XexGetProcedureAddress(module, ordinals[i], &address);
-        if (address) {
-            present_count++;
-        } else if (missing_count < sizeof(missing) / sizeof(missing[0])) {
-            missing[missing_count++] = ordinals[i];
-        }
+    if (!get_export_view(module, &view)) {
+        char unavailable[96];
+        unsigned int n = 0;
+        for (unsigned int i = 0; label[i] && n < 80; i++)
+            append_char(unavailable, &n, label[i]);
+        append_char(unavailable, &n, ' ');
+        append_char(unavailable, &n, 'e');
+        append_char(unavailable, &n, 'x');
+        append_char(unavailable, &n, 'p');
+        append_char(unavailable, &n, 'o');
+        append_char(unavailable, &n, 'r');
+        append_char(unavailable, &n, 't');
+        append_char(unavailable, &n, ' ');
+        append_char(unavailable, &n, 't');
+        append_char(unavailable, &n, 'a');
+        append_char(unavailable, &n, 'b');
+        append_char(unavailable, &n, 'l');
+        append_char(unavailable, &n, 'e');
+        append_char(unavailable, &n, ' ');
+        append_char(unavailable, &n, 'u');
+        append_char(unavailable, &n, 'n');
+        append_char(unavailable, &n, 'a');
+        append_char(unavailable, &n, 'v');
+        append_char(unavailable, &n, 'a');
+        append_char(unavailable, &n, 'i');
+        append_char(unavailable, &n, 'l');
+        append_char(unavailable, &n, 'a');
+        append_char(unavailable, &n, 'b');
+        append_char(unavailable, &n, 'l');
+        append_char(unavailable, &n, 'e');
+        unavailable[n] = 0;
+        queue_ascii(unavailable);
+        return 0;
     }
 
-    char line[96];
-    unsigned int n = 0;
-    for (unsigned int i = 0; label[i] && n < 80; i++)
-        append_char(line, &n, label[i]);
-    append_char(line, &n, ' ');
-    append_char(line, &n, 'p');
-    append_char(line, &n, 'r');
-    append_char(line, &n, 'e');
-    append_char(line, &n, 's');
-    append_char(line, &n, ' ');
-    append_char(line, &n, (char)('0' + (present_count / 10) % 10));
-    append_char(line, &n, (char)('0' + present_count % 10));
-    append_char(line, &n, '/');
-    append_char(line, &n, (char)('0' + (count / 10) % 10));
-    append_char(line, &n, (char)('0' + count % 10));
-    append_char(line, &n, ' ');
-    append_char(line, &n, 'm');
-    append_char(line, &n, 'i');
-    append_char(line, &n, 's');
-    append_char(line, &n, 's');
-    append_char(line, &n, ':');
-    append_char(line, &n, ' ');
-    if (!missing_count) {
-        const char *ok = "none";
-        for (unsigned int i = 0; ok[i] && n < 80; i++) append_char(line, &n, ok[i]);
+    for (unsigned int i = 0; i < count; i++) {
+        u32 ordinal = ordinals[i];
+        u32 slot_offset;
+        void *resolved = 0;
+        if (ordinal < view.first_ordinal ||
+            ordinal >= view.first_ordinal + view.count) {
+            range_count++;
+            if (missing_count < sizeof(missing) / sizeof(missing[0]))
+                missing[missing_count++] = ordinal;
+            continue;
+        }
+        slot_offset = read_be32_volatile(
+            view.table + 0x2C + (ordinal - view.first_ordinal) * 4);
+        if (!slot_offset) {
+            empty_count++;
+            if (missing_count < sizeof(missing) / sizeof(missing[0]))
+                missing[missing_count++] = ordinal;
+            continue;
+        }
+        present_count++;
+        XexGetProcedureAddress(module, ordinal, &resolved);
+        if ((u32)resolved != view.image_base + slot_offset)
+            mismatch_count++;
+    }
+
+    {
+        char line[96];
+        unsigned int n = 0;
+        for (unsigned int i = 0; label[i] && n < 80; i++)
+            append_char(line, &n, label[i]);
+        append_char(line, &n, ' ');
+        append_char(line, &n, 'p');
+        append_char(line, &n, 'r');
+        append_char(line, &n, 'e');
+        append_char(line, &n, 's');
+        append_char(line, &n, ' ');
+        append_hex32(line, &n, present_count);
+        append_char(line, &n, '/');
+        append_hex32(line, &n, count);
+        append_char(line, &n, ' ');
+        append_char(line, &n, 'e');
+        append_char(line, &n, 'm');
+        append_char(line, &n, 'p');
+        append_char(line, &n, 't');
+        append_char(line, &n, 'y');
+        append_char(line, &n, '=');
+        append_hex32(line, &n, empty_count);
+        append_char(line, &n, ' ');
+        append_char(line, &n, 'r');
+        append_char(line, &n, 'a');
+        append_char(line, &n, 'n');
+        append_char(line, &n, 'g');
+        append_char(line, &n, 'e');
+        append_char(line, &n, '=');
+        append_hex32(line, &n, range_count);
+        append_char(line, &n, ' ');
+        append_char(line, &n, 'm');
+        append_char(line, &n, 'i');
+        append_char(line, &n, 's');
+        append_char(line, &n, 'm');
+        append_char(line, &n, 'a');
+        append_char(line, &n, 't');
+        append_char(line, &n, 'c');
+        append_char(line, &n, 'h');
+        append_char(line, &n, '=');
+        append_hex32(line, &n, mismatch_count);
         line[n] = 0;
         queue_ascii(line);
-    } else {
-        for (unsigned int i = 0; i < missing_count; i += 7) {
-            n = 0;
-            for (unsigned int j = 0; label[j] && n < 80; j++) append_char(line, &n, label[j]);
-            append_char(line, &n, ' ');
-            append_char(line, &n, 'm');
-            append_char(line, &n, 'i');
-            append_char(line, &n, 's');
-            append_char(line, &n, 's');
-            append_char(line, &n, ':');
-            append_char(line, &n, ' ');
-            unsigned int end = i + 7 < missing_count ? i + 7 : missing_count;
-            for (unsigned int j = i; j < end; j++) {
-                if (j != i) append_char(line, &n, ' ');
-                append_hex(line, &n, (u16)missing[j]);
-            }
-            line[n] = 0;
-            queue_ascii(line);
+    }
+
+    for (unsigned int i = 0; i < missing_count; i += 7) {
+        char line[96];
+        unsigned int n = 0;
+        unsigned int end = i + 7 < missing_count ? i + 7 : missing_count;
+        for (unsigned int j = 0; label[j] && n < 80; j++)
+            append_char(line, &n, label[j]);
+        append_char(line, &n, ' ');
+        append_char(line, &n, 'm');
+        append_char(line, &n, 'i');
+        append_char(line, &n, 's');
+        append_char(line, &n, 's');
+        append_char(line, &n, ':');
+        append_char(line, &n, ' ');
+        for (unsigned int j = i; j < end; j++) {
+            if (j != i) append_char(line, &n, ' ');
+            append_hex(line, &n, (u16)missing[j]);
         }
+        line[n] = 0;
+        queue_ascii(line);
     }
     return present_count;
 }
