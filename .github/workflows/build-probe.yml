@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p xenon-forge-template/title xenon-forge-template/shims
-          cp probe/retail9199_export_probe.c xenon-forge-template/title/retail9199_export_probe.c
+          cp probe/retail9199_export_probe.c probe/fh1_import_candidates.h xenon-forge-template/title/retail9199_export_probe.c
           cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h xenon-forge-template/shims/
           cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h xenon-forge-template/title/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
