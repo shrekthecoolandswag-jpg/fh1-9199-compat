@@ -73,7 +73,7 @@ The repository currently contains:
 - a local XEX import-audit tool with synthetic tests and a generated-XEX self-test;
 - a read-only runtime export probe, with FH1-related and broader candidate ordinals;
 - a bounded export-table slot writer with host tests and a synthetic in-title self-test;
-- candidate C shims for no-device NUI, XStudio polling, and FH1's XAM app message,
+- candidate C shims for no-device NUI, XStudio polling, four Xenia-matched voice stubs, and FH1's XAM app message,
   with host-side unit tests and cross-compilation checks in CI;
 - evidence and test documentation.
 
