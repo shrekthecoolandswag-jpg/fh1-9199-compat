@@ -4,18 +4,18 @@ No row is marked passed until observed on physical retail kernel 9199.
 
 | Stage | Expected evidence | Status |
 |---|---|---|
-| XEX metadata extraction | Three module reports, hashes and versions | Not run here |
-| Import ordinal extraction | Complete per-module ordinal manifest | Pending |
-| 9199 kernel export inventory | Exact-build evidence for each ordinal | Pending |
-| 9199 XAM export inventory | Exact-build evidence for each ordinal | Pending |
-| Loader patch build | XeBuild toolchain output and patch record validation | Pending |
-| Compatibility layer build | Reproducible CI artifact | Pending |
-| Loader acceptance | Console boots title past import binding | Pending |
-| Main menu | Stable menu and controller input | Pending |
-| Offline gameplay | Stable race/free-roam session | Pending |
-| Save/load | Save persists across restart | Pending |
-| Audio | Music, effects, voice paths handled | Pending |
-| Dashboard return | Clean exit without hang | Pending |
+| XEX metadata extraction | Three module reports, hashes and versions | Tool ready; not run on disc modules here |
+| Import ordinal extraction | Complete per-module ordinal manifest | Tool + synthetic CI tests ready; disc run pending |
+| 9199 kernel export inventory | Exact-build evidence for each imported ordinal | Runtime probe build pending |
+| 9199 XAM export inventory | Exact-build evidence for each imported ordinal | Runtime probe build pending |
+| Loader patch build | XeBuild toolchain output and patch record validation | Source fragment only |
+| Compatibility layer build | Reproducible CI artifact | Not started |
+| Loader acceptance | Console boots title past import binding | Not tested |
+| Main menu | Stable menu and controller input | Not tested |
+| Offline gameplay | Stable race/free-roam session | Not tested |
+| Save/load | Save persists across restart | Not tested |
+| Audio | Music, effects, voice paths handled | Not tested |
+| Dashboard return | Clean exit without hang | Not tested |
 
 ## Required test record
 
