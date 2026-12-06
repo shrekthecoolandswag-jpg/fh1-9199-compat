@@ -87,7 +87,7 @@ int main(void) {
 
     put32(table, 0);
     assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
-        0x90001000, NULL) == FH1_EXPORT_PATCH_BAD_MAGIC);
+        0x90001000, NULL) == FH1_EXPORT_PATCH_BAD_EXPORT_TABLE);
     put32(table, 0x48000000);
     assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
         0x90001002, NULL) == FH1_EXPORT_PATCH_INVALID_ARGUMENT);
