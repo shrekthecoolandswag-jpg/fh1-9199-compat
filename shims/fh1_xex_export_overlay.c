@@ -124,11 +124,17 @@ FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
         return FH1_EXPORT_PATCH_BAD_EXPORT_TABLE;
     }
 
-    image_base = read_be32(bytes + 0x20) << 16;
+    {
+        uint32_t imagebase_word = read_be32(bytes + 0x20);
+        if (!imagebase_word || imagebase_word > 0xFFFFu) {
+            return FH1_EXPORT_PATCH_INVALID_TABLE;
+        }
+        image_base = imagebase_word << 16;
+    }
     count = read_be32(bytes + 0x24);
     base = read_be32(bytes + 0x28);
 
-    if (!image_base || base > 0xFFFFu || count > 0x10000u - base) {
+    if (base > 0xFFFFu || count > 0x10000u - base) {
         return FH1_EXPORT_PATCH_INVALID_TABLE;
     }
     if (count > (uint32_t)((table_size - XEX_EXPORT_HEADER_SIZE) / 4u)) {
