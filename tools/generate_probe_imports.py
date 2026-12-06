@@ -11,6 +11,11 @@ import json
 from pathlib import Path
 from typing import Any
 
+FH1_TITLE_ID = 0x4D5309C9
+REQUIRED_MODULES = {
+    "default.xex", "xmediafacade_default.xex", "speechfacade_default.xex",
+}
+
 SUPPORTED_LIBRARIES = {
     "xboxkrnl.exe": "kernel", "xboxkrnl": "kernel",
     "xam.xex": "xam", "xam": "xam",
@@ -35,6 +40,7 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
         if not isinstance(module_name, str) or not module_name:
             raise ValueError("module entry has no module name")
         source_modules.append(module_name)
+        module_key = Path(module_name.replace(chr(92), "/")).name.casefold()
         if module.get("title_id") != FH1_TITLE_ID:
             raise ValueError(
                 f"{module_name}: expected FH1 title ID 0x{FH1_TITLE_ID:08X}, "
@@ -79,7 +85,8 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
                     seen[family].add(ordinal)
                     collected[family].append(ordinal)
 
-    missing_modules = REQUIRED_MODULES.difference(source_modules)
+    present_modules = {Path(name.replace(chr(92), "/")).name.casefold() for name in source_modules}
+    missing_modules = REQUIRED_MODULES.difference(present_modules)
     if missing_modules:
         raise ValueError(
             "incomplete FH1 module set; missing: " + ", ".join(sorted(missing_modules))
