@@ -37,7 +37,11 @@ copyrighted game binaries are included here.
 | xam.xex | `XGetAVPack` | `0x03CB` | Pinyon Shift records a confirmed import thunk for this API in the main image | Confirmed import in the documented USA image; ordinal agrees with Xenia table |
 | xam.xex | `XamXStudioRequest` | `0x0686` | FH1 polls request 0x1003 from its Kinect/speech path | Call path documented; ordinal from Xenia table |
 | xam.xex | `XamNuiGetDeviceStatus` | `0x0885` | FH1 queries Kinect/NUI device status | Call path documented; ordinal from Xenia table |
+| xam.xex | `XamVoiceCreate` | `0x030C` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
+| xam.xex | `XamVoiceHeadsetPresent` | `0x030D` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
+| xam.xex | `XamVoiceClose` | `0x030F` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
 | xam.xex | `XamVoiceGetMicArrayStatus` | `0x0318` | Speech facade's voice/microphone path | Public reverse-engineering evidence; ordinal from Xenia table |
+| xam.xex | `XamVoiceIsActiveProcess` | `0x0497` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
 
 The ordinal column is cross-referenced against the public Xenia export tables:
 - `xboxkrnl_table.inc`
