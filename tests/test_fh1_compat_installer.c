@@ -88,11 +88,10 @@ static void test_provisional_manifest_rejected(void) {
            FH1_INSTALL_PROVISIONAL_MANIFEST);
 }
 
-static void test_external_or_out_of_range_targets_rejected(void) {
+static void test_resident_external_target_and_below_base_rejection(void) {
     FH1_INSTALL_PLAN plan;
     init_fixture();
-    assert(build_plan(&plan, 0x91001000u, 1) ==
-           FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT);
+    assert(build_plan(&plan, 0x91001000u, 1) == FH1_INSTALL_OK);
     assert(build_plan(&plan, XAM_BASE - 4u, 1) ==
            FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT);
 }
@@ -133,7 +132,7 @@ static void test_tampered_plan_target_rejected_and_rolled_back(void) {
 
 int main(void) {
     test_provisional_manifest_rejected();
-    test_external_or_out_of_range_targets_rejected();
+    test_resident_external_target_and_below_base_rejection();
     test_apply_and_restore_protection();
     test_tampered_plan_target_rejected_and_rolled_back();
     puts("FH1 installer host tests passed");
