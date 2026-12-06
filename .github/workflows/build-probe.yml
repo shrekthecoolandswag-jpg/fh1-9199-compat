@@ -43,10 +43,11 @@ jobs:
       - name: Prepare standalone probe title
         run: |
           set -euo pipefail
-          mkdir -p xenon-forge-template/title xenon-forge-template/shims
+          mkdir -p xenon-forge-template/title xenon-forge-template/shims xenon-forge-template/system-module
           cp probe/retail9199_export_probe.c probe/fh1_import_candidates.h xenon-forge-template/title/
           cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h shims/fh1_compat_installer.c shims/fh1_compat_installer.h xenon-forge-template/shims/
           cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h shims/fh1_compat_installer.h xenon-forge-template/title/
+          cp plugin/fh1_compat_plugin.c probe/fh1_import_candidates.h xenon-forge-template/system-module/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
           load("@xbox360//buck:xex.bzl", "xbox360_c_library")
 
@@ -73,6 +74,24 @@ jobs:
           version = "1.0.0.0"
           EOF
 
+          cat > xenon-forge-template/system-module/BUCK <<'EOF'
+          load("@xbox360//buck:xex.bzl", "xbox360_c_title")
+
+          xbox360_c_title(
+              name = "fh1-9199-compat-plugin",
+              srcs = ["fh1_compat_plugin.c"],
+              deps = ["@xbox360//src/sdk:crt-dll", "//shims:fh1_xam_shims"],
+              manifest = "xex.toml",
+              compiler_flags = ["-Wall", "-Wextra", "-Werror"],
+          )
+          EOF
+          cat > xenon-forge-template/system-module/xex.toml <<'EOF'
+          load_address = 0x91c00000
+          image_flags = ["SMALL_PAGES"]
+          module_flags = ["DLL"]
+          version = "1.0.0.0"
+          EOF
+
       - name: Bootstrap pinned Buck2
         working-directory: xenon-forge-template
         run: ./bootstrap.sh
@@ -86,6 +105,10 @@ jobs:
           test -s ../out/fh1_9199_export_probe.xex
           file ../out/fh1_9199_export_probe.xex
           sha256sum ../out/fh1_9199_export_probe.xex
+          ./bin/buck2 build //system-module:fh1-9199-compat-plugin --out ../out/fh1_9199_compat_plugin.xex
+          test -s ../out/fh1_9199_compat_plugin.xex
+          file ../out/fh1_9199_compat_plugin.xex
+          sha256sum ../out/fh1_9199_compat_plugin.xex
 
       - name: Install pinned xex2ool for parser self-test
         uses: dtolnay/rust-toolchain@stable
@@ -122,6 +145,7 @@ jobs:
           name: fh1-9199-compat-pretest
           path: |
             out/fh1_9199_export_probe.xex
+            out/fh1_9199_compat_plugin.xex
             out/probe-import-audit.json
             out/fh1_9199_patch_records.bin
           if-no-files-found: error
