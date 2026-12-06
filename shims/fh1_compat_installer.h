@@ -41,9 +41,6 @@ typedef struct FH1_INSTALL_TARGETS {
     uint32_t xam_voice_create;
     uint32_t xam_voice_headset_present;
     uint32_t xam_voice_close;
-    /* Exclusive end of the XAM image; replacement targets must be resident
-     * inside [XAM image base, xam_image_end). */
-    uint32_t xam_image_end;
     uint32_t xmsg_in_process_call;
     uint32_t xmsg_system_process_call;
     uint32_t xmsg_start_io_request;
@@ -62,7 +59,6 @@ typedef struct FH1_INSTALL_PLAN {
     uint32_t xam_slot_count;
     uint32_t xam_base_ordinal;
     uint32_t xam_table_size;
-    uint32_t xam_image_end;
     uint32_t original_xmsg_in_process_call;
     uint32_t original_xmsg_system_process_call;
     uint32_t original_xmsg_start_io_request;
@@ -105,8 +101,8 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
     FH1_QUERY_ADDRESS_PROTECT query_protect,
     FH1_SET_ADDRESS_PROTECT set_protect);
 
-/* Supply XAM-resident trampoline addresses; pointers into this installer
- * module are not valid XAM-relative export targets. */
+/* The wrapper module must remain resident. XEX export offsets are resolved
+ * as XAM image base + offset; targets must therefore be above that base. */
 
 #ifdef __cplusplus
 }
