@@ -5,7 +5,8 @@
 1. Use public FH1 reverse-engineering evidence to identify the documented modules, API paths, and known import candidates.
 2. Record the known disc-revision mismatch: the public Pinyon Shift analysis uses USA MS-2505 version 0.0.0.10 (media ID 2DC7007B), while the previously documented Europe/Asia disc is version 0.0.0.7 (media ID 2B7A1346).
 3. Keep `tools/xex_import_audit.py` as the local-only path for an exact module manifest if the relevant XEX files become available in a local analysis environment. Do not require the user to upload copyrighted executables.
-4. Do not treat the public candidate list as the exact import manifest for the user's disc revision.
+4. Use `tools/generate_probe_imports.py` on the local audit report to replace the probe's provisional candidate header with the exact unique imports from the audited three-module set.
+5. Do not treat the public candidate list as the exact import manifest for the user's disc revision.
 
 ## Phase 2 — establish exact 9199 exports
 
