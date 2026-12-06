@@ -44,16 +44,16 @@ jobs:
           set -euo pipefail
           mkdir -p xenon-forge-template/title xenon-forge-template/shims
           cp probe/retail9199_export_probe.c probe/fh1_import_candidates.h xenon-forge-template/title/
-          cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h xenon-forge-template/shims/
-          cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h xenon-forge-template/title/
+          cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h shims/fh1_compat_installer.c shims/fh1_compat_installer.h xenon-forge-template/shims/
+          cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h shims/fh1_compat_installer.h xenon-forge-template/title/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
           load("@xbox360//buck:xex.bzl", "xbox360_c_library")
 
           xbox360_c_library(
               name = "fh1_xam_shims",
               visibility = ["PUBLIC"],
-              srcs = ["fh1_xam_shims.c", "fh1_xex_export_overlay.c"],
-              private_headers = ["fh1_xam_shims.h", "fh1_xex_export_overlay.h"],
+              srcs = ["fh1_xam_shims.c", "fh1_xex_export_overlay.c", "fh1_compat_installer.c"],
+              private_headers = ["fh1_xam_shims.h", "fh1_xex_export_overlay.h", "fh1_compat_installer.h"],
               compiler_flags = ["-Wall", "-Wextra", "-Werror"],
           )
           EOF
