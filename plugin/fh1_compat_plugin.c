@@ -12,6 +12,7 @@
 #include <xbox360/xam.h>
 
 #include "fh1_compat_installer.h"
+#include "fh1_xex_export_overlay.h"
 #include "fh1_import_candidates.h"
 
 #define ORD_MM_QUERY_ADDRESS_PROTECT 0x00C4u
