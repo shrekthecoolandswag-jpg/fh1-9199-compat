@@ -504,3 +504,19 @@ FH1_INSTALL_STATUS FH1InstallBeforeImportResolution(
     if (result) *result = local_result;
     return local_result.status;
 }
+
+int FH1ValidateTargetsResidentInRange(const FH1_INSTALL_TARGETS *targets,
+                                      uint32_t image_base,
+                                      uint32_t image_size) {
+    uint32_t image_end;
+    const uint32_t *addresses;
+    if (!targets || !image_size) return 0;
+    image_end = image_base + image_size;
+    if (image_end <= image_base) return 0;
+    addresses = (const uint32_t *)targets;
+    for (size_t i = 0; i < sizeof(*targets) / sizeof(uint32_t); ++i) {
+        if (!addresses[i] || (addresses[i] & 3u) ||
+            addresses[i] < image_base || addresses[i] >= image_end) return 0;
+    }
+    return 1;
+}
