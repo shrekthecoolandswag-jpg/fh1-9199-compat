@@ -118,6 +118,10 @@ class CompatibilityPlannerTests(unittest.TestCase):
     def test_unimplemented_missing_voice_api_is_uncovered(self):
         report = import_report(kernel=(), xam=(0x030E,))
         output = probe_output(
+            kernel_summary=(
+                "KRNL b=0x00000000 n=0x00000200 q=0x00000000 p=0x00000000 z=0x00000000 "
+                "range=0x00000000 mismatch=0x00000000"
+            ),
             xam_summary=(
                 "XAM b=0x00000000 n=0x00000900 q=0x00000001 p=0x00000000 z=0x00000001 "
                 "range=0x00000000 mismatch=0x00000000"
