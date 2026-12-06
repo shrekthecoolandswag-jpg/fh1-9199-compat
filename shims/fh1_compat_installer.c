@@ -2,6 +2,10 @@
 #include "fh1_xam_shims.h"
 #include "fh1_xex_export_overlay.h"
 
+/* Build this as a resident system-range plugin before the title is loaded.
+ * Export entries store XAM-base-relative offsets, so wrapper addresses must
+ * be above the XAM base and the owning plugin must remain loaded. */
+
 #define XEX_EXPORT_HEADER_SIZE 0x2Cu
 #define ORD_MMQ_ADDRESS_PROTECT 0x00C4u
 #define ORD_MMS_ADDRESS_PROTECT 0x00C7u
