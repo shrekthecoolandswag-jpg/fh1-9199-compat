@@ -40,7 +40,20 @@ A post-load IAT patch is insufficient if the stock loader rejects the module bef
 
 ## Phase 5 — shims
 
-Only implement shims after the exact missing-import list is known. Each shim needs:
+Source-backed candidate shims now exist for the confirmed FH1 no-device paths:
+- `XamNuiGetDeviceStatus` zeroes the 24-byte status structure and returns the
+  documented no-device result;
+- `XamXStudioRequest` leaves the output untouched and preserves the request
+  value in the return register;
+- XAM app `0xFE`, message `0x2B003` succeeds through synchronous and immediate
+  overlapped XMsg entry points, while unrelated messages are forwarded.
+
+These helpers have host tests and a synthetic in-title self-test, but are not
+installed into XAM. Do not add voice-device or other speculative APIs until the
+exact ABI and semantics are verified. Final shim selection depends on the
+verified FH1 import manifest and retail-9199 export inventory.
+
+Every integrated shim needs:
 - verified calling convention and signature;
 - defined success/failure behaviour;
 - structure size/version handling;
