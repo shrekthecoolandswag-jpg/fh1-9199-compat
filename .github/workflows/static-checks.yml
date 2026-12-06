@@ -35,6 +35,9 @@ jobs:
           test -s shims/fh1_xex_export_overlay.c
           test -s shims/fh1_xex_export_overlay.h
           test -s tests/test_xex_export_overlay.c
+          test -s tests/test_fh1_compat_installer.c
+          test -s shims/fh1_compat_installer.c
+          test -s shims/fh1_compat_installer.h
           test -s tests/test_fh1_shims.c
           grep -q 'KMAKEPATCH 0x800785E4' patches/9199/fh1_loader_checks.S
           grep -q 'KMAKEPATCH 0x800785E8' patches/9199/fh1_loader_checks.S
@@ -44,6 +47,8 @@ jobs:
           python3 -m unittest discover -s tests -v
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xam_shims.c tests/test_fh1_shims.c -o /tmp/fh1-shims-test
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xex_export_overlay.c tests/test_xex_export_overlay.c -o /tmp/fh1-export-overlay-test
+          cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xam_shims.c shims/fh1_xex_export_overlay.c shims/fh1_compat_installer.c tests/test_fh1_compat_installer.c -o /tmp/fh1-installer-test
           /tmp/fh1-export-overlay-test
+          /tmp/fh1-installer-test
           /tmp/fh1-shims-test
           echo "Static and synthetic parser checks passed; this is not a console compatibility test."
