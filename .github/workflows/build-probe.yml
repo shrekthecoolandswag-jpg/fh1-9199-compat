@@ -147,13 +147,17 @@ jobs:
           assert module["import_count"] > 0, "system plugin has no imports"
           assert module["all_record_types_valid"], "plugin import record types are invalid"
           assert module["all_iat_thunk_ordinals_match"], "plugin IAT/thunk ordinals mismatch"
+          kernel = next(lib for lib in module["libraries"] if lib["name"].lower() == "xboxkrnl.exe")
+          kernel_ordinals = {entry["ordinal"] for entry in kernel["imports"] if entry["iat_address"] is not None}
+          required = {0x0003, 0x000D, 0x00CF, 0x0195, 0x0197}
+          assert required <= kernel_ordinals, f"plugin kernel imports missing: {sorted(required - kernel_ordinals)}"
           info = json.loads(subprocess.check_output([
               "xex2ool", "-f", "json", "info", "out/fh1_9199_compat_plugin.xex"
           ], text=True))
           assert info["load_address"] == 0x91C00000, (
               f"unexpected system plugin load address: {info.get('load_address')!r}"
           )
-          print("Resident plugin XEX audit passed at 0x91C00000")
+          print("Resident plugin XEX audit passed at 0x91C00000 with required kernel imports")
           PY
 
       - name: Generate XeBuild loader patch-table fragment
