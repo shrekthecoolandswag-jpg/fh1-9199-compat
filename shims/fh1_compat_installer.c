@@ -244,9 +244,36 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
         image_base != plan->xam_image_base ||
         slot_count != plan->xam_slot_count ||
         base != plan->xam_base_ordinal ||
+        plan->xam_table_size != XEX_EXPORT_HEADER_SIZE + slot_count * 4u ||
         plan->xam_table_size > xam_table_size) {
         result.status = FH1_INSTALL_BAD_EXPORT_TABLE;
         return result;
+    }
+
+    /* Validate the complete caller-supplied plan before changing page
+     * protections. This prevents malformed ordinals or duplicate writes from
+     * leaving a partially applied table. */
+    for (size_t i = 0; i < plan->patch_count; ++i) {
+        const FH1_INSTALL_PATCH *patch = &plan->patches[i];
+        uint32_t current;
+        if (!get_slot_value(xam_table, xam_table_size, base, slot_count,
+                            patch->ordinal, &current) ||
+            current != patch->previous_value ||
+            (patch->kind == FH1_INSTALL_FILL_EMPTY && current != 0) ||
+            (patch->kind == FH1_INSTALL_REPLACE_EXISTING && current == 0) ||
+            (patch->kind != FH1_INSTALL_FILL_EMPTY &&
+             patch->kind != FH1_INSTALL_REPLACE_EXISTING) ||
+            patch->target_address <= image_base ||
+            (patch->target_address & 3u)) {
+            result.status = FH1_INSTALL_PATCH_FAILED;
+            return result;
+        }
+        for (size_t prior = 0; prior < i; ++prior) {
+            if (plan->patches[prior].ordinal == patch->ordinal) {
+                result.status = FH1_INSTALL_PATCH_FAILED;
+                return result;
+            }
+        }
     }
 
     if (!plan->patch_count) {
