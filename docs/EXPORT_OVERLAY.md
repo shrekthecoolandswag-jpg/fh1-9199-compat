@@ -15,15 +15,21 @@ the resulting index, then reconstructs the target as:
 
     target = ordOffset[index] + (imagebaseaddr << 16)
 
-The repository's FH1PatchEmptyXexExportSlot helper implements a narrowly
-scoped edit of one existing table slot. It validates the table signature,
-image-base encoding, ordinal range, table size, and that the selected slot is
-still zero before writing a relative target offset using explicit big-endian
-byte operations.
+The repository provides two narrowly scoped table-edit helpers:
 
-The helpers have host unit tests. The standalone Xbox 360 probe also exercises
-the slot writer against a synthetic in-memory table; it does not modify the
-live XAM module.
+- `FH1PatchEmptyXexExportSlot` fills an existing zero slot after validating the
+table signature, image-base encoding, ordinal range, table size, and zero
+state.
+- `FH1ReplaceXexExportSlot` replaces an occupied slot and returns its previous
+relative offset so a future wrapper can chain to the original implementation.
+
+Both write the relative target offset using explicit big-endian byte operations.
+Neither helper changes memory protection or installs itself into a live module.
+
+The helpers have host unit tests covering empty-slot insertion, occupied-slot
+replacement, out-of-range ordinals, invalid table bounds, and malformed
+headers. The standalone Xbox 360 probe also exercises the empty-slot writer
+against a synthetic in-memory table; it does not modify the live XAM module.
 
 ## Important limits
 
@@ -32,6 +38,8 @@ This is a low-level building block, not an installed compatibility layer.
 It does not:
 - locate the loaded XEX header base from a module entry (the caller supplies it);
 - add ordinals beyond the table's existing range;
+- locate or patch a real XAM table automatically;
+- preserve wrapper chains or synchronize concurrent callers;
 - change the export table's module ID or version;
 - change memory protection for a live system module;
 - install a hook before the title's imports are resolved;
