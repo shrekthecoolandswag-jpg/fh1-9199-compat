@@ -75,7 +75,7 @@ static void probe_log_write(const char *text)
     unsigned int length;
 
     if (!g_log_handle || g_log_failed) return;
-    while (text[i] && i < TEXT_UNITS) {
+    while (text[i] && i < 96) {
         line[i] = text[i];
         i++;
     }
