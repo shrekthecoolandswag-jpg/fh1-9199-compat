@@ -114,6 +114,7 @@ int main(void) {
 
     assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F7,
         0x90003000, NULL) == FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE);
+    make_table(table, sizeof(table));
     assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
         0x81000000, NULL) == FH1_EXPORT_PATCH_INVALID_TARGET);
     assert(FH1ReplaceXexExportSlot(table, sizeof(table), 0x01F4,
