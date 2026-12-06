@@ -50,7 +50,7 @@ python3 tools/xex_import_audit.py \
   --output fh1-imports.json
 ```
 
-The script reads local files only. It does not upload or modify them. See [the audit method](docs/IMPORT_AUDIT.md).
+The audit and header generator read local files only; they do not upload or modify the game files. The generated header replaces the provisional ordinal candidates with the exact imports from the audited modules. Commit that header and run the independent probe-build workflow to produce an exact-import probe. Unknown import libraries or malformed IAT/thunk records cause generation to fail rather than being silently omitted. See [the audit method](docs/IMPORT_AUDIT.md) and [runtime probe notes](docs/RUNTIME_PROBE.md).
 
 ## Compatibility design
 
