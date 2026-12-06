@@ -43,6 +43,7 @@ jobs:
 
           xbox360_c_library(
               name = "fh1_xam_shims",
+              visibility = ["PUBLIC"],
               srcs = ["fh1_xam_shims.c"],
               headers = ["fh1_xam_shims.h"],
               header_root = ".",
