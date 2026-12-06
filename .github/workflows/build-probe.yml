@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "probe/**"
+      - "shims/**"
+      - "tests/test_fh1_shims.c"
       - "tools/xex_import_audit.py"
       - "tools/build_loader_patch_records.py"
       - "tests/test_xex_import_audit.py"
@@ -33,15 +35,27 @@ jobs:
       - name: Prepare standalone probe title
         run: |
           set -euo pipefail
-          mkdir -p xenon-forge-template/title
+          mkdir -p xenon-forge-template/title xenon-forge-template/shims
           cp probe/retail9199_export_probe.c xenon-forge-template/title/retail9199_export_probe.c
+          cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h xenon-forge-template/shims/
+          cat > xenon-forge-template/shims/BUCK <<'EOF'
+          load("@xbox360//buck:xex.bzl", "xbox360_c_library")
+
+          xbox360_c_library(
+              name = "fh1_xam_shims",
+              srcs = ["fh1_xam_shims.c"],
+              headers = ["fh1_xam_shims.h"],
+              header_root = ".",
+              compiler_flags = ["-Wall", "-Wextra", "-Werror"],
+          )
+          EOF
           cat > xenon-forge-template/title/BUCK <<'EOF'
           load("@xbox360//buck:xex.bzl", "xbox360_c_title")
 
           xbox360_c_title(
               name = "fh1-9199-export-probe",
               srcs = ["retail9199_export_probe.c"],
-              deps = ["@xbox360//src/sdk:crt"],
+              deps = ["@xbox360//src/sdk:crt", "//shims:fh1_xam_shims"],
               manifest = "xex.toml",
           )
           EOF
