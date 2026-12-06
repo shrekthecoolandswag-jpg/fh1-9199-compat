@@ -60,12 +60,14 @@ pretending hardware exists.
 ## Current implementation boundary
 
 The repository currently contains:
-- source for the three documented 9199 loader-check patch sites;
-- a local XEX import-audit tool;
-- a read-only runtime export probe, with FH1-related and broader candidate
-  ordinals;
+- source for the three documented 9199 loader-check patch sites and a generator
+  for the matching XeBuild patch-table fragment;
+- a local XEX import-audit tool with synthetic tests and a generated-XEX self-test;
+- a read-only runtime export probe, with FH1-related and broader candidate ordinals;
+- candidate C shims for no-device NUI/voice behaviour and FH1's XAM app message,
+  with host-side unit tests and cross-compilation checks in CI;
 - evidence and test documentation.
 
-It does **not** yet contain a loader import-binding hook or API shims. Those
-are deliberately not guessed: their implementation depends on the exact
-9199 loader path and verified missing-import list.
+The candidate shim functions are **not yet installed into the 9199 XAM export
+ table**, and the loader import-binding hook is not implemented. Those steps
+remain dependent on the exact 9199 loader path and verified missing-import list.
