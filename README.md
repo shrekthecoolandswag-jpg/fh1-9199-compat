@@ -35,7 +35,7 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - `docs/LOADER_PATCH.md`: record layout, generation instructions, and limits.
 - `tools/`: local-only XEX metadata and import analysis tools.
 - `probe/`: read-only runtime export-presence probe.
-- `docs/`: evidence ledger, compatibility architecture, FH1 import candidates, import-audit method, runtime-probe notes, implementation plan, and test matrix.
+- `docs/`: evidence ledger, compatibility architecture, bounded export-overlay notes, FH1 import candidates, import-audit method, runtime-probe notes, implementation plan, and test matrix.
 - `.github/workflows/`: independent CI and probe-build workflows.
 
 ## Local import audit
