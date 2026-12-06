@@ -24,8 +24,10 @@ jobs:
           test -s patches/9199/fh1_loader_checks.S
           test -s tools/xex_import_audit.py
           test -s tools/generate_probe_imports.py
+          test -s tools/plan_compatibility.py
           test -s probe/fh1_import_candidates.h
           test -s tests/test_generate_probe_imports.py
+          test -s tests/test_plan_compatibility.py
           test -s tools/build_loader_patch_records.py
           test -s shims/fh1_xam_shims.c
           test -s shims/fh1_xam_shims.h
