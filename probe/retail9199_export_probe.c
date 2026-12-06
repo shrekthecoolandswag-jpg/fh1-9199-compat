@@ -14,6 +14,7 @@
  */
 #include <stdint.h>
 #include <stddef.h>
+#include <stdio.h>
 #include <xbox360/xboxkrnl.h>
 #include <xbox360/xam.h>
 #include "fh1_xam_shims.h"
@@ -41,6 +42,7 @@ static volatile u32 g_probe_status[8] = {
 static u16 g_notify_text[NOTIFY_SLOTS][TEXT_UNITS];
 static unsigned int g_notify_count;
 static XNotifyQueueUI_t g_notify;
+static FILE *g_probe_log;
 
 /*
  * The low ordinals below are FH1-related API candidates, mapped through the
@@ -242,8 +244,15 @@ static void append_hex(char *out, unsigned int *n, u16 value)
 static void queue_ascii(const char *text)
 {
     unsigned int slot = g_notify_count++;
-    if (!g_notify || slot >= NOTIFY_SLOTS) return;
     unsigned int i = 0;
+
+    if (g_probe_log) {
+        (void)fprintf(g_probe_log, "%s\\n", text);
+        (void)fflush(g_probe_log);
+    }
+    DbgPrint("fh1probe: %s\\n", text);
+
+    if (!g_notify || slot >= NOTIFY_SLOTS) return;
     while (text[i] && i + 1 < TEXT_UNITS) {
         g_notify_text[slot][i] = (u16)(unsigned char)text[i];
         i++;
@@ -251,7 +260,6 @@ static void queue_ascii(const char *text)
     g_notify_text[slot][i] = 0;
     g_notify(NOTIFY_TYPE, NOTIFY_USER_ANY, NOTIFY_AREAS,
              g_notify_text[slot], 0);
-    DbgPrint("fh1probe: %s\n", text);
 }
 
 static void append_hex32(char *out, unsigned int *n, u32 value)
@@ -526,6 +534,14 @@ int main(void)
     long kernel_status, xam_status;
 
     g_probe_status[1] = 1;
+    g_probe_log = fopen("Usb:\\\\fh1_9199_probe.log", "wb");
+    if (!g_probe_log) {
+        DbgPrint("fh1probe: could not open Usb:\\\\fh1_9199_probe.log\\n");
+        return 3;
+    }
+    (void)fprintf(g_probe_log, "FH1 9199 export probe log\\n");
+    (void)fprintf(g_probe_log, "Output: Usb:\\\\fh1_9199_probe.log\\n");
+    (void)fflush(g_probe_log);
     kernel_status = XexGetModuleHandle("xboxkrnl.exe", &kernel);
     xam_status = XexGetModuleHandle("xam.xex", &xam);
     if (kernel_status < 0 || !kernel || xam_status < 0 || !xam) {
@@ -559,5 +575,16 @@ int main(void)
     g_probe_status[4] = g_notify_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 probe complete; exact imports" : "FH1 probe complete; candidate-only results");
+    if (g_probe_log) {
+        (void)fprintf(g_probe_log, "STATUS=COMPLETE\\n");
+        (void)fflush(g_probe_log);
+        if (fclose(g_probe_log) != 0) {
+            g_probe_log = 0;
+            DbgPrint("fh1probe: log close failed\\n");
+            return 4;
+        }
+        g_probe_log = 0;
+    }
+    queue_ascii("USB LOG COMPLETE: Usb:\\\\fh1_9199_probe.log");
     return 0;
 }
