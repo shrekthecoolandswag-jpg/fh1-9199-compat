@@ -146,6 +146,11 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
 
     for (size_t i = 0; i < xam_import_count; ++i) {
         uint16_t ordinal = xam_imports[i];
+        for (size_t prior = 0; prior < i; ++prior) {
+            if (xam_imports[prior] == ordinal) {
+                return FH1_INSTALL_INVALID_ARGUMENT;
+            }
+        }
         uint32_t previous = 0;
         uint32_t target = shim_target_for_ordinal(targets, ordinal);
         int wrapper = is_xmsg_wrapper(ordinal);
