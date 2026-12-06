@@ -9,7 +9,7 @@ Build and tooling rows may pass in CI. Console-behaviour rows are not marked pas
 | Exact probe-header generation | Validate FH1 title ID, all three modules, and produce kernel/XAM ordinal arrays | Generator tests pass in CI; exact disc report not available here |
 | Probe XEX build | Reproducible standalone title XEX | Passed in CI; SHA-256 `2a35911bc6b0329eca142996363be81541e0d2a93fbcd8220b01bac671fbc2d5` |
 | Import-audit parser self-test | Decode a real generated XEX record stream | Passed against probe XEX; 4 imports decoded |
-| FH1 shim host tests | NUI/speech no-device and XAM message dispatch semantics | Passed in CI |
+| FH1 shim host tests | NUI/speech no-device, XAM message dispatch, and voice no-device semantics | Passed in CI |
 | FH1 shim Xbox cross-compile | Compile shim C for Xbox 360 PowerPC | Passed in CI |
 | Probe shim self-test | Run candidate shim logic in the Xbox title | Included in probe; physical-console run pending |
 | 9199 kernel export inventory | Exact-build evidence for each imported ordinal | Probe built; physical-console run pending |
