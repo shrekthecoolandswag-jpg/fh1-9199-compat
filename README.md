@@ -19,7 +19,7 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - Public Forza reverse-engineering work documents Kinect/NUI, speech, XAM messaging, audio, and facade-loading paths. Their actual requirements on retail 9199 still need ordinal-by-ordinal verification.
 - `docs/FH1_IMPORT_CANDIDATES.md` records FH1-related API candidates, the source of each name/ordinal mapping, and an important disc-revision mismatch.
 - `tools/xex_import_audit.py` now extracts import ordinals from local XEX modules using `xex2ool`, with synthetic tests in CI.
-- `probe/retail9199_export_probe.c` builds successfully as a standalone Xbox 360 XEX using the pinned Xenon Forge toolchain. Latest pretest bundle: [download probe, import-audit report, and loader patch records](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47695516798/artifacts/16006856490). Probe XEX SHA-256 `e6efae49b9bb7802f381763524129899287b47aeb92b8772bbeccee7f0361f70`; loader patch fragment SHA-256 `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`. The audit parser successfully decoded the probe's four imports.
+- `probe/retail9199_export_probe.c` builds successfully as a standalone Xbox 360 XEX using the pinned Xenon Forge toolchain. Latest pretest bundle: [download probe, import-audit report, and loader patch records](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47695516798/artifacts/16006856490). Probe XEX SHA-256 `374a69ed28a617c4d8285fbda21e913b2ea2a4f97f19c5ffa5998c15262dbbd6`; loader patch fragment SHA-256 `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`. The audit parser successfully decoded the probe's four imports.
 
 ### Not established
 
