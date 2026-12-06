@@ -46,7 +46,10 @@ XEX import binding depends on module export tables and ordinal resolution. A gen
 
 A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 (`UsbdIsDeviceAuthenticated`) is not publicly exported on 9199; it uses a private 9199 address instead. This illustrates why export presence must be checked per build.
 
-A standalone runtime probe has been built successfully as an Xbox 360 XEX in CI using the pinned Xenon Forge toolchain. It reads each loaded module's XEX2 security-info export-table pointer, validates the export-table bounds against the module image, and distinguishes occupied slots from zero slots and ordinals outside the table range. For occupied slots it cross-checks the reconstructed address against `XexGetProcedureAddress`. It reports results through XAM notifications. Its candidate list is provisional and is not the game's import list.
+A standalone runtime probe has been built successfully as an Xbox 360 XEX in CI using the pinned Xenon Forge toolchain. It reads each loaded module's XEX2 security-info export-table pointer, validates the export-table bounds against the module image, and distinguishes occupied slots from zero slots and ordinals outside the table range. For occupied slots it cross-checks the reconstructed address against `XexGetProcedureAddress`. It reports results through XAM notifications. It separately checks the two
+kernel page-protection support candidates (`MmQueryAddressProtect` and
+`MmSetAddressProtect`) needed by a possible resident export-overlay installer.
+The candidate list is provisional and is not the game's import list.
 
 Build and parser evidence:
 - Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47696829996
