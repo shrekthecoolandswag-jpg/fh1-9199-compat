@@ -3,38 +3,42 @@
 ## Current boundary
 
 The repository exposes `FH1InstallBeforeImportResolution`, a single-call
-orchestration function that builds and applies the export patch plan. It is
-intended to be called by a resident system-range plugin after XAM is loaded
-but before the title loader resolves FH1's imports.
+orchestration function that builds and applies the export patch plan. It also
+now contains `plugin/fh1_compat_plugin.c`, a system-module XEX entrypoint. Its
+`DllMain` starts a system worker; the worker locates the loaded kernel and XAM
+modules, validates their export tables, resolves the page-protection support
+functions, and calls the orchestration API. The build workflow compiles this
+as a system module at `0x91c00000` with `SMALL_PAGES` and `DLL` module flags.
 
-This is **not yet a complete pre-load integration**. The repository does not
-contain the resident plugin host, dashboard startup registration, XAM module
-discovery implementation, or title-launch interception that invokes this
-function at the required time.
+The plugin intentionally stays disarmed while `FH1_IMPORT_MANIFEST_EXACT` is
+false. It is a real resident-module entrypoint, but this is **not yet a
+console-verified pre-load integration**: the project does not configure a
+boot-time plugin loader, and there is no physical-console proof that the module
+loads before FH1 or that the worker completes before title import binding.
 
-## Required host responsibilities
+## Required deployment and validation
 
-A real host must establish all of the following from matching retail-9199
-evidence before enabling the installer:
+Before enabling the installer, the system module must be configured in a
+boot-time system-plugin loader and shown to load before FH1's import-binding
+phase. It must remain resident until every title using the patched XAM export
+table has exited.
 
-1. It is loaded before FH1's import-binding phase and remains loaded until
-   every title using the patched export table has exited.
-2. It locates the actual loaded `xboxkrnl.exe` and `xam.xex` export tables
-   using a verified 9199-compatible module-discovery method. A detour on the
-   public `XexGetProcedureAddress` export is not presumed to intercept
-   internal loader binding.
-3. It supplies the exact, revision-matched import ordinal arrays for the
-   FH1 modules. Provisional candidate ordinals must be rejected.
-4. It obtains wrapper addresses using `FH1GetDefaultShimTargets` or a
-   separately verified resident trampoline set. Each target must be aligned,
-   above the XAM image base so its relative export offset is representable,
-   executable, and resident for the full lifetime of the patched export.
-5. It supplies memory-protection query/set callbacks whose behaviour is
-   verified against the actual 9199 kernel. The installer expects the
-   `MmQueryAddressProtect` and `MmSetAddressProtect` support exports to
-   exist before it proceeds.
-6. It invokes `FH1InstallBeforeImportResolution` before any FH1 import is
-   bound, then refuses the title launch if installation fails.
+The plugin worker already performs the module lookup, export-table validation,
+protection-export resolution, wrapper-target collection, and exact-manifest
+gating. The following still require matching retail-9199 evidence and console
+validation:
+
+1. Confirm the configured loader starts this system module before any FH1
+   import binding. A detour on public `XexGetProcedureAddress` is not presumed
+to intercept internal loader binding.
+2. Generate exact, revision-matched import ordinal arrays for all FH1 modules.
+   Provisional candidate ordinals must remain rejected.
+3. Confirm wrapper addresses are aligned, above the XAM image base, executable,
+   and resident for the full lifetime of the patched exports.
+4. Verify the memory-protection callbacks against the actual 9199 kernel and
+   confirm `MmQueryAddressProtect` and `MmSetAddressProtect` are present.
+5. Prove the worker completes before the loader resolves FH1 imports; if
+   installation fails, the title must not be launched.
 
 ## Orchestration API
 
@@ -45,9 +49,10 @@ an optional `FH1_INSTALL_RESULT`. It performs plan validation before changing
 page protections, applies the slot changes, restores protections, and reports
 patch/rollback/protection failures.
 
-The API does not discover modules, register itself with the dashboard, stop
-the title loader, or arrange to run before import resolution. Those are host
-responsibilities and remain unimplemented here.
+The API itself does not register with the dashboard, stop the title loader, or
+arrange to run before import resolution. The system module provides module
+discovery and invokes the API, but the boot-time loader configuration and
+console timing proof remain outstanding.
 
 ## Acceptance criteria for marking pre-load integration ready
 
