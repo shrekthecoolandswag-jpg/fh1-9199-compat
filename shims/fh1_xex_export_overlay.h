@@ -15,20 +15,32 @@ typedef enum FH1_EXPORT_PATCH_RESULT {
     FH1_EXPORT_PATCH_TABLE_TOO_SMALL,
     FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE,
     FH1_EXPORT_PATCH_SLOT_OCCUPIED,
-    FH1_EXPORT_PATCH_INVALID_TARGET
+    FH1_EXPORT_PATCH_INVALID_TARGET,
+    FH1_EXPORT_PATCH_BAD_XEX_HEADER,
+    FH1_EXPORT_PATCH_BAD_SECURITY_INFO,
+    FH1_EXPORT_PATCH_NO_EXPORT_TABLE,
+    FH1_EXPORT_PATCH_BAD_EXPORT_TABLE
 } FH1_EXPORT_PATCH_RESULT;
+
+/* Read the export-table virtual address from a loaded XEX header's security
+ * information. The XEX header and security info are big-endian. */
+FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableAddress(
+    const void *xex_header, uint32_t *table_virtual_address);
+
+/* Decode the export table's base ordinal, slot count, image base, and empty
+ * slot count. available_size must be the readable bytes remaining from table. */
+FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
+    const void *table, size_t available_size,
+    uint32_t *image_base, uint32_t *slot_count,
+    uint32_t *base_ordinal, uint32_t *empty_slots);
 
 /*
  * Fill an existing zero slot in a mapped XEX export table with a function
  * address. The caller must supply a writable table buffer and must arrange
  * that this runs before the loader resolves the importing title's ordinal.
  *
- * This does not grow the export table, change its module ID/version, locate
- * the XEX header's security-info export-table pointer, or install a loader
- * hook. It only edits a validated in-range empty ordinal slot.
- *
- * XEX export-table fields are big-endian. The function uses byte-wise access
- * so host-side tests and the big-endian Xbox 360 build share the same logic.
+ * This does not grow the export table, change its module ID/version, or install
+ * a loader hook. It only edits a validated in-range empty ordinal slot.
  */
 FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
     void *table, size_t table_size, uint16_t ordinal,
