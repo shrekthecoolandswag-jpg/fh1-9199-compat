@@ -16,6 +16,7 @@
 #include <xbox360/xboxkrnl.h>
 #include <xbox360/xam.h>
 #include "fh1_xam_shims.h"
+#include "fh1_xex_export_overlay.h"
 
 typedef uint32_t u32;
 typedef uint16_t u16;
@@ -98,6 +99,48 @@ static void shim_set_last_error(u32 error)
     g_shim_last_error = error;
 }
 
+
+static u32 test_read_be32(const u8 *p)
+{
+    return ((u32)p[0] << 24) | ((u32)p[1] << 16) |
+           ((u32)p[2] << 8) | (u32)p[3];
+}
+static void test_write_be32(u8 *p, u32 value)
+{
+    p[0] = (u8)(value >> 24);
+    p[1] = (u8)(value >> 16);
+    p[2] = (u8)(value >> 8);
+    p[3] = (u8)value;
+}
+static int run_export_overlay_selftest(void)
+{
+    u8 table[0x38] = {0};
+    u32 previous = 0xFFFFFFFF;
+    test_write_be32(table + 0x00, 0x48000000);
+    test_write_be32(table + 0x04, 0x00485645);
+    test_write_be32(table + 0x08, 0x48000000);
+    test_write_be32(table + 0x20, 0x00008200);
+    test_write_be32(table + 0x24, 3);
+    test_write_be32(table + 0x28, 0x01F4);
+    test_write_be32(table + 0x2C, 0x00001000);
+    test_write_be32(table + 0x30, 0);
+    test_write_be32(table + 0x34, 0);
+    if (FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
+                                  0x90001000, &previous) != FH1_EXPORT_PATCH_OK)
+        return 0;
+    if (previous != 0 || test_read_be32(table + 0x30) != 0x0E001000)
+        return 0;
+    if (FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F5,
+                                  0x90002000, &previous) != FH1_EXPORT_PATCH_SLOT_OCCUPIED)
+        return 0;
+    if (previous != 0x0E001000)
+        return 0;
+    if (FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F7,
+                                  0x90003000, &previous) != FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE)
+        return 0;
+    return 1;
+}
+
 static int run_shim_selftest(void)
 {
     FH1_NUI_DEVICE_STATUS status = {1, 2, 3, 4, 5, 6};
@@ -169,10 +212,14 @@ static const u16 xam_candidates[] = {
     0x01F7, /* XMsgStartIORequest */
     0x01F8, /* XMsgCancelIORequest */
     0x01FC, /* XMsgStartIORequestEx */
+    0x030C, /* XamVoiceCreate */
+    0x030D, /* XamVoiceHeadsetPresent */
+    0x030F, /* XamVoiceClose */
     0x0318, /* XamVoiceGetMicArrayStatus */
     0x03CB, /* XGetAVPack */
     0x0686, /* XamXStudioRequest */
     0x0885, /* XamNuiGetDeviceStatus */
+    0x0497, /* XamVoiceIsActiveProcess */
     /* Broader later-build candidates */
     0x48E, 0x490, 0x46B, 0x470, 0x477, 0x47A, 0x482, 0x483, 0x484, 0x485,
     0x497, 0x4A5, 0x7E1, 0x849, 0x84A, 0x863, 0x865,
@@ -334,6 +381,7 @@ int main(void)
     report_module_layout(kernel, "KRNL");
     report_module_layout(xam, "XAM");
     queue_ascii(run_shim_selftest() ? "FH1 shim self-test: PASS" : "FH1 shim self-test: FAIL");
+    queue_ascii(run_export_overlay_selftest() ? "Export overlay self-test: PASS" : "Export overlay self-test: FAIL");
     g_probe_status[2] = probe_list(kernel, "KRNL", kernel_candidates,
                                    sizeof(kernel_candidates) / sizeof(kernel_candidates[0]));
     g_probe_status[3] = probe_list(xam, "XAM", xam_candidates,
