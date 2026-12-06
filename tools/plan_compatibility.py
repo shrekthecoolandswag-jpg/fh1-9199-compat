@@ -88,7 +88,7 @@ def parse_probe_output(text: str) -> dict[str, Any]:
 def classify_ordinal(
     family: str, ordinal: int, probe: dict[str, Any]
 ) -> tuple[str, str | None]:
-    label = family.upper()
+    label = "KRNL" if family == "kernel" else "XAM"
     summary = probe["summaries"].get(label)
     if not summary:
         return "unknown", None
