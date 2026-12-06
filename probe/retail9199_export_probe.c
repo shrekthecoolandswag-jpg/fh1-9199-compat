@@ -346,6 +346,68 @@ static int get_export_view(MODULE_HANDLE module, FH1_EXPORT_VIEW *view)
     return 1;
 }
 
+
+static void append_decimal(char *out, unsigned int *n, u32 value)
+{
+    char digits[10];
+    unsigned int count = 0;
+    do {
+        digits[count++] = (char)('0' + value % 10);
+        value /= 10;
+    } while (value && count < sizeof(digits));
+    while (count) append_char(out, n, digits[--count]);
+}
+
+static void report_export_table(MODULE_HANDLE module, const char *label)
+{
+    u32 table_va = 0, image_base = 0, slot_count = 0;
+    u32 base_ordinal = 0, empty_slots = 0;
+    u32 module_base = (u32)module->ImageBase;
+    u32 table_offset;
+    char line[96];
+    unsigned int n = 0;
+    FH1_EXPORT_PATCH_RESULT result;
+
+    result = FH1GetXexExportTableAddress(module->XexHeaderBase, &table_va);
+    if (result != FH1_EXPORT_PATCH_OK || table_va < module_base) {
+        queue_ascii(result == FH1_EXPORT_PATCH_NO_EXPORT_TABLE ?
+                    "XEX export table: absent" : "XEX export table: header lookup failed");
+        return;
+    }
+
+    table_offset = table_va - module_base;
+    if (table_offset >= module->SizeOfNtImage) {
+        queue_ascii("XEX export table: outside module image");
+        return;
+    }
+
+    result = FH1GetXexExportTableInfo((const void *)(uintptr_t)table_va,
+        module->SizeOfNtImage - table_offset, &image_base, &slot_count,
+        &base_ordinal, &empty_slots);
+    if (result != FH1_EXPORT_PATCH_OK) {
+        queue_ascii("XEX export table: invalid table");
+        return;
+    }
+
+    for (unsigned int i = 0; label[i] && n < 80; i++)
+        append_char(line, &n, label[i]);
+    append_char(line, &n, ' ');
+    append_char(line, &n, 'b'); append_char(line, &n, 'a');
+    append_char(line, &n, 's'); append_char(line, &n, 'e');
+    append_char(line, &n, '=');
+    append_hex32(line, &n, base_ordinal);
+    append_char(line, &n, ' ');
+    append_char(line, &n, 'n'); append_char(line, &n, '=');
+    append_decimal(line, &n, slot_count);
+    append_char(line, &n, ' ');
+    append_char(line, &n, 'e'); append_char(line, &n, 'm');
+    append_char(line, &n, 'p'); append_char(line, &n, 't');
+    append_char(line, &n, 'y'); append_char(line, &n, '=');
+    append_decimal(line, &n, empty_slots);
+    line[n] = 0;
+    queue_ascii(line);
+}
+
 static unsigned int probe_list(MODULE_HANDLE module, const char *label,
                                const u16 *ordinals, unsigned int count)
 {
@@ -509,6 +571,8 @@ int main(void)
     queue_ascii("FH1 9199 export probe starting");
     report_module_layout(kernel, "KRNL");
     report_module_layout(xam, "XAM");
+    report_export_table(kernel, "KRNL exports");
+    report_export_table(xam, "XAM exports");
     queue_ascii(run_shim_selftest() ? "FH1 shim self-test: PASS" : "FH1 shim self-test: FAIL");
     queue_ascii(run_export_overlay_selftest() ? "Export overlay self-test: PASS" : "Export overlay self-test: FAIL");
     g_probe_status[2] = probe_list(kernel, "KRNL", kernel_candidates,
