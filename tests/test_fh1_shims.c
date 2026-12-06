@@ -53,6 +53,16 @@ static void test_no_device_shims(void) {
     assert(output == 0xA5A5A5A5u);
 }
 
+
+static void test_voice_no_device_stubs(void) {
+    void *voice = (void *)(uintptr_t)0x1234;
+    assert(FH1Shim_XamVoiceIsActiveProcess() == 0);
+    assert(FH1Shim_XamVoiceCreate(0, 0xF, &voice) == FH1_ERROR_ACCESS_DENIED);
+    assert(voice == 0);
+    assert(FH1Shim_XamVoiceClose(0) == 0);
+    assert(FH1Shim_XamVoiceHeadsetPresent(0) == 0);
+}
+
 static void test_xmsg_dispatch(void) {
     g_original_calls = 0;
     assert(FH1Shim_XMsgSystemProcessCall(original_system, FH1_XAM_APP_ID,
@@ -102,6 +112,7 @@ static void test_xmsg_overlapped(void) {
 
 int main(void) {
     test_no_device_shims();
+    test_voice_no_device_stubs();
     test_xmsg_dispatch();
     test_xmsg_overlapped();
     puts("FH1 shim unit tests passed");
