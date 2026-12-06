@@ -11,8 +11,12 @@ The planner combines:
 - the repository's documented shim set;
 - the probe's kernel/XAM page-protection and overlapped-completion support checks.
 
-It classifies each imported ordinal as present, an empty in-range slot, outside
-the export-table range, unresolved by the system resolver, or unknown. Empty
+It checks that the probe's requested-ordinal count matches the exact manifest
+for both libraries and that every reported empty/out-of-range ordinal appears
+in the captured output. This catches truncated notification logs instead of
+silently treating an unreported missing slot as present. It then classifies
+each imported ordinal as present, an empty in-range slot, outside the
+export-table range, unresolved by the system resolver, or unknown. Empty
 slots are considered coverable only when a source-backed shim exists. XMsg
 exports are marked for forwarding-wrapper interception when already present.
 Missing XMsg exports are not treated as covered because the wrapper cannot
