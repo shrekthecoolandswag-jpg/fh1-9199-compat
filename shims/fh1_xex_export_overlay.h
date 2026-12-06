@@ -16,6 +16,7 @@ typedef enum FH1_EXPORT_PATCH_RESULT {
     FH1_EXPORT_PATCH_TABLE_TOO_SMALL,
     FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE,
     FH1_EXPORT_PATCH_SLOT_OCCUPIED,
+    FH1_EXPORT_PATCH_SLOT_EMPTY,
     FH1_EXPORT_PATCH_INVALID_TARGET,
     FH1_EXPORT_PATCH_BAD_XEX_HEADER,
     FH1_EXPORT_PATCH_BAD_SECURITY_INFO,
@@ -44,6 +45,13 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
  * a loader hook. It only edits a validated in-range empty ordinal slot.
  */
 FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
+    void *table, size_t table_size, uint16_t ordinal,
+    uint32_t target_address, uint32_t *previous_value);
+
+/* Replace an occupied slot and return its prior relative offset. This is for
+ * deliberate wrapper interception; callers must preserve and chain to the
+ * original address where appropriate. It does not change memory protection. */
+FH1_EXPORT_PATCH_RESULT FH1ReplaceXexExportSlot(
     void *table, size_t table_size, uint16_t ordinal,
     uint32_t target_address, uint32_t *previous_value);
 
