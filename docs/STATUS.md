@@ -32,17 +32,28 @@ Title ID: `4D5309C9`.
 
 Public reverse-engineering projects describe NUI/Kinect and voice code paths. That is a warning not to assume all such imports are unused during single-player.
 
+### Import ordinal decoding
+
+The repo now includes `tools/xex_import_audit.py`. It uses `xex2ool` to obtain XEX import-library address pairs and extract the decompressed PE image. It then reads the big-endian import descriptors at the corresponding virtual addresses.
+
+The descriptor interpretation is cross-checked against Xenia's XEX loader source: top byte = record type; low 16 bits = ordinal. The audit verifies the IAT record is type 0, the thunk record is type 1, and both ordinals match.
+
+This tool has synthetic unit tests in CI. It has not yet been run against the exact FH1 disc modules in this environment.
+
 ### Export resolution
 
 XEX import binding depends on module export tables and ordinal resolution. A generic later-build ordinal list is not proof of what retail 9199 exports. A runtime query/probe or exact matching 9199 module is needed.
 
 A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 (`UsbdIsDeviceAuthenticated`) is not publicly exported on 9199; it uses a private 9199 address instead. This illustrates why export presence must be checked per build.
 
+A standalone runtime probe has been added. It queries candidate ordinals in the live `xboxkrnl.exe` and `xam.xex` modules using `XexGetProcedureAddress`, and reports results through XAM notifications. Its candidate list is provisional and is not the game's import list.
+
 ## Unverified / open questions
 
 - Exact import ordinals for all three XEX files from the user's disc revision.
 - Exact retail 9199 `xboxkrnl.exe` export range and occupied ordinals.
 - Exact retail 9199 `xam.xex` export range and occupied ordinals.
+- Successful compilation and physical-console execution of the runtime probe.
 - Whether the loader permits a safe pre-resolution compatibility export layer on retail 9199.
 - Signatures and semantic contracts for each missing API.
 - Runtime behaviour of any proposed shim.
@@ -54,3 +65,4 @@ A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 
 - A successful compilation does not establish compatibility.
 - The 17489 XDK recovery and 17559 version spoof are not substitutes for a retail 9199 export inventory.
 - Kinect dashboard chronology is useful context, not proof that each individual XAM ordinal is absent.
+- The runtime probe's candidate ordinals are not confirmed FH1 imports.
