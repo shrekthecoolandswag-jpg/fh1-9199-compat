@@ -61,7 +61,7 @@ static int module_export_table(PLDR_DATA_TABLE_ENTRY module,
 }
 
 static void fh1_compat_worker(void *context) {
-    PLDR_DATA_TABLE_ENTRY self = (PLDR_DATA_TABLE_ENTRY)context;
+    PLDR_DATA_TABLE_ENTRY self = NULL;
     PLDR_DATA_TABLE_ENTRY kernel = NULL;
     PLDR_DATA_TABLE_ENTRY xam = NULL;
     void *kernel_table = NULL;
@@ -81,6 +81,12 @@ static void fh1_compat_worker(void *context) {
     DbgPrint("fh1compat: exact FH1 import manifest missing; installer remains disarmed\n");
     return;
 #endif
+
+    if ((XexGetModuleHandle("fh1_9199_compat_plugin.xex", &self) < 0 || !self) &&
+        (XexGetModuleHandle("fh1-9199-compat-plugin.xex", &self) < 0 || !self)) {
+        DbgPrint("fh1compat: own system-module lookup failed\\n");
+        return;
+    }
 
     if (XexGetModuleHandle("xboxkrnl.exe", &kernel) < 0 || !kernel ||
         XexGetModuleHandle("xam.xex", &xam) < 0 || !xam) {
@@ -127,13 +133,14 @@ static void fh1_compat_worker(void *context) {
 BOOL DllMain(HANDLE module, DWORD reason, PVOID reserved) {
     HANDLE worker = NULL;
     NTSTATUS status;
+    (void)module;
     (void)reserved;
 
     if (reason != DLL_PROCESS_ATTACH) return TRUE;
 
     /* Avoid module lookup and export-table work in the loader's attach path. */
     status = ExCreateThread(&worker, 0x10000u, NULL, NULL,
-                            fh1_compat_worker, module, EX_CREATE_FLAG_SYSTEM);
+                            fh1_compat_worker, NULL, EX_CREATE_FLAG_SYSTEM);
     if (!NT_SUCCESS(status) || !worker) {
         DbgPrint("fh1compat: failed to start system worker status=%08X\n",
                  (unsigned)status);
