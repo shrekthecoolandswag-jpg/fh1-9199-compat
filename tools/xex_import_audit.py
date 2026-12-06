@@ -107,7 +107,7 @@ def inspect_xex(path: Path, xex2ool: str) -> dict[str, Any]:
             "version": library.get("version"),
             "version_min": library.get("version_min"),
             "record_count": len(library.get("records", [])),
-            "import_count": len(decoded),
+            "import_count": sum(1 for entry in decoded if entry["iat_address"] is not None),
             "imports": decoded,
         })
 
