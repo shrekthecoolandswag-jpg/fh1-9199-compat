@@ -17,6 +17,7 @@
 #include <xbox360/xam.h>
 #include "fh1_xam_shims.h"
 #include "fh1_xex_export_overlay.h"
+#include "fh1_import_candidates.h"
 
 typedef uint32_t u32;
 typedef uint16_t u16;
@@ -29,7 +30,7 @@ typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
 #define NOTIFY_TYPE 14
 #define NOTIFY_USER_ANY 0xff
 #define NOTIFY_AREAS 1
-#define NOTIFY_SLOTS 32
+#define NOTIFY_SLOTS 64
 #define TEXT_UNITS 96
 
 static volatile u32 g_probe_status[8] = {
@@ -46,21 +47,7 @@ static XNotifyQueueUI_t g_notify;
  * and may differ from the exact game import table. Higher ordinals are broader
  * later-build candidates; see docs/FH1_IMPORT_CANDIDATES.md.
  */
-static const u16 kernel_candidates[] = {
-    /* FH1 code paths / module loading */
-    0x009B, /* KeSetCurrentStackPointers */
-    0x00AD, /* KeTimeStampBundle */
-    0x00BB, /* MmCreateKernelStack */
-    0x00BC, /* MmDeleteKernelStack */
-    0x0199, /* XexLoadImage */
-    0x01A1, /* XexUnloadImage */
-    0x01F3, /* XAudioRegisterRenderDriverClient */
-    0x01F5, /* XAudioSubmitRenderDriverFrame */
-    /* Broader later-build candidates */
-    0x30D, 0x310, 0x311, 0x312, 0x314, 0x315, 0x316, 0x317, 0x318,
-    0x31F, 0x323, 0x324, 0x332, 0x333, 0x334, 0x335,
-    0x34D, 0x350, 0x351, 0x353, 0x355, 0x357
-};
+
 
 static unsigned int g_shim_completion_count;
 static void *g_shim_completed_overlapped;
@@ -201,30 +188,7 @@ static int run_shim_selftest(void)
     return 1;
 }
 
-static const u16 xam_candidates[] = {
-    /* FH1 code paths / facade APIs */
-    0x0049, /* NetDll_XNetGetTitleXnAddr */
-    0x0136, /* XNetLogonGetTitleID */
-    0x01F4, /* XMsgInProcessCall */
-    0x01F5, /* XMsgCompleteIORequest */
-    0x01F6, /* XMsgSystemProcessCall */
-    0x01F7, /* XMsgStartIORequest */
-    0x01F8, /* XMsgCancelIORequest */
-    0x01FC, /* XMsgStartIORequestEx */
-    0x030C, /* XamVoiceCreate */
-    0x030D, /* XamVoiceHeadsetPresent */
-    0x030F, /* XamVoiceClose */
-    0x0318, /* XamVoiceGetMicArrayStatus */
-    0x03CB, /* XGetAVPack */
-    0x0686, /* XamXStudioRequest */
-    0x0885, /* XamNuiGetDeviceStatus */
-    0x0497, /* XamVoiceIsActiveProcess */
-    /* Broader later-build candidates */
-    0x48E, 0x490, 0x46B, 0x470, 0x477, 0x47A, 0x482, 0x483, 0x484, 0x485,
-    0x4A5, 0x7E1, 0x849, 0x84A, 0x863, 0x865,
-    0x869, 0x86A, 0x86B, 0x86C, 0x86D, 0x870, 0x873, 0x880,
-    0x881, 0x883, 0x895, 0x8DD
-};
+
 
 static void append_char(char *out, unsigned int *n, char c)
 {
@@ -337,7 +301,7 @@ static int get_export_view(MODULE_HANDLE module, FH1_EXPORT_VIEW *view)
 static unsigned int probe_list(MODULE_HANDLE module, const char *label,
                                const u16 *ordinals, unsigned int count)
 {
-    unsigned int missing[64];
+    unsigned int missing[1024];
     unsigned int missing_count = 0;
     unsigned int present_count = 0;
     unsigned int empty_count = 0;
@@ -449,10 +413,10 @@ static unsigned int probe_list(MODULE_HANDLE module, const char *label,
         queue_ascii(line);
     }
 
-    for (unsigned int i = 0; i < missing_count; i += 7) {
+    for (unsigned int i = 0; i < missing_count; i += 10) {
         char line[96];
         unsigned int n = 0;
-        unsigned int end = i + 7 < missing_count ? i + 7 : missing_count;
+        unsigned int end = i + 10 < missing_count ? i + 10 : missing_count;
         for (unsigned int j = 0; label[j] && n < 80; j++)
             append_char(line, &n, label[j]);
         append_char(line, &n, ' ');
@@ -495,14 +459,15 @@ int main(void)
     }
 
     queue_ascii("FH1 9199 export probe starting");
+    queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 manifest: exact local XEX audit" : "FH1 manifest: provisional candidates");
     report_module_layout(kernel, "KRNL");
     report_module_layout(xam, "XAM");
     queue_ascii(run_shim_selftest() ? "FH1 shim self-test: PASS" : "FH1 shim self-test: FAIL");
     queue_ascii(run_export_overlay_selftest() ? "Export overlay self-test: PASS" : "Export overlay self-test: FAIL");
-    g_probe_status[2] = probe_list(kernel, "KRNL", kernel_candidates,
-                                   sizeof(kernel_candidates) / sizeof(kernel_candidates[0]));
-    g_probe_status[3] = probe_list(xam, "XAM", xam_candidates,
-                                   sizeof(xam_candidates) / sizeof(xam_candidates[0]));
+    g_probe_status[2] = probe_list(kernel, "KRNL", fh1_kernel_candidates,
+                                   FH1_KERNEL_CANDIDATE_COUNT);
+    g_probe_status[3] = probe_list(xam, "XAM", fh1_xam_candidates,
+                                   FH1_XAM_CANDIDATE_COUNT);
     g_probe_status[4] = g_notify_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii("FH1 probe complete; candidate-only results");
