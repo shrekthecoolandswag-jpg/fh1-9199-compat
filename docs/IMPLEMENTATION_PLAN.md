@@ -61,7 +61,7 @@ Every integrated shim needs:
 - thread-safety and lifetime rules;
 - test coverage for callers.
 
-Do not return unconditional success from unknown APIs. For optional Kinect/online functions, implement only behaviour justified by the game's observed call paths.
+Do not return unconditional success from unknown APIs. Candidate no-device shims now cover the documented NUI, XStudio, one XAM app-message path, and Xenia's voice no-device stubs. Keep them isolated and do not install them until the exact import manifest and retail-9199 export slots justify each mapping. For optional Kinect/online functions, implement only behaviour justified by the game's observed call paths.
 
 ## Phase 6 — test
 
