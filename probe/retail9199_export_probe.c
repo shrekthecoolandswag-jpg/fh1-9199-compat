@@ -296,116 +296,37 @@ static u32 read_be32_volatile(const volatile u8 *p)
            ((u32)p[2] << 8) | (u32)p[3];
 }
 
+
 static int get_export_view(MODULE_HANDLE module, FH1_EXPORT_VIEW *view)
 {
-    const volatile u8 *xex = (const volatile u8 *)module->XexHeaderBase;
-    const volatile u8 *security;
-    const volatile u8 *table;
-    u32 header_size, security_offset, export_table_va;
+    u32 export_table_va;
     u32 image_start = (u32)module->ImageBase;
     u32 image_end = image_start + module->SizeOfNtImage;
-    u32 count, base;
-    u32 table_va;
+    u32 image_base, count, base;
+    FH1_EXPORT_PATCH_RESULT result;
 
-    if (!xex || !view || read_be32_volatile(xex) != 0x58455832)
-        return 0; /* XEX2 only */
-    header_size = read_be32_volatile(xex + 0x08);
-    security_offset = read_be32_volatile(xex + 0x10);
-    if (header_size < 0x18 || security_offset > header_size ||
-        header_size - security_offset < 0x164)
+    if (!module->XexHeaderBase || !view || image_end < image_start ||
+        image_end - image_start < 0x2C)
         return 0;
 
-    security = xex + security_offset;
-    export_table_va = read_be32_volatile(security + 0x160);
-    if (!export_table_va || image_end < image_start ||
-        image_end - image_start < 0x2C ||
+    result = FH1GetXexExportTableAddress(module->XexHeaderBase,
+                                         &export_table_va);
+    if (result != FH1_EXPORT_PATCH_OK ||
         export_table_va < image_start ||
         export_table_va > image_end - 0x2C)
         return 0;
 
-    table_va = export_table_va;
-    table = (const volatile u8 *)table_va;
-    if (read_be32_volatile(table + 0x00) != 0x48000000 ||
-        read_be32_volatile(table + 0x04) != 0x00485645 ||
-        read_be32_volatile(table + 0x08) != 0x48000000)
+    result = FH1GetXexExportTableInfo(
+        (const void *)export_table_va, image_end - export_table_va,
+        &image_base, &count, &base, 0);
+    if (result != FH1_EXPORT_PATCH_OK || image_base != image_start)
         return 0;
 
-    count = read_be32_volatile(table + 0x24);
-    base = read_be32_volatile(table + 0x28);
-    if (count > 0x10000 || base > 0xFFFF || base + count > 0x10000)
-        return 0;
-    if (count > (image_end - table_va - 0x2C) / 4)
-        return 0;
-
-    view->table = table;
-    view->image_base = read_be32_volatile(table + 0x20) << 16;
+    view->table = (const volatile u8 *)export_table_va;
+    view->image_base = image_base;
     view->first_ordinal = base;
     view->count = count;
-    if (view->image_base != image_start)
-        return 0;
     return 1;
-}
-
-
-static void append_decimal(char *out, unsigned int *n, u32 value)
-{
-    char digits[10];
-    unsigned int count = 0;
-    do {
-        digits[count++] = (char)('0' + value % 10);
-        value /= 10;
-    } while (value && count < sizeof(digits));
-    while (count) append_char(out, n, digits[--count]);
-}
-
-static void report_export_table(MODULE_HANDLE module, const char *label)
-{
-    u32 table_va = 0, image_base = 0, slot_count = 0;
-    u32 base_ordinal = 0, empty_slots = 0;
-    u32 module_base = (u32)module->ImageBase;
-    u32 table_offset;
-    char line[96];
-    unsigned int n = 0;
-    FH1_EXPORT_PATCH_RESULT result;
-
-    result = FH1GetXexExportTableAddress(module->XexHeaderBase, &table_va);
-    if (result != FH1_EXPORT_PATCH_OK || table_va < module_base) {
-        queue_ascii(result == FH1_EXPORT_PATCH_NO_EXPORT_TABLE ?
-                    "XEX export table: absent" : "XEX export table: header lookup failed");
-        return;
-    }
-
-    table_offset = table_va - module_base;
-    if (table_offset >= module->SizeOfNtImage) {
-        queue_ascii("XEX export table: outside module image");
-        return;
-    }
-
-    result = FH1GetXexExportTableInfo((const void *)(uintptr_t)table_va,
-        module->SizeOfNtImage - table_offset, &image_base, &slot_count,
-        &base_ordinal, &empty_slots);
-    if (result != FH1_EXPORT_PATCH_OK) {
-        queue_ascii("XEX export table: invalid table");
-        return;
-    }
-
-    for (unsigned int i = 0; label[i] && n < 80; i++)
-        append_char(line, &n, label[i]);
-    append_char(line, &n, ' ');
-    append_char(line, &n, 'b'); append_char(line, &n, 'a');
-    append_char(line, &n, 's'); append_char(line, &n, 'e');
-    append_char(line, &n, '=');
-    append_hex32(line, &n, base_ordinal);
-    append_char(line, &n, ' ');
-    append_char(line, &n, 'n'); append_char(line, &n, '=');
-    append_decimal(line, &n, slot_count);
-    append_char(line, &n, ' ');
-    append_char(line, &n, 'e'); append_char(line, &n, 'm');
-    append_char(line, &n, 'p'); append_char(line, &n, 't');
-    append_char(line, &n, 'y'); append_char(line, &n, '=');
-    append_decimal(line, &n, empty_slots);
-    line[n] = 0;
-    queue_ascii(line);
 }
 
 static unsigned int probe_list(MODULE_HANDLE module, const char *label,
