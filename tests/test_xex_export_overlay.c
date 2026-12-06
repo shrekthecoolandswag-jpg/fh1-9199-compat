@@ -66,9 +66,36 @@ static void test_export_table_info(void) {
         &count, &base, &empty) == FH1_EXPORT_PATCH_INVALID_TABLE);
 }
 
+
+static void test_batch_installer(void) {
+    uint8_t table[0x38];
+    FH1_SHIM_EXPORT exports[] = {
+        {0x01F4, 0x90002000}, /* occupied slot: preserve */
+        {0x01F5, 0x90001000}, /* empty slot: install */
+        {0x01F7, 0x90003000}, /* outside declared range */
+    };
+    FH1_SHIM_INSTALL_REPORT report = {0, 0, 0, 0};
+
+    make_table(table, sizeof(table));
+    assert(FH1InstallEmptyXexExportSlots(table, sizeof(table), 0x82000000,
+        exports, sizeof(exports) / sizeof(exports[0]), &report) == FH1_EXPORT_PATCH_OK);
+    assert(report.installed == 1);
+    assert(report.already_present == 1);
+    assert(report.out_of_range == 1);
+    assert(report.rejected == 0);
+    assert(get32(table + 0x2C) == 0x00001000);
+    assert(get32(table + 0x30) == 0x0E001000);
+
+    report = (FH1_SHIM_INSTALL_REPORT){0, 0, 0, 0};
+    assert(FH1InstallEmptyXexExportSlots(table, sizeof(table), 0x82000000,
+        exports, 2, &report) == FH1_EXPORT_PATCH_OK);
+    assert(report.installed == 0 && report.already_present == 2);
+}
+
 int main(void) {
     test_xex_header_locator();
     test_export_table_info();
+    test_batch_installer();
     uint8_t table[0x38];
     uint32_t previous = 0xFFFFFFFF;
 
