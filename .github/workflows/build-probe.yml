@@ -1,5 +1,9 @@
 name: Build retail 9199 export probe
 
+concurrency:
+  group: fh1-9199-probe-build
+  cancel-in-progress: true
+
 on:
   push:
     paths:
