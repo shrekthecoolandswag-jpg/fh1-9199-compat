@@ -208,6 +208,39 @@ static void queue_ascii(const char *text)
     DbgPrint("fh1probe: %s\n", text);
 }
 
+static void append_hex32(char *out, unsigned int *n, u32 value)
+{
+    static const char digits[] = "0123456789ABCDEF";
+    append_char(out, n, '0'); append_char(out, n, 'x');
+    for (int shift = 28; shift >= 0; shift -= 4)
+        append_char(out, n, digits[(value >> shift) & 15]);
+}
+
+static void report_module_layout(MODULE_HANDLE module, const char *label)
+{
+    char line[96];
+    unsigned int n = 0;
+    for (unsigned int i = 0; label[i] && n < 80; i++)
+        append_char(line, &n, label[i]);
+    append_char(line, &n, ' ');
+    append_char(line, &n, 'n'); append_char(line, &n, 't');
+    append_char(line, &n, 'b'); append_char(line, &n, 'a');
+    append_char(line, &n, 's'); append_char(line, &n, 'e');
+    append_char(line, &n, '=');
+    append_hex32(line, &n, (u32)module->NtHeadersBase);
+    append_char(line, &n, ' ');
+    append_char(line, &n, 's'); append_char(line, &n, 'i');
+    append_char(line, &n, 'z'); append_char(line, &n, 'e');
+    append_char(line, &n, '=');
+    append_hex32(line, &n, module->SizeOfNtImage);
+    append_char(line, &n, ' ');
+    append_char(line, &n, 'x'); append_char(line, &n, 'e');
+    append_char(line, &n, 'x'); append_char(line, &n, '=');
+    append_hex32(line, &n, (u32)module->XexHeaderBase);
+    line[n] = 0;
+    queue_ascii(line);
+}
+
 static unsigned int probe_list(MODULE_HANDLE module, const char *label,
                                const u16 *ordinals, unsigned int count)
 {
@@ -298,6 +331,8 @@ int main(void)
     }
 
     queue_ascii("FH1 9199 export probe starting");
+    report_module_layout(kernel, "KRNL");
+    report_module_layout(xam, "XAM");
     queue_ascii(run_shim_selftest() ? "FH1 shim self-test: PASS" : "FH1 shim self-test: FAIL");
     g_probe_status[2] = probe_list(kernel, "KRNL", kernel_candidates,
                                    sizeof(kernel_candidates) / sizeof(kernel_candidates[0]));
