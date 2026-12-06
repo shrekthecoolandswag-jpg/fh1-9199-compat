@@ -51,7 +51,22 @@ python3 tools/xex_import_audit.py \
 
 The script only reads the supplied XEX files. The extracted PE images are
 temporary and deleted when the command exits. The JSON report contains module
-hashes, library versions, ordinals, raw descriptors, and consistency checks.
+hashes, title/media IDs, library versions, ordinals, raw descriptors, and
+consistency checks.
+
+To generate the probe's exact import arrays from that local report:
+
+```sh
+python3 tools/generate_probe_imports.py fh1-imports.json \\
+  --output probe/fh1_import_candidates.h
+```
+
+The generator refuses to mark a manifest exact unless the report contains all
+three FH1 modules (`default.xex`, `XMediaFacade_default.xex`, and
+`SpeechFacade_default.xex`), has FH1's title ID `4D5309C9`, and has valid
+xboxkrnl/XAM import records. It rejects unknown import libraries instead of
+silently dropping them. The generated header contains only ordinal arrays and
+metadata, not game code or executable contents.
 
 CI also self-tests the parser against the generated export-probe XEX. That test
 passed and decoded four imports, including the ordered type-0/type-1 handling.
