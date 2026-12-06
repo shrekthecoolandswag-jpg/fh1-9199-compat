@@ -20,6 +20,7 @@
 
 typedef uint32_t u32;
 typedef uint16_t u16;
+typedef uint8_t u8;
 typedef PLDR_DATA_TABLE_ENTRY MODULE_HANDLE;
 typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
                                  const u16 *text, void *context);
@@ -28,7 +29,7 @@ typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
 #define NOTIFY_TYPE 14
 #define NOTIFY_USER_ANY 0xff
 #define NOTIFY_AREAS 1
-#define NOTIFY_SLOTS 16
+#define NOTIFY_SLOTS 32
 #define TEXT_UNITS 96
 
 static volatile u32 g_probe_status[8] = {
@@ -222,7 +223,7 @@ static const u16 xam_candidates[] = {
     0x0497, /* XamVoiceIsActiveProcess */
     /* Broader later-build candidates */
     0x48E, 0x490, 0x46B, 0x470, 0x477, 0x47A, 0x482, 0x483, 0x484, 0x485,
-    0x497, 0x4A5, 0x7E1, 0x849, 0x84A, 0x863, 0x865,
+    0x4A5, 0x7E1, 0x849, 0x84A, 0x863, 0x865,
     0x869, 0x86A, 0x86B, 0x86C, 0x86D, 0x870, 0x873, 0x880,
     0x881, 0x883, 0x895, 0x8DD
 };
