@@ -101,8 +101,10 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
     FH1_QUERY_ADDRESS_PROTECT query_protect,
     FH1_SET_ADDRESS_PROTECT set_protect);
 
-/* The wrapper module must remain resident. XEX export offsets are resolved
- * as XAM image base + offset; targets must therefore be above that base. */
+/* Returns addresses of this module's forwarding wrappers. The module must be
+ * loaded in a system address range above the XAM image base and remain resident
+ * for as long as any patched export can be called. Caller must verify this. */
+void FH1GetDefaultShimTargets(FH1_INSTALL_TARGETS *targets);
 
 #ifdef __cplusplus
 }
