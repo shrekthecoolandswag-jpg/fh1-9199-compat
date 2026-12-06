@@ -1,9 +1,10 @@
 /*
  * Read-only Xbox 360 retail-9199 export-presence probe for FH1 research.
  *
- * This is a standalone title, not a system plugin. It asks the running kernel's
- * XexGetProcedureAddress for a curated list of later-build candidate ordinals
- * in xboxkrnl.exe and xam.xex, then displays missing candidates as notifications.
+ * This is a standalone title, not a system plugin. It reads the loaded XEX2
+ * export tables for xboxkrnl.exe and xam.xex, then checks the ordinal list in
+ * fh1_import_candidates.h. The committed list is provisional; the local audit
+ * generator can replace it with exact imports from the user's disc modules.
  *
  * IMPORTANT: candidate ordinals are not yet a verified import manifest from the
  * user's disc. Presence here does not prove FH1 imports or calls an API. Absence
@@ -30,7 +31,7 @@ typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
 #define NOTIFY_TYPE 14
 #define NOTIFY_USER_ANY 0xff
 #define NOTIFY_AREAS 1
-#define NOTIFY_SLOTS 64
+#define NOTIFY_SLOTS 96
 #define TEXT_UNITS 96
 
 static volatile u32 g_probe_status[8] = {
