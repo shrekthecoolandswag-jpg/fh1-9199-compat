@@ -35,6 +35,11 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
         if not isinstance(module_name, str) or not module_name:
             raise ValueError("module entry has no module name")
         source_modules.append(module_name)
+        if module.get("title_id") != FH1_TITLE_ID:
+            raise ValueError(
+                f"{module_name}: expected FH1 title ID 0x{FH1_TITLE_ID:08X}, "
+                f"got {module.get('title_id')!r}"
+            )
 
         libraries = module.get("libraries")
         if not isinstance(libraries, list):
@@ -73,6 +78,12 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
                 if ordinal not in seen[family]:
                     seen[family].add(ordinal)
                     collected[family].append(ordinal)
+
+    missing_modules = REQUIRED_MODULES.difference(source_modules)
+    if missing_modules:
+        raise ValueError(
+            "incomplete FH1 module set; missing: " + ", ".join(sorted(missing_modules))
+        )
 
     return collected["kernel"], collected["xam"], source_modules
 
