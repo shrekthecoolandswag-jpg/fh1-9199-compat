@@ -48,11 +48,12 @@ A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 
 
 A standalone runtime probe has been built successfully as an Xbox 360 XEX in CI using the pinned Xenon Forge toolchain. It queries candidate ordinals in the live `xboxkrnl.exe` and `xam.xex` modules using `XexGetProcedureAddress`, and reports results through XAM notifications. Its candidate list is provisional and is not the game's import list.
 
-Build evidence:
-- Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47694134082
-- Artifact ID: `16005838690`; size: 3,681 bytes
+Build and parser evidence:
+- Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47694927656
+- Artifact ID: `16006209949`; ZIP size: 4,884 bytes (probe XEX plus JSON audit report)
 - XEX SHA-256: `2a35911bc6b0329eca142996363be81541e0d2a93fbcd8220b01bac671fbc2d5`
-- This is compile/package success only; no physical-console execution has occurred.
+- The parser self-test passed against the generated probe XEX and decoded 4 imports.
+- No physical-console execution has occurred.
 
 ## Version-spoof decision
 
