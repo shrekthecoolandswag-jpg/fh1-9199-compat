@@ -46,7 +46,7 @@ XEX import binding depends on module export tables and ordinal resolution. A gen
 
 A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 (`UsbdIsDeviceAuthenticated`) is not publicly exported on 9199; it uses a private 9199 address instead. This illustrates why export presence must be checked per build.
 
-A standalone runtime probe has been built successfully as an Xbox 360 XEX in CI using the pinned Xenon Forge toolchain. Latest successful build: [workflow run 47698952224](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224), commit `9271b2ec8028a2c8c6b8fa77933d71d271eabda2`. Artifact `fh1-9199-compat-pretest` (ID `16008486104`, expires 2027-03-06) contains a 98,304-byte probe XEX, its parser audit JSON, and the 48-byte loader-patch records. Probe SHA-256: `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`. The audit JSON describes the diagnostic probe title, not FH1. It reads each loaded module's XEX2 security-info export-table pointer, validates the export-table bounds against the module image, and distinguishes occupied slots from zero slots and ordinals outside the table range. For occupied slots it cross-checks the reconstructed address against `XexGetProcedureAddress`. It reports results through XAM notifications. It separately checks the two
+A standalone runtime probe has been built successfully as an Xbox 360 XEX in CI using the pinned Xenon Forge toolchain. Latest successful build: [workflow run 47698952224](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47699612960), commit `9271b2ec8028a2c8c6b8fa77933d71d271eabda2`. Artifact `fh1-9199-compat-pretest` (ID `16008427036`, expires 2027-03-06) contains a 98,304-byte probe XEX, its parser audit JSON, and the 48-byte loader-patch records. Probe SHA-256: `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1`. The audit JSON describes the diagnostic probe title, not FH1. It reads each loaded module's XEX2 security-info export-table pointer, validates the export-table bounds against the module image, and distinguishes occupied slots from zero slots and ordinals outside the table range. For occupied slots it cross-checks the reconstructed address against `XexGetProcedureAddress`. It reports results through XAM notifications. It separately checks the two
 kernel page-protection support candidates (`MmQueryAddressProtect` and
 `MmSetAddressProtect`), XAM `RtlSetLastError`, and the current protection flags
 on the XAM export-table pages. These are prerequisites for a possible resident
@@ -55,7 +55,7 @@ The candidate list is provisional and is not the game's import list.
 
 Build and parser evidence:
 - Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224
-- Artifact: `fh1-9199-compat-pretest`, ID `16008486104`; ZIP size 8,056 bytes (probe XEX, JSON audit report, and loader patch records)
+- Artifact: `fh1-9199-compat-pretest`, ID `16008486104`; ZIP size 8,641 bytes (probe XEX, JSON audit report, and loader patch records)
 - Probe XEX size: 98,304 bytes
 - Probe XEX SHA-256: `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`
 - Loader patch fragment SHA-256: `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`
