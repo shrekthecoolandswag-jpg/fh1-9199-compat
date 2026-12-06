@@ -89,5 +89,18 @@ Sources:
 6. Do not install a post-load IAT patch as a substitute for an import that prevents
    the title from loading in the first place.
 
+## Candidate shim source
+
+The repository now has `shims/fh1_xam_shims.c` with candidate implementations for:
+- no-Kinect `XamNuiGetDeviceStatus` (24-byte status structure zeroed; return code is
+  configurable because the inspected references disagree);
+- unanswered `XamXStudioRequest` polling;
+- voice-disabled stubs documented by Xenia;
+- the FH1-specific `0xFE / 0x2B003` XAM message across synchronous and overlapped
+  XMsg entry points, delegating unrelated messages to the original handler.
+
+These functions are unit-tested on the host and are being cross-compiled in the
+probe workflow. They are not yet wired into XAM's export table or the XEX loader.
+
 These observations are from public emulator/recompilation implementations. They guide
 shim design but do not prove that the same shim will work on the original console.
