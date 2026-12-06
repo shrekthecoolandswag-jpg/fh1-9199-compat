@@ -1,6 +1,6 @@
 # Test matrix
 
-No row is marked passed until observed on physical retail kernel 9199.
+Build and tooling rows may pass in CI. Console-behaviour rows are not marked passed until observed on physical retail kernel 9199.
 
 | Stage | Expected evidence | Status |
 |---|---|---|
