@@ -34,6 +34,10 @@ copyrighted game binaries are included here.
 | xam.xex | `XMsgStartIORequest` | `0x01F7` | FH1's XAM/Live message family is documented in its import analysis | Family documented; ordinal from Xenia table |
 | xam.xex | `XMsgCancelIORequest` | `0x01F8` | Same | Family documented; ordinal from Xenia table |
 | xam.xex | `XMsgStartIORequestEx` | `0x01FC` | Same | Family documented; ordinal from Xenia table |
+| xam.xex | `XMsgCompleteIORequest` | `0x01F5` | FH1 imports the XMsg family for XAM/Live app messages | Family documented; ordinal from Xenia table |
+| xam.xex | `XMsgCancelIORequest` | `0x01F8` | Same | Family documented; ordinal from Xenia table |
+| xam.xex | `NetDll_XNetGetTitleXnAddr` | `0x0049` | FH1 imports this network helper | Import documented; ordinal from Xenia table |
+| xam.xex | `XNetLogonGetTitleID` | `0x0136` | FH1 imports this logon helper | Import documented; ordinal from Xenia table |
 | xam.xex | `XGetAVPack` | `0x03CB` | Pinyon Shift records a confirmed import thunk for this API in the main image | Confirmed import in the documented USA image; ordinal agrees with Xenia table |
 | xam.xex | `XamXStudioRequest` | `0x0686` | FH1 polls request 0x1003 from its Kinect/speech path | Call path documented; ordinal from Xenia table |
 | xam.xex | `XamNuiGetDeviceStatus` | `0x0885` | FH1 queries Kinect/NUI device status | Call path documented; ordinal from Xenia table |
@@ -42,6 +46,8 @@ copyrighted game binaries are included here.
 | xam.xex | `XamVoiceClose` | `0x030F` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
 | xam.xex | `XamVoiceGetMicArrayStatus` | `0x0318` | Speech facade's voice/microphone path | Public reverse-engineering evidence; ordinal from Xenia table |
 | xam.xex | `XamVoiceIsActiveProcess` | `0x0497` | Speech facade voice path | Xenia stub contract; ordinal from Xenia table |
+
+The public FH1 notes also identify XAM/Live app message families XGI (`0xFB`) and XLiveBase (`0xFC`), alongside the NUI-related app/message path `0xFE / 0x2B003`. The XMsg family entries are imported for these app messages; the candidate shim only handles the documented `0xFE / 0x2B003` no-device message and forwards unrelated messages.
 
 The ordinal column is cross-referenced against the public Xenia export tables:
 - `xboxkrnl_table.inc`
