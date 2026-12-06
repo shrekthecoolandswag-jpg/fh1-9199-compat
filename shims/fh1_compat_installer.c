@@ -128,6 +128,10 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
     plan->xam_slot_count = xam_count;
     plan->xam_base_ordinal = xam_base;
     plan->xam_table_size = XEX_EXPORT_HEADER_SIZE + xam_count * 4u;
+    if (targets->xam_image_end <= xam_image_base) {
+        return FH1_INSTALL_INVALID_ARGUMENT;
+    }
+    plan->xam_image_end = targets->xam_image_end;
 
     for (size_t i = 0; i < xam_import_count; ++i) {
         uint16_t ordinal = xam_imports[i];
@@ -141,7 +145,8 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
         }
 
         if (wrapper) {
-            if (!previous || !target || (target & 3u)) {
+            if (!previous || !target || (target & 3u) ||
+                target < xam_image_base || target >= targets->xam_image_end) {
                 return FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT;
             }
             if (!append_patch(plan, ordinal, FH1_INSTALL_REPLACE_EXISTING,
@@ -168,7 +173,8 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
         }
 
         if (!previous) {
-            if (!target || (target & 3u)) {
+            if (!target || (target & 3u) ||
+                target < xam_image_base || target >= targets->xam_image_end) {
                 return FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT;
             }
             if (!append_patch(plan, ordinal, FH1_INSTALL_FILL_EMPTY,
@@ -221,7 +227,8 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
         image_base != plan->xam_image_base ||
         slot_count != plan->xam_slot_count ||
         base != plan->xam_base_ordinal ||
-        plan->xam_table_size > xam_table_size) {
+        plan->xam_table_size > xam_table_size ||
+        plan->xam_image_end <= image_base) {
         result.status = FH1_INSTALL_BAD_EXPORT_TABLE;
         return result;
     }
@@ -280,6 +287,11 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
         if (!get_slot_value(xam_table, xam_table_size, base, slot_count,
                             patch->ordinal, &current) ||
             current != patch->previous_value) {
+            result.status = FH1_INSTALL_PATCH_FAILED;
+            break;
+        }
+        if (patch->target_address <= image_base ||
+            patch->target_address >= plan->xam_image_end) {
             result.status = FH1_INSTALL_PATCH_FAILED;
             break;
         }
