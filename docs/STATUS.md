@@ -56,6 +56,21 @@ Build and parser evidence:
 - The parser self-test passed against the generated probe XEX and decoded 4 imports.
 - No physical-console execution has occurred.
 
+## Candidate shim implementation
+
+The repository now includes `shims/fh1_xam_shims.c` and its header. The candidate
+functions cover:
+- no-Kinect NUI status initialization;
+- unanswered XStudio polling;
+- Xenia-documented voice-disabled behavior;
+- FH1's `0xFE / 0x2B003` XAM message through synchronous and overlapped XMsg
+  entry points, while forwarding unrelated messages to the original handler.
+
+Host unit tests pass in CI. The current Xbox 360 probe build also compiles this
+shim library and runs a small in-title self-test. These functions are still not
+installed into the 9199 XAM export table, and the NUI return-register behavior
+remains ambiguous between the inspected references.
+
 ## Version-spoof decision
 
 The project will not globally report 17559 on a real 9199 kernel. A reported version does not add exports, and public 9199-target plugin code demonstrates that plugins may select different hard-coded addresses for 9199 versus 17559. The chosen design preserves the actual kernel version and targets the XEX loader gates plus only verified missing APIs. See [COMPATIBILITY_ARCHITECTURE.md](COMPATIBILITY_ARCHITECTURE.md).
