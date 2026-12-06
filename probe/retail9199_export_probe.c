@@ -149,6 +149,14 @@ static int run_shim_selftest(void)
     if (FH1Shim_XamXStudioRequest(FH1_XSTUDIO_REQUEST_NUI, &output_sentinel) !=
         FH1_XSTUDIO_REQUEST_NUI || output_sentinel != 0xA5A5A5A5)
         return 0;
+    {
+        void *voice = (void *)0x1234;
+        if (FH1Shim_XamVoiceIsActiveProcess() != 0 ||
+            FH1Shim_XamVoiceCreate(0, 0xF, &voice) != FH1_ERROR_ACCESS_DENIED ||
+            voice != 0 || FH1Shim_XamVoiceClose(0) != 0 ||
+            FH1Shim_XamVoiceHeadsetPresent(0) != 0)
+            return 0;
+    }
 
     if (FH1Shim_XMsgSystemProcessCall(shim_original_system, FH1_XAM_APP_ID,
         FH1_XAM_MSG_GAMES_USED, 0, 0) != 0)
