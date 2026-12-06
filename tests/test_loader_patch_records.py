@@ -33,7 +33,7 @@ class LoaderPatchRecordTests(unittest.TestCase):
         source_path = Path(__file__).resolve().parents[1] / "patches/9199/fh1_loader_checks.S"
         source = source_path.read_text(encoding="utf-8")
         blocks = re.findall(
-            r"KMAKEPATCH\\s+(0x[0-9A-Fa-f]+)\\s+0:\\s*(.*?)\\s*9:",
+            r"KMAKEPATCH\s+(0x[0-9A-Fa-f]+)\s+0:\s*(.*?)\s*9:",
             source,
             flags=re.DOTALL,
         )
