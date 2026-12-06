@@ -12,18 +12,21 @@ import json
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
 
 def run_xex2ool(executable: str, *args: str) -> str:
+    print("xex2ool", *args, file=sys.stderr, flush=True)
     completed = subprocess.run(
         [executable, *args],
         check=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
+        timeout=180,
     )
     return completed.stdout
 
