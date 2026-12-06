@@ -13,7 +13,12 @@ It also emits `DbgPrint` lines for environments that capture kernel debug output
 
 ## Critical limitation
 
-The candidate list is a set of later-build ordinal examples found during public-source research. It is **not** a verified import list from the Forza Horizon disc. The probe is intended to establish what the console's loaded 9199 modules expose for those candidates, not to decide FH1 compatibility by itself.
+The candidate list now contains two groups:
+
+1. FH1-related API candidates (facade loading, XAM/Live message calls, NUI/speech, audio, and fiber/kernel-stack calls) whose names are documented in public FH1 reverse-engineering sources. Their ordinal numbers are cross-referenced against public Xenia export-name tables.
+2. Broader later-build candidates (NUI UI, biometrics, SHA-2, ETX, XAudio ducker, and related families).
+
+Neither group is a verified import list from the user's disc, and the Xenia ordinal maps are not asserted to be the exact retail-9199 export tables. The probe reports whether those *candidate ordinal slots* resolve on the running console; a resolved slot is not proof that 9199 exports the same named API. See [FH1 import candidates](FH1_IMPORT_CANDIDATES.md) for provenance and the disc-revision caveat.
 
 Once a local `xex_import_audit.py` report exists, the probe's candidate arrays should be replaced or extended with the exact imported ordinals from the three FH1 modules.
 
