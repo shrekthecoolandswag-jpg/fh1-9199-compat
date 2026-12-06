@@ -50,7 +50,7 @@ static const char g_log_path[] = "\\??\\Usb:\\fh1_9199_probe.log";
 static int probe_log_open(void)
 {
     STRING name;
-    OBJECT_ATTRIBUTES attributes;
+    OBJECT_ATTRIBUTES attributes = {0};
     IO_STATUS_BLOCK iosb;
     NTSTATUS status;
 
@@ -103,7 +103,13 @@ static void probe_log_write(const char *text)
 static void probe_log_close(void)
 {
     if (g_log_handle) {
-        NtFlushBuffersFile(g_log_handle, 0);
+        IO_STATUS_BLOCK flush_iosb = {0};
+        NTSTATUS flush_status = NtFlushBuffersFile(g_log_handle, &flush_iosb);
+        if (flush_status < 0) {
+            g_log_failed = 1;
+            DbgPrint("fh1probe: USB log flush failed status=%08X\\n",
+                     (u32)flush_status);
+        }
         NtClose(g_log_handle);
         g_log_handle = 0;
     }
