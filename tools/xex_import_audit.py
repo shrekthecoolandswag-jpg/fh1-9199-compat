@@ -113,6 +113,7 @@ def inspect_xex(path: Path, xex2ool: str) -> dict[str, Any]:
         "module": path.name,
         "sha256": digest,
         "title_id": (info.get("execution_info") or {}).get("title_id"),
+        "media_id": (info.get("execution_info") or {}).get("media_id"),
         "version": (info.get("execution_info") or {}).get("version"),
         "base_version": (info.get("execution_info") or {}).get("base_version"),
         "load_address": f"0x{load_address:08X}",
