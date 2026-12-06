@@ -32,6 +32,7 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
     collected: dict[str, list[int]] = {"kernel": [], "xam": []}
     seen: dict[str, set[int]] = {"kernel": set(), "xam": set()}
     source_modules: list[str] = []
+    seen_modules: set[str] = set()
 
     for module in modules:
         if not isinstance(module, dict):
@@ -41,6 +42,9 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
             raise ValueError("module entry has no module name")
         source_modules.append(module_name)
         module_key = Path(module_name.replace(chr(92), "/")).name.casefold()
+        if module_key in seen_modules:
+            raise ValueError(f"duplicate FH1 module: {module_name}")
+        seen_modules.add(module_key)
         title_id = module.get("title_id")
         if module_key == "default.xex" and title_id != FH1_TITLE_ID:
             raise ValueError(
@@ -141,6 +145,7 @@ def main() -> int:
 
     report = json.loads(args.report.read_text(encoding="utf-8"))
     kernel, xam, modules = collect_imports(report)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(render_header(kernel, xam, modules), encoding="utf-8")
     print(
         f"Wrote {args.output}: {len(kernel)} unique xboxkrnl imports, "
