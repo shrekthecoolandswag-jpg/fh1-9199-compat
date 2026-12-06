@@ -24,23 +24,13 @@ typedef uint32_t u32;
 typedef uint16_t u16;
 typedef uint8_t u8;
 typedef PLDR_DATA_TABLE_ENTRY MODULE_HANDLE;
-typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
-                                 const u16 *text, void *context);
 
-#define ORD_XNotifyQueueUI 656
-#define NOTIFY_TYPE 14
-#define NOTIFY_USER_ANY 0xff
-#define NOTIFY_AREAS 1
-#define NOTIFY_SLOTS 96
-#define TEXT_UNITS 96
 
 static volatile u32 g_probe_status[8] = {
     0x46483931, /* "FH91" */
     0, 0, 0, 0, 0, 0, 0
 };
-static u16 g_notify_text[NOTIFY_SLOTS][TEXT_UNITS];
-static unsigned int g_notify_count;
-static XNotifyQueueUI_t g_notify;
+static unsigned int g_report_count;
 
 /* Persistent USB report: use native Xbox kernel file I/O, not hosted stdio. */
 static HANDLE g_log_handle;
@@ -51,7 +41,7 @@ static int probe_log_open(void)
 {
     STRING name;
     OBJECT_ATTRIBUTES attributes = {0};
-    IO_STATUS_BLOCK iosb;
+    IO_STATUS_BLOCK iosb = {0};
     NTSTATUS status;
 
     name.Length = (USHORT)(sizeof(g_log_path) - 1);
@@ -78,8 +68,9 @@ static int probe_log_open(void)
 
 static void probe_log_write(const char *text)
 {
-    IO_STATUS_BLOCK iosb;
-    char line[TEXT_UNITS + 2];
+    IO_STATUS_BLOCK iosb = {0};
+    NTSTATUS write_status;
+    char line[98];
     unsigned int i = 0;
     unsigned int length;
 
@@ -88,12 +79,12 @@ static void probe_log_write(const char *text)
         line[i] = text[i];
         i++;
     }
-    line[i++] = '\\r';
-    line[i++] = '\\n';
+    line[i++] = '\r';
+    line[i++] = '\n';
     length = i;
-    if (NtWriteFile(g_log_handle, 0, 0, 0, &iosb,
-                    line, length, 0) < 0 ||
-        iosb.Information != length) {
+    write_status = NtWriteFile(g_log_handle, 0, 0, 0, &iosb,
+                               line, length, 0);
+    if (write_status < 0 || iosb.Status < 0 || iosb.Information != length) {
         g_log_failed = 1;
         DbgPrint("fh1probe: USB log write failed status=%08X info=%08X\\n",
                  (u32)iosb.Status, (u32)iosb.Information);
@@ -314,20 +305,9 @@ static void append_hex(char *out, unsigned int *n, u16 value)
 }
 static void queue_ascii(const char *text)
 {
-    unsigned int slot = g_notify_count++;
-    unsigned int i = 0;
-
     DbgPrint("fh1probe: %s\\n", text);
     probe_log_write(text);
-
-    if (!g_notify || slot >= NOTIFY_SLOTS) return;
-    while (text[i] && i + 1 < TEXT_UNITS) {
-        g_notify_text[slot][i] = (u16)(unsigned char)text[i];
-        i++;
-    }
-    g_notify_text[slot][i] = 0;
-    g_notify(NOTIFY_TYPE, NOTIFY_USER_ANY, NOTIFY_AREAS,
-             g_notify_text[slot], 0);
+    g_report_count++;
 }
 
 static void append_hex32(char *out, unsigned int *n, u32 value)
@@ -598,11 +578,10 @@ static unsigned int probe_list(MODULE_HANDLE module, const char *label,
 int main(void)
 {
     MODULE_HANDLE kernel = 0, xam = 0;
-    void *notify_address = 0;
     long kernel_status, xam_status;
 
     g_probe_status[1] = 1;
-    probe_log_open();
+    if (!probe_log_open()) return 1;
     queue_ascii("FH1 9199 export probe starting");
     queue_ascii("USB log target: Usb:\\fh1_9199_probe.log");
     kernel_status = XexGetModuleHandle("xboxkrnl.exe", &kernel);
@@ -610,14 +589,8 @@ int main(void)
     if (kernel_status < 0 || !kernel || xam_status < 0 || !xam) {
         DbgPrint("fh1probe: module lookup failed kernel=%08X xam=%08X\n",
                  (u32)kernel_status, (u32)xam_status);
+        probe_log_close();
         return 1;
-    }
-
-    XexGetProcedureAddress(xam, ORD_XNotifyQueueUI, &notify_address);
-    g_notify = (XNotifyQueueUI_t)notify_address;
-    if (!g_notify) {
-        DbgPrint("fh1probe: XNotifyQueueUI ordinal 656 unavailable\n");
-        return 2;
     }
 
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 manifest: exact local XEX audit" : "FH1 manifest: provisional candidates");
@@ -634,7 +607,7 @@ int main(void)
     probe_list(xam, "XAM support", xam_support_candidates,
                sizeof(xam_support_candidates) / sizeof(xam_support_candidates[0]));
     report_xam_export_page_protection(kernel, xam);
-    g_probe_status[4] = g_notify_count;
+    g_probe_status[4] = g_report_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 probe complete; exact imports" : "FH1 probe complete; candidate-only results");
     queue_ascii(g_log_failed ? "USB LOG ERROR: write failed" : "USB LOG COMPLETE: Usb:\\fh1_9199_probe.log");
