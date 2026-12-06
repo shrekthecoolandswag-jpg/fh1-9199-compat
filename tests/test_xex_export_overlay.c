@@ -87,6 +87,18 @@ int main(void) {
 
     assert(FH1PatchEmptyXexExportSlot(table, sizeof(table), 0x01F7,
         0x90003000, NULL) == FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE);
+
+    make_table(table, sizeof(table));
+    previous = 0;
+    assert(FH1ReplaceXexExportSlot(table, sizeof(table), 0x01F4,
+        0x90004000, &previous) == FH1_EXPORT_PATCH_OK);
+    assert(previous == 0x00001000);
+    assert(get32(table + 0x2C) == 0x0E004000);
+    previous = 0xFFFFFFFF;
+    assert(FH1ReplaceXexExportSlot(table, sizeof(table), 0x01F5,
+        0x90005000, &previous) == FH1_EXPORT_PATCH_SLOT_EMPTY);
+    assert(previous == 0);
+    assert(get32(table + 0x30) == 0);
     assert(FH1PatchEmptyXexExportSlot(table, 0x30, 0x01F5,
         0x90001000, NULL) == FH1_EXPORT_PATCH_TABLE_TOO_SMALL);
 
