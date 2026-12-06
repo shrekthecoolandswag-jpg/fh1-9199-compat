@@ -1,25 +1,93 @@
 # FH1 feature paths relevant to 9199 shims
 
-Public FH1 ReImagined source documents the title's NUI/Kinect and voice-query behaviour. This is useful because a no-Kinect console still has to receive defined answers to these calls; simply assuming the feature is never touched is unsafe.
+Public FH1 ReImagined source documents real NUI/Kinect, speech, and XAM/Live message
+paths. This matters because offline single-player still queries these services; it is
+not safe to assume that all of them are dead code.
 
-## NUI / voice observations
+These are call-path and reference-emulator findings, not an exact import manifest for
+the user's disc revision or proof of retail-9199 export availability.
 
-The ReImagined implementation notes:
+## NUI / Kinect
 
-- The game supports Kinect voice commands and head tracking through its speech facade.
-- `XamNuiGetDeviceStatus` is handled by zeroing the status structure and returning `0xC0050006` (no Kinect device) in the Xenia-compatible path.
-- `XamXStudioRequest(0x1003, &out)` is polled approximately every 30 ms; the project notes that Xenia and the SDK leave it unanswered.
-- A title-specific XAM app message `0xFE / 0x2B003` is answered successfully in the Xenia path.
+- `XamNuiGetDeviceStatus` is candidate ordinal `0x0885` in the public Xenia export
+  table.
+- Xenia's `X_NUI_DEVICE_STATUS` structure is 24 bytes; the `status` field is at
+  offset 12. Its implementation zeroes the structure and sets `status = 0`
+  (not connected).
+- FH1 ReImagined documents the no-Kinect result as `0xC0050006` in register r3.
+  However, the inspected Xenia source at commit
+  `95a5c3ee250f80c3b9d139658649d9ffb6db3eec` implements this as a void stub that
+  zeroes the structure and sets the status field, without explicitly returning
+  `0xC0050006`. The return-register contract is therefore unresolved and must not
+  be guessed in a 9199 shim.
+- The title supports Kinect voice commands and head tracking through its speech
+  facade.
 
-Source:
-https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/main/forza-recomp/src/kernel/xam_nui.cpp
+Sources:
+- FH1 call behaviour:
+  https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/e4623edbcbe3a245c1305a1afc55373295368aad/forza-recomp/src/kernel/xam_nui.cpp
+- Xenia structure and implementation:
+  https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/kernel/xam/xam_nui.cc
+- Xenia ordinal:
+  https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/kernel/xam/xam_table.inc
+
+## XStudio / speech
+
+- `XamXStudioRequest` is candidate ordinal `0x0686`.
+- FH1 polls `XamXStudioRequest(0x1003, &out)` approximately every 30 ms.
+- FH1 ReImagined reports that its Xenia path and the SDK leave the request unanswered,
+  with r3 retaining the request code. This is a useful candidate no-device behaviour,
+  but it is not yet a verified retail-9199 contract.
+- The speech facade also uses voice-related APIs. Xenia's current `XamVoiceIsActiveProcess`
+  stub returns 0 to short-circuit voice handling (candidate ordinal `0x0497`).
+  Its `XamVoiceCreate` stub clears the output handle and returns access denied;
+  `XamVoiceClose` and `XamVoiceHeadsetPresent` return 0.
+
+Sources:
+- FH1 polling and facade notes:
+  https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/e4623edbcbe3a245c1305a1afc55373295368aad/forza-recomp/src/kernel/xam_nui.cpp
+- Xenia voice stubs:
+  https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/kernel/xam/xam_voice.cc
+- Xenia ordinals:
+  https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/kernel/xam/xam_table.inc
+
+## Title-specific XAM app message
+
+FH1 ReImagined identifies a title-specific XAM app message:
+
+- app ID: `0xFE`
+- message ID: `0x0002B003`
+- observed call: `XMsgSystemProcessCall(DWORD app, DWORD message, void* buffer, DWORD size)`
+- reference Xenia behaviour: return success for this exact app/message pair. The buffer
+  is described as three 64-bit values, but its layout is unknown.
+- The same message is also encountered through `XMsgInProcessCall` and
+  `XMsgStartIORequest[Ex]` paths; the public implementation handles those in a
+  separate XMsg layer and delegates unrelated messages to the SDK.
+
+This is a more concrete title-specific compatibility candidate than globally
+spoofing the kernel version. The message should be handled narrowly; unknown XAM
+messages must continue to the original implementation.
+
+Sources:
+- FH1-specific handling:
+  https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/e4623edbcbe3a245c1305a1afc55373295368aad/forza-recomp/src/kernel/xam_nui.cpp
+- XMsg path and function signature:
+  https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/e4623edbcbe3a245c1305a1afc55373295368aad/forza-recomp/src/kernel/live_xmsg.cpp
+- Message overview:
+  https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/e4623edbcbe3a245c1305a1afc55373295368aad/docs/online_vision.md
 
 ## Compatibility implications
 
-1. Confirm whether each corresponding ordinal is imported by the exact three XEX modules.
+1. Confirm whether each corresponding ordinal is imported by the exact three XEX
+   modules before adding it to a required-import list.
 2. Check whether each ordinal resolves on retail 9199 using the runtime probe.
-3. If an import is missing, verify its exact signature and structure layout before writing a shim.
-4. For a console without Kinect, prefer a documented "device absent" result over fabricated device presence.
+3. If an import is missing, verify its exact signature, calling convention, and
+   structure layout before writing a shim.
+4. For a console without Kinect, return a documented device-absent state; do not
+   fabricate device presence.
 5. Keep title-specific message handling separate from general XAM emulation.
+6. Do not install a post-load IAT patch as a substitute for an import that prevents
+   the title from loading in the first place.
 
-These observations are from an emulator/recompilation implementation. They are evidence about the game's call patterns and one compatible no-device behaviour, not proof that the same shim will work on the original console.
+These observations are from public emulator/recompilation implementations. They guide
+shim design but do not prove that the same shim will work on the original console.
