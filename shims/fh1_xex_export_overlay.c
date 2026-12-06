@@ -64,7 +64,7 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
     uint32_t *image_base, uint32_t *slot_count,
     uint32_t *base_ordinal, uint32_t *empty_slots) {
     const uint8_t *bytes = (const uint8_t *)table;
-    uint32_t count, empty = 0;
+    uint32_t count, base, imagebase_word, empty = 0;
 
     if (!bytes || available_size < XEX_EXPORT_HEADER_SIZE) {
         return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
@@ -75,9 +75,13 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
         return FH1_EXPORT_PATCH_BAD_EXPORT_TABLE;
     }
 
+    imagebase_word = read_be32(bytes + 0x20);
     count = read_be32(bytes + 0x24);
-    if (count > (available_size - XEX_EXPORT_HEADER_SIZE) / 4u ||
-        count > 0x10000u) {
+    base = read_be32(bytes + 0x28);
+    if (!imagebase_word || base > 0xFFFFu || count > 0x10000u - base) {
+        return FH1_EXPORT_PATCH_INVALID_TABLE;
+    }
+    if (count > (available_size - XEX_EXPORT_HEADER_SIZE) / 4u) {
         return FH1_EXPORT_PATCH_TABLE_TOO_SMALL;
     }
 
@@ -88,13 +92,13 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
     }
 
     if (image_base) {
-        *image_base = read_be32(bytes + 0x20) << 16;
+        *image_base = imagebase_word << 16;
     }
     if (slot_count) {
         *slot_count = count;
     }
     if (base_ordinal) {
-        *base_ordinal = read_be32(bytes + 0x28);
+        *base_ordinal = base;
     }
     if (empty_slots) {
         *empty_slots = empty;
