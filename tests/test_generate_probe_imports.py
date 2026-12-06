@@ -42,6 +42,8 @@ class ProbeImportGeneratorTests(unittest.TestCase):
     def test_generated_header_marks_exact_manifest(self):
         header = render_header([0x100], [0x69, 0x70], ["default.xex"])
         self.assertIn("#define FH1_IMPORT_MANIFEST_EXACT 1", header)
+        self.assertIn("#define FH1_KERNEL_CANDIDATES_COUNT 1", header)
+        self.assertIn("#define FH1_XAM_CANDIDATES_COUNT 2", header)
         self.assertIn("0x0100", header)
         self.assertIn("0x0069, 0x0070", header)
 
