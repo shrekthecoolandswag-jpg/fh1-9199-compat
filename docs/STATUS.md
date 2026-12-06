@@ -63,6 +63,12 @@ Build and parser evidence:
 - The exact-import/export compatibility planner is implemented and its synthetic tests pass in CI. It consumes a local exact FH1 import report plus captured probe output, then classifies each import and lists supported shim actions; it does not apply patches.
 - No physical-console execution has occurred.
 
+## Installer hardening (2026-12-06)
+
+The `work/installer-hardening` branch now includes the installer in the Xbox 360 probe build target and adds dedicated host tests for provisional-manifest rejection, resident external wrapper targets, below-base rejection, duplicate import rejection, empty-slot planning, successful slot replacement, protection restoration, invalid patch-kind rejection, and tampered-plan rejection. The installer preflights the entire plan before changing page protections and reports rollback failures explicitly. Latest successful checks on this branch: [static checks 47702040212](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47702040212) and [Xbox 360 probe build 47702040322](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47702040322). Later hardening commits are being re-run through CI; passing runs above predate the newest preflight and duplicate-import changes.
+
+This is still a library-level installer, not a complete pre-load plugin. `FH1GetDefaultShimTargets` returns wrapper addresses from the plugin image; the host must verify that the plugin is mapped above the XAM base, remains resident, and runs before any title import binding. No verified dashboard plugin entrypoint, XAM module discovery routine, or title-launch interception is implemented. No real FH1 import manifest or console export capture is available yet.
+
 ## Candidate shim implementation
 
 The repository includes candidate shims for the source-verified FH1 paths:
@@ -91,7 +97,7 @@ The project will not globally report 17559 on a real 9199 kernel. A reported ver
 - Exact import ordinals for all three XEX files from the user's disc revision.
 - Physical-console execution of the runtime probe to capture the actual 9199
   `xboxkrnl.exe` and `xam.xex` export ranges, occupied slots, and empty slots.
-- Whether a safe pre-resolution compatibility export layer can be installed before FH1's imports are bound. The repository has tested helpers to fill an existing empty slot or replace an occupied slot while returning its previous relative address, but no resident launcher/plugin that locates and patches XAM at the required time.
+- A verified resident plugin/launcher entrypoint that locates XAM, supplies the export-table and protection callbacks, and invokes the installer before FH1's imports are bound. The library-level plan/apply helpers exist, but no such launcher/plugin integration is implemented.
 - Signatures and semantic contracts for each missing API.
 - Runtime behaviour of any proposed shim.
 - Cold launch, gameplay, save/load, audio, input, and dashboard-return behaviour.
