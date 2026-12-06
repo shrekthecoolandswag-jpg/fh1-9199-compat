@@ -1,0 +1,67 @@
+name: Build retail 9199 export probe
+
+on:
+  push:
+    paths:
+      - "probe/**"
+      - ".github/workflows/build-probe.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+      OXC_ROOT: /opt/openxechain
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld cmake ninja-build gawk python3-yaml
+
+      - name: Restore OpenXeChain sysroot cache
+        id: cache-oxc
+        uses: actions/cache/restore@v4
+        with:
+          path: /opt/openxechain/sysroot
+          key: oxc-sysroot-v2
+
+      - name: Build OpenXeChain toolchain
+        if: steps.cache-oxc.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /opt/openxechain
+          sudo chown -R "$USER:$USER" /opt/openxechain
+          git config --global url."https://github.com/".insteadOf git@github.com:
+          git clone --recursive https://github.com/OpenXeChain/buildscript.git /opt/openxechain/src
+          git clone https://github.com/Jacckii/Xbox360-Series-Controllers-Bridge.git /tmp/bridge
+          OXC_ROOT=/opt/openxechain PARALLEL="$(nproc)" bash /tmp/bridge/toolchain/build-on-pi.sh || {
+            tail -n 100 /opt/openxechain/src/build/build.log
+            exit 1
+          }
+
+      - name: Save OpenXeChain sysroot cache
+        if: always() && steps.cache-oxc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /opt/openxechain/sysroot
+          key: oxc-sysroot-v2
+
+      - name: Build probe title
+        run: |
+          set -euo pipefail
+          TC=/opt/openxechain/sysroot
+          mkdir -p out
+          "$TC/bin/clang" -O2 -Wall -Wextra -msoft-float -fno-zero-initialized-in-bss \
+            probe/retail9199_export_probe.c -o out/fh1_9199_export_probe.exe
+          "$TC/bin/synthxex" -i out/fh1_9199_export_probe.exe \
+            -o out/fh1_9199_export_probe.xex -t title
+          test -s out/fh1_9199_export_probe.xex
+          ls -l out/fh1_9199_export_probe.xex
+
+      - name: Upload probe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fh1-9199-export-probe
+          path: out/fh1_9199_export_probe.xex
