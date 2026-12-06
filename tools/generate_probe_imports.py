@@ -41,10 +41,15 @@ def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[
             raise ValueError("module entry has no module name")
         source_modules.append(module_name)
         module_key = Path(module_name.replace(chr(92), "/")).name.casefold()
-        if module.get("title_id") != FH1_TITLE_ID:
+        title_id = module.get("title_id")
+        if module_key == "default.xex" and title_id != FH1_TITLE_ID:
             raise ValueError(
                 f"{module_name}: expected FH1 title ID 0x{FH1_TITLE_ID:08X}, "
-                f"got {module.get('title_id')!r}"
+                f"got {title_id!r}"
+            )
+        if module_key != "default.xex" and title_id not in (None, 0, FH1_TITLE_ID):
+            raise ValueError(
+                f"{module_name}: unexpected facade title ID {title_id!r}"
             )
 
         libraries = module.get("libraries")
