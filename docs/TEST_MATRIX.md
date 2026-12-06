@@ -4,10 +4,10 @@ No row is marked passed until observed on physical retail kernel 9199.
 
 | Stage | Expected evidence | Status |
 |---|---|---|
-| XEX metadata extraction | Three module reports, hashes and versions | Tool ready; not run on disc modules here |
-| Import ordinal extraction | Complete per-module ordinal manifest | Tool + synthetic CI tests ready; disc run pending |
-| 9199 kernel export inventory | Exact-build evidence for each imported ordinal | Runtime probe build pending |
-| 9199 XAM export inventory | Exact-build evidence for each imported ordinal | Runtime probe build pending |
+| XEX metadata extraction | Three module reports, hashes and versions | Tool ready; exact disc modules not available in this environment |
+| Import ordinal extraction | Complete per-module ordinal manifest | Tool + synthetic CI tests ready; exact disc revision not audited |
+| 9199 kernel export inventory | Exact-build evidence for each imported ordinal | Probe source added; build and console run pending |
+| 9199 XAM export inventory | Exact-build evidence for each imported ordinal | Probe source added; build and console run pending |
 | Loader patch build | XeBuild toolchain output and patch record validation | Source fragment only |
 | Compatibility layer build | Reproducible CI artifact | Not started |
 | Loader acceptance | Console boots title past import binding | Not tested |
