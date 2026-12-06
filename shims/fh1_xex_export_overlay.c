@@ -36,18 +36,16 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableAddress(
 
     header_size = read_be32(header + 0x08);
     security_offset = read_be32(header + 0x10);
-    /* Security info is addressed separately from the optional-header array.
-     * Do not assume it must fit inside HeaderSize; SecurityInfo is its own
-     * variable-sized block in the loaded XEX header allocation. */
+    /* Security info is part of the loaded XEX header allocation. */
     if (header_size < 0x18 || header_size > 0x01000000u ||
-        security_offset < 0x18 || security_offset > 0x01000000u ||
+        security_offset < 0x18 || security_offset > header_size ||
         (security_offset & 3u)) {
         return FH1_EXPORT_PATCH_BAD_XEX_HEADER;
     }
 
     security_size = read_be32(header + security_offset);
     if (security_size < XEX_SECURITY_MIN_SIZE ||
-        security_size > 0x01000000u) {
+        security_size > header_size - security_offset) {
         return FH1_EXPORT_PATCH_BAD_SECURITY_INFO;
     }
 
