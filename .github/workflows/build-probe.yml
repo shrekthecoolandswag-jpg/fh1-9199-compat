@@ -48,7 +48,7 @@ jobs:
           cp probe/retail9199_export_probe.c probe/fh1_import_candidates.h xenon-forge-template/title/
           cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h shims/fh1_compat_installer.c shims/fh1_compat_installer.h xenon-forge-template/shims/
           cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h shims/fh1_compat_installer.h xenon-forge-template/title/
-          cp plugin/fh1_compat_plugin.c probe/fh1_import_candidates.h xenon-forge-template/system-module/
+          cp plugin/fh1_compat_plugin.c probe/fh1_import_candidates.h shims/fh1_compat_installer.h shims/fh1_xex_export_overlay.h xenon-forge-template/system-module/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
           load("@xbox360//buck:xex.bzl", "xbox360_c_library")
 
