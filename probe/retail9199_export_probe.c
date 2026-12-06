@@ -13,10 +13,12 @@
  */
 #include <stdint.h>
 #include <stddef.h>
-#include <xecore/xboxkrnl.h>
+#include <xbox360/xboxkrnl.h>
+#include <xbox360/xam.h>
 
 typedef uint32_t u32;
 typedef uint16_t u16;
+typedef PLDR_DATA_TABLE_ENTRY MODULE_HANDLE;
 typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
                                  const u16 *text, void *context);
 
@@ -103,7 +105,7 @@ static void queue_ascii(const char *text)
     DbgPrint("fh1probe: %s\n", text);
 }
 
-static unsigned int probe_list(HMODULE module, const char *label,
+static unsigned int probe_list(MODULE_HANDLE module, const char *label,
                                const u16 *ordinals, unsigned int count)
 {
     unsigned int missing[64];
@@ -172,7 +174,7 @@ static unsigned int probe_list(HMODULE module, const char *label,
 
 int main(void)
 {
-    HMODULE kernel = 0, xam = 0;
+    MODULE_HANDLE kernel = 0, xam = 0;
     void *notify_address = 0;
     long kernel_status, xam_status;
 
