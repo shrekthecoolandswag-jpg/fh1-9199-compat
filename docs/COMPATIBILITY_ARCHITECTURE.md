@@ -53,9 +53,15 @@ from reaching its entry point.
 The repository now has XEX2 export-table inspection helpers and a bounded slot
 writer. Given a loaded XEX header base, they locate the export-table pointer in
 security info, validate the table signature and ordinal bounds, and can fill an
-existing zero slot with a relative target offset. They do not install themselves: the caller must locate the XEX header base,
+existing zero slot with a relative target offset. They do not install themselves: a caller must locate the XEX header base,
 provide a writable table, handle memory protection, preserve wrapper chains,
-and run before the importing title is loaded. They cannot extend the table or install a pre-import loader hook. The installer library now exposes `FH1InstallBeforeImportResolution` for a resident host to call, but the host/plugin entrypoint and module-discovery path are not implemented. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md) and [PRELOAD_INTEGRATION.md](PRELOAD_INTEGRATION.md).
+and run before the importing title is loaded. They cannot extend the table or
+install a hook into the loader's internal binding routine. The project now has
+a resident system-module entrypoint that performs module discovery and invokes
+`FH1InstallBeforeImportResolution` before a title is launched. The plugin is
+built and its import records/load address are CI-validated, but it stays
+disarmed until an exact FH1 import manifest is generated; boot-time loading
+and physical-console timing are not yet verified. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md) and [PRELOAD_INTEGRATION.md](PRELOAD_INTEGRATION.md).
 
 ## Layer 3: title behaviour
 
@@ -77,5 +83,7 @@ The repository currently contains:
 - evidence and test documentation.
 
 The candidate shim functions are **not yet installed into the 9199 XAM export
- table**, and the loader import-binding hook is not implemented. Those steps
-remain dependent on the exact 9199 loader path and verified missing-import list.
+ table on a console**. A resident system-module installer can populate the
+export slots before title launch, but it intentionally refuses to act on the
+provisional import list. Exact FH1 imports, retail-9199 export evidence, and
+physical-console timing verification remain prerequisites.
