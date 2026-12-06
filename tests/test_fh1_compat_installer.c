@@ -141,6 +141,23 @@ static void test_apply_and_restore_protection(void) {
     assert(get_be32(xam_table + 0x2C) == 0x10000u);
 }
 
+static void test_preimport_entrypoint_applies_plan(void) {
+    FH1_INSTALL_RESULT result;
+    FH1_INSTALL_TARGETS targets;
+    const uint16_t imports[] = {0x01F4u};
+    init_fixture();
+    memset(&targets, 0, sizeof(targets));
+    targets.xmsg_in_process_call = 0x91001000u;
+    assert(FH1InstallBeforeImportResolution(
+        kernel_table, sizeof(kernel_table), xam_table, sizeof(xam_table),
+        NULL, 0, imports, 1, 1, &targets,
+        query_protection, set_protection, &result) == FH1_INSTALL_OK);
+    assert(result.status == FH1_INSTALL_OK);
+    assert(result.patched_count == 1u);
+    assert(get_be32(xam_table + 0x2C) == 0x10010000u);
+    assert(current_protection == 0x02u);
+}
+
 static void test_invalid_patch_kind_rejected_before_protection_change(void) {
     FH1_INSTALL_PLAN plan;
     FH1_INSTALL_RESULT result;
@@ -177,6 +194,7 @@ int main(void) {
     test_duplicate_import_ordinals_rejected();
     test_empty_slot_fill_plan();
     test_apply_and_restore_protection();
+    test_preimport_entrypoint_applies_plan();
     test_invalid_patch_kind_rejected_before_protection_change();
     test_tampered_plan_target_rejected_and_rolled_back();
     puts("FH1 installer host tests passed");
