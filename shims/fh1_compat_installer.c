@@ -152,7 +152,8 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
         }
 
         if (wrapper) {
-            if (!previous || !target || (target & 3u)) {
+            if (!previous || !target || (target & 3u) ||
+                target <= xam_image_base) {
                 return FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT;
             }
             if (!append_patch(plan, ordinal, FH1_INSTALL_REPLACE_EXISTING,
@@ -179,7 +180,8 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
         }
 
         if (!previous) {
-            if (!target || (target & 3u)) {
+            if (!target || (target & 3u) ||
+                target <= xam_image_base) {
                 return FH1_INSTALL_UNSUPPORTED_MISSING_IMPORT;
             }
             if (!append_patch(plan, ordinal, FH1_INSTALL_FILL_EMPTY,
@@ -314,7 +316,8 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
             break;
         }
         relative = patch->target_address - image_base;
-        if (!relative ||
+        if (patch->target_address <= image_base ||
+            (patch->target_address & 3u) || !relative ||
             FH1SetXexExportSlotValue(xam_table, xam_table_size,
                 patch->ordinal, relative) != FH1_EXPORT_PATCH_OK) {
             result.status = FH1_INSTALL_PATCH_FAILED;
