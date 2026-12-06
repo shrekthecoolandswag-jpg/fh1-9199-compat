@@ -39,7 +39,7 @@ jobs:
           mkdir -p xenon-forge-template/title xenon-forge-template/shims
           cp probe/retail9199_export_probe.c xenon-forge-template/title/retail9199_export_probe.c
           cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h xenon-forge-template/shims/
-          cp shims/fh1_xam_shims.h xenon-forge-template/title/fh1_xam_shims.h
+          cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h xenon-forge-template/title/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
           load("@xbox360//buck:xex.bzl", "xbox360_c_library")
 
