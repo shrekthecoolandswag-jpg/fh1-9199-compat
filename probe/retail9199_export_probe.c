@@ -203,6 +203,8 @@ static int run_shim_selftest(void)
 
 static const u16 xam_candidates[] = {
     /* FH1 code paths / facade APIs */
+    0x0049, /* NetDll_XNetGetTitleXnAddr */
+    0x0136, /* XNetLogonGetTitleID */
     0x01F4, /* XMsgInProcessCall */
     0x01F5, /* XMsgCompleteIORequest */
     0x01F6, /* XMsgSystemProcessCall */
