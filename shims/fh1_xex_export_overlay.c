@@ -1,5 +1,8 @@
 #include "fh1_xex_export_overlay.h"
 
+#define XEX2_MAGIC 0x58455832u
+#define XEX_SECURITY_EXPORT_TABLE_OFFSET 0x160u
+#define XEX_SECURITY_MIN_SIZE 0x164u
 #define XEX_EXPORT_MAGIC_0 0x48000000u
 #define XEX_EXPORT_MAGIC_1 0x00485645u
 #define XEX_EXPORT_MAGIC_2 0x48000000u
@@ -19,6 +22,85 @@ static void write_be32(uint8_t *p, uint32_t value) {
     p[3] = (uint8_t)value;
 }
 
+FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableAddress(
+    const void *xex_header, uint32_t *table_virtual_address) {
+    const uint8_t *header = (const uint8_t *)xex_header;
+    uint32_t header_size, security_offset, security_size, table_va;
+
+    if (!header || !table_virtual_address) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
+    }
+    if (read_be32(header) != XEX2_MAGIC) {
+        return FH1_EXPORT_PATCH_BAD_XEX_HEADER;
+    }
+
+    header_size = read_be32(header + 0x08);
+    security_offset = read_be32(header + 0x10);
+    if (header_size < 0x18 || security_offset < 0x18 ||
+        security_offset > header_size ||
+        header_size - security_offset < XEX_SECURITY_MIN_SIZE) {
+        return FH1_EXPORT_PATCH_BAD_XEX_HEADER;
+    }
+
+    security_size = read_be32(header + security_offset);
+    if (security_size < XEX_SECURITY_MIN_SIZE ||
+        security_size > header_size - security_offset) {
+        return FH1_EXPORT_PATCH_BAD_SECURITY_INFO;
+    }
+
+    table_va = read_be32(header + security_offset +
+                         XEX_SECURITY_EXPORT_TABLE_OFFSET);
+    if (!table_va) {
+        return FH1_EXPORT_PATCH_NO_EXPORT_TABLE;
+    }
+
+    *table_virtual_address = table_va;
+    return FH1_EXPORT_PATCH_OK;
+}
+
+FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
+    const void *table, size_t available_size,
+    uint32_t *image_base, uint32_t *slot_count,
+    uint32_t *base_ordinal, uint32_t *empty_slots) {
+    const uint8_t *bytes = (const uint8_t *)table;
+    uint32_t count, empty = 0;
+
+    if (!bytes || available_size < XEX_EXPORT_HEADER_SIZE) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
+    }
+    if (read_be32(bytes + 0x00) != XEX_EXPORT_MAGIC_0 ||
+        read_be32(bytes + 0x04) != XEX_EXPORT_MAGIC_1 ||
+        read_be32(bytes + 0x08) != XEX_EXPORT_MAGIC_2) {
+        return FH1_EXPORT_PATCH_BAD_EXPORT_TABLE;
+    }
+
+    count = read_be32(bytes + 0x24);
+    if (count > (available_size - XEX_EXPORT_HEADER_SIZE) / 4u ||
+        count > 0x10000u) {
+        return FH1_EXPORT_PATCH_TABLE_TOO_SMALL;
+    }
+
+    for (uint32_t i = 0; i < count; ++i) {
+        if (read_be32(bytes + XEX_EXPORT_HEADER_SIZE + i * 4u) == 0) {
+            ++empty;
+        }
+    }
+
+    if (image_base) {
+        *image_base = read_be32(bytes + 0x20) << 16;
+    }
+    if (slot_count) {
+        *slot_count = count;
+    }
+    if (base_ordinal) {
+        *base_ordinal = read_be32(bytes + 0x28);
+    }
+    if (empty_slots) {
+        *empty_slots = empty;
+    }
+    return FH1_EXPORT_PATCH_OK;
+}
+
 FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
     void *table, size_t table_size, uint16_t ordinal,
     uint32_t target_address, uint32_t *previous_value) {
@@ -33,7 +115,7 @@ FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
     if (read_be32(bytes + 0x00) != XEX_EXPORT_MAGIC_0 ||
         read_be32(bytes + 0x04) != XEX_EXPORT_MAGIC_1 ||
         read_be32(bytes + 0x08) != XEX_EXPORT_MAGIC_2) {
-        return FH1_EXPORT_PATCH_BAD_MAGIC;
+        return FH1_EXPORT_PATCH_BAD_EXPORT_TABLE;
     }
 
     image_base = read_be32(bytes + 0x20) << 16;
@@ -60,12 +142,6 @@ FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
         return FH1_EXPORT_PATCH_SLOT_OCCUPIED;
     }
 
-    /*
-     * XexGetProcedureAddress reconstructs the address as
-     * ordOffset[index] + (imagebaseaddr << 16). Unsigned 32-bit subtraction
-     * preserves that reconstruction even when the target is outside XAM's
-     * own image, provided the caller uses the same 32-bit address space.
-     */
     relative = target_address - image_base;
     if (!relative) {
         return FH1_EXPORT_PATCH_INVALID_TARGET;
