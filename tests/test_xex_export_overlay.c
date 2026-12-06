@@ -61,6 +61,9 @@ static void test_export_table_info(void) {
     assert(count == 3 && base == 0x01F4 && empty == 2);
     assert(FH1GetXexExportTableInfo(table, 0x30, &image_base,
         &count, &base, &empty) == FH1_EXPORT_PATCH_TABLE_TOO_SMALL);
+    put32(table + 0x28, 0x10000);
+    assert(FH1GetXexExportTableInfo(table, sizeof(table), &image_base,
+        &count, &base, &empty) == FH1_EXPORT_PATCH_INVALID_TABLE);
 }
 
 int main(void) {
