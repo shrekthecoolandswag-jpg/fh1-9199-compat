@@ -34,9 +34,9 @@ Public reverse-engineering projects describe NUI/Kinect and voice code paths. Th
 
 ### Import ordinal decoding
 
-The repo now includes `tools/xex_import_audit.py`. It uses `xex2ool` to obtain XEX import-library address pairs and extract the decompressed PE image. It then reads the big-endian import descriptors at the corresponding virtual addresses.
+The repo now includes `tools/xex_import_audit.py`. It uses `xex2ool` to obtain the ordered XEX import-record addresses and extract the decompressed PE image. It then reads the big-endian import descriptors at the corresponding virtual addresses.
 
-The descriptor interpretation is cross-checked against Xenia's XEX loader source: top byte = record type; low 16 bits = ordinal. The audit verifies the IAT record is type 0, the thunk record is type 1, and both ordinals match.
+The descriptor interpretation is cross-checked against Xenia's XEX loader source: top byte = record type; low 16 bits = ordinal. Type 0 records create IAT imports; a following type 1 record with the same ordinal supplies a function thunk. Variable imports may have only type 0, so record counts need not be even. CI validates this parser against a generated XEX as well as synthetic variable/function cases.
 
 This tool has synthetic unit tests in CI. It has not yet been run against the exact FH1 disc modules in this environment.
 
