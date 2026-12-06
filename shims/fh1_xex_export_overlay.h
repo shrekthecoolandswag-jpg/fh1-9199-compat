@@ -72,6 +72,10 @@ FH1_EXPORT_PATCH_RESULT FH1ReplaceXexExportSlot(
     void *table, size_t table_size, uint16_t ordinal,
     uint32_t target_address, uint32_t *previous_value);
 
+/* Restore or set a slot to a previously captured relative offset. */
+FH1_EXPORT_PATCH_RESULT FH1SetXexExportSlotValue(
+    void *table, size_t table_size, uint16_t ordinal, uint32_t relative_value);
+
 #ifdef __cplusplus
 }
 #endif
