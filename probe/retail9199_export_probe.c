@@ -35,16 +35,44 @@ static u16 g_notify_text[NOTIFY_SLOTS][TEXT_UNITS];
 static unsigned int g_notify_count;
 static XNotifyQueueUI_t g_notify;
 
+/*
+ * The low ordinals below are FH1-related API candidates, mapped through the
+ * public Xenia export-name tables. That mapping is NOT a 9199 export inventory
+ * and may differ from the exact game import table. Higher ordinals are broader
+ * later-build candidates; see docs/FH1_IMPORT_CANDIDATES.md.
+ */
 static const u16 kernel_candidates[] = {
+    /* FH1 code paths / module loading */
+    0x009B, /* KeSetCurrentStackPointers */
+    0x00AD, /* KeTimeStampBundle */
+    0x00BB, /* MmCreateKernelStack */
+    0x00BC, /* MmDeleteKernelStack */
+    0x0199, /* XexLoadImage */
+    0x01A1, /* XexUnloadImage */
+    0x01F3, /* XAudioRegisterRenderDriverClient */
+    0x01F5, /* XAudioSubmitRenderDriverFrame */
+    /* Broader later-build candidates */
     0x30D, 0x310, 0x311, 0x312, 0x314, 0x315, 0x316, 0x317, 0x318,
     0x31F, 0x323, 0x324, 0x332, 0x333, 0x334, 0x335,
     0x34D, 0x350, 0x351, 0x353, 0x355, 0x357
 };
 static const u16 xam_candidates[] = {
-    0x318, 0x48E, 0x490, 0x46B, 0x470, 0x477, 0x47A, 0x482, 0x483, 0x484, 0x485,
-    0x497, 0x4A5, 0x686, 0x7E1, 0x849, 0x84A, 0x863, 0x865,
+    /* FH1 code paths / facade APIs */
+    0x01F4, /* XMsgInProcessCall */
+    0x01F5, /* XMsgCompleteIORequest */
+    0x01F6, /* XMsgSystemProcessCall */
+    0x01F7, /* XMsgStartIORequest */
+    0x01F8, /* XMsgCancelIORequest */
+    0x01FC, /* XMsgStartIORequestEx */
+    0x0318, /* XamVoiceGetMicArrayStatus */
+    0x03CB, /* XGetAVPack */
+    0x0686, /* XamXStudioRequest */
+    0x0885, /* XamNuiGetDeviceStatus */
+    /* Broader later-build candidates */
+    0x48E, 0x490, 0x46B, 0x470, 0x477, 0x47A, 0x482, 0x483, 0x484, 0x485,
+    0x497, 0x4A5, 0x7E1, 0x849, 0x84A, 0x863, 0x865,
     0x869, 0x86A, 0x86B, 0x86C, 0x86D, 0x870, 0x873, 0x880,
-    0x881, 0x883, 0x885, 0x895, 0x8DD
+    0x881, 0x883, 0x895, 0x8DD
 };
 
 static void append_char(char *out, unsigned int *n, char c)
