@@ -51,6 +51,7 @@ static XNotifyQueueUI_t g_notify;
 
 
 static const u16 kernel_support_candidates[] = { 0x00C4, 0x00C7 };
+static const u16 xam_support_candidates[] = { 0x03EF };
 
 static unsigned int g_shim_completion_count;
 static void *g_shim_completed_overlapped;
@@ -268,6 +269,7 @@ typedef struct FH1_EXPORT_VIEW {
     u32 image_base;
     u32 first_ordinal;
     u32 count;
+    u32 table_va;
 } FH1_EXPORT_VIEW;
 
 static u32 read_be32_volatile(const volatile u8 *p)
@@ -303,10 +305,52 @@ static int get_export_view(MODULE_HANDLE module, FH1_EXPORT_VIEW *view)
         return 0;
 
     view->table = (const volatile u8 *)export_table_va;
+    view->table_va = export_table_va;
     view->image_base = image_base;
     view->first_ordinal = base;
     view->count = count;
     return 1;
+}
+
+typedef u32 (*MmQueryAddressProtect_t)(void *base_address);
+
+static void report_xam_export_page_protection(MODULE_HANDLE kernel, MODULE_HANDLE xam)
+{
+    FH1_EXPORT_VIEW view;
+    void *resolved = 0;
+    MmQueryAddressProtect_t query;
+    u32 table_size, first_page, last_page, first_protect, last_protect;
+    char line[96];
+    unsigned int n = 0;
+
+    if (!get_export_view(xam, &view)) {
+        queue_ascii("XAM export protection: table unavailable");
+        return;
+    }
+    if (XexGetProcedureAddress(kernel, 0x00C4, &resolved) < 0 || !resolved) {
+        queue_ascii("MmQueryAddressProtect unavailable");
+        return;
+    }
+
+    query = (MmQueryAddressProtect_t)resolved;
+    table_size = 0x2C + view.count * 4;
+    first_page = view.table_va & ~0xFFFu;
+    last_page = (view.table_va + table_size - 1) & ~0xFFFu;
+    first_protect = query((void *)(uintptr_t)first_page);
+    last_protect = query((void *)(uintptr_t)last_page);
+
+    append_char(line, &n, 'X'); append_char(line, &n, 'A');
+    append_char(line, &n, 'M'); append_char(line, &n, ' ');
+    append_char(line, &n, 'p'); append_char(line, &n, 'r');
+    append_char(line, &n, 'o'); append_char(line, &n, 't');
+    append_char(line, &n, '=');
+    append_hex32(line, &n, first_protect);
+    if (last_page != first_page) {
+        append_char(line, &n, '/');
+        append_hex32(line, &n, last_protect);
+    }
+    line[n] = 0;
+    queue_ascii(line);
 }
 
 static unsigned int probe_list(MODULE_HANDLE module, const char *label,
@@ -481,6 +525,9 @@ int main(void)
                                    FH1_XAM_CANDIDATES_COUNT);
     probe_list(kernel, "KRNL support", kernel_support_candidates,
                sizeof(kernel_support_candidates) / sizeof(kernel_support_candidates[0]));
+    probe_list(xam, "XAM support", xam_support_candidates,
+               sizeof(xam_support_candidates) / sizeof(xam_support_candidates[0]));
+    report_xam_export_page_protection(kernel, xam);
     g_probe_status[4] = g_notify_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 probe complete; exact imports" : "FH1 probe complete; candidate-only results");
