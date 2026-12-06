@@ -42,6 +42,73 @@ static u16 g_notify_text[NOTIFY_SLOTS][TEXT_UNITS];
 static unsigned int g_notify_count;
 static XNotifyQueueUI_t g_notify;
 
+/* Persistent USB report: use native Xbox kernel file I/O, not hosted stdio. */
+static HANDLE g_log_handle;
+static int g_log_failed;
+static const char g_log_path[] = "\\??\\Usb:\\fh1_9199_probe.log";
+
+static int probe_log_open(void)
+{
+    STRING name;
+    OBJECT_ATTRIBUTES attributes;
+    IO_STATUS_BLOCK iosb;
+    NTSTATUS status;
+
+    name.Length = (USHORT)(sizeof(g_log_path) - 1);
+    name.MaximumLength = name.Length;
+    name.Buffer = (PCHAR)g_log_path;
+    attributes.RootDirectory = 0;
+    attributes.ObjectName = &name;
+    attributes.Attributes = OBJ_CASE_INSENSITIVE;
+
+    status = NtCreateFile(&g_log_handle,
+        GENERIC_WRITE | SYNCHRONIZE,
+        &attributes, &iosb, 0,
+        FILE_ATTRIBUTE_NORMAL,
+        FILE_SHARE_READ,
+        FILE_OVERWRITE_IF,
+        FILE_SYNCHRONOUS_IO_NONALERT | FILE_NON_DIRECTORY_FILE);
+    if (status < 0 || !g_log_handle) {
+        g_log_handle = 0;
+        DbgPrint("fh1probe: USB log open failed status=%08X\\n", (u32)status);
+        return 0;
+    }
+    return 1;
+}
+
+static void probe_log_write(const char *text)
+{
+    IO_STATUS_BLOCK iosb;
+    char line[TEXT_UNITS + 2];
+    unsigned int i = 0;
+    unsigned int length;
+
+    if (!g_log_handle || g_log_failed) return;
+    while (text[i] && i < TEXT_UNITS) {
+        line[i] = text[i];
+        i++;
+    }
+    line[i++] = '\\r';
+    line[i++] = '\\n';
+    length = i;
+    if (NtWriteFile(g_log_handle, 0, 0, 0, &iosb,
+                    line, length, 0) < 0 ||
+        iosb.Information != length) {
+        g_log_failed = 1;
+        DbgPrint("fh1probe: USB log write failed status=%08X info=%08X\\n",
+                 (u32)iosb.Status, (u32)iosb.Information);
+    }
+}
+
+static void probe_log_close(void)
+{
+    if (g_log_handle) {
+        NtFlushBuffersFile(g_log_handle, 0);
+        NtClose(g_log_handle);
+        g_log_handle = 0;
+    }
+}
+
 /*
  * The low ordinals below are FH1-related API candidates, mapped through the
  * public Xenia export-name tables. That mapping is NOT a 9199 export inventory
@@ -245,6 +312,7 @@ static void queue_ascii(const char *text)
     unsigned int i = 0;
 
     DbgPrint("fh1probe: %s\\n", text);
+    probe_log_write(text);
 
     if (!g_notify || slot >= NOTIFY_SLOTS) return;
     while (text[i] && i + 1 < TEXT_UNITS) {
@@ -528,6 +596,9 @@ int main(void)
     long kernel_status, xam_status;
 
     g_probe_status[1] = 1;
+    probe_log_open();
+    queue_ascii("FH1 9199 export probe starting");
+    queue_ascii("USB log target: Usb:\\fh1_9199_probe.log");
     kernel_status = XexGetModuleHandle("xboxkrnl.exe", &kernel);
     xam_status = XexGetModuleHandle("xam.xex", &xam);
     if (kernel_status < 0 || !kernel || xam_status < 0 || !xam) {
@@ -543,7 +614,6 @@ int main(void)
         return 2;
     }
 
-    queue_ascii("FH1 9199 export probe starting");
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 manifest: exact local XEX audit" : "FH1 manifest: provisional candidates");
     report_module_layout(kernel, "KRNL");
     report_module_layout(xam, "XAM");
@@ -561,5 +631,7 @@ int main(void)
     g_probe_status[4] = g_notify_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 probe complete; exact imports" : "FH1 probe complete; candidate-only results");
+    queue_ascii(g_log_failed ? "USB LOG ERROR: write failed" : "USB LOG COMPLETE: Usb:\\fh1_9199_probe.log");
+    probe_log_close();
     return 0;
 }
