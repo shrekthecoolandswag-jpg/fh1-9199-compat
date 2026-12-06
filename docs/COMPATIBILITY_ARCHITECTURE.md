@@ -50,11 +50,12 @@ The viable compatibility options, in order, are:
 A post-load IAT patch cannot solve an import failure that prevents the title
 from reaching its entry point.
 
-The repository now has a bounded XEX export-table slot writer. It validates the
-three-word export-table signature, ordinal base/count, table size, and that the
-selected slot is still zero before writing a relative target offset. It can only
-fill an already-present ordinal slot; it cannot extend the table or locate the
-export-table pointer inside a loaded XAM module. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
+The repository now has XEX2 export-table inspection helpers and a bounded slot
+writer. Given a loaded XEX header base, they locate the export-table pointer in
+security info, validate the table signature and ordinal bounds, and can fill an
+existing zero slot with a relative target offset. They do not locate the XEX
+header base from a module entry, extend the table, change memory protection, or
+install a pre-import loader hook. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
 
 ## Layer 3: title behaviour
 
