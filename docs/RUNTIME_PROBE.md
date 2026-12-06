@@ -26,8 +26,15 @@ Once a local `xex_import_audit.py` report exists, the probe's candidate arrays s
 
 GitHub Actions workflow: [Build retail 9199 export probe](../.github/workflows/build-probe.yml).
 
-The workflow uses the OpenXeChain Xbox 360 toolchain and emits:
-`fh1_9199_export_probe.xex`
+The workflow uses the pinned Xenon Forge Xbox 360 toolchain and emits `fh1_9199_export_probe.xex`.
+
+Latest successful build:
+- Workflow run: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47694134082
+- Artifact: `fh1-9199-export-probe` (3,681-byte XEX)
+- XEX SHA-256: `2a35911bc6b0329eca142996363be81541e0d2a93fbcd8220b01bac671fbc2d5`
+- Artifact ID: `16005838690`
+
+This confirms the probe source compiles and packages as an Xbox 360 XEX. It is not evidence that the probe runs correctly on a physical console.
 
 ## Run and interpret
 
