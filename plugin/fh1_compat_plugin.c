@@ -84,7 +84,7 @@ static void fh1_compat_worker(void *context) {
 
     if ((XexGetModuleHandle("fh1_9199_compat_plugin.xex", &self) < 0 || !self) &&
         (XexGetModuleHandle("fh1-9199-compat-plugin.xex", &self) < 0 || !self)) {
-        DbgPrint("fh1compat: own system-module lookup failed\\n");
+        DbgPrint("fh1compat: own system-module lookup failed\n");
         return;
     }
 
@@ -114,7 +114,7 @@ static void fh1_compat_worker(void *context) {
     if (!self || !FH1ValidateTargetsResidentInRange(
             &targets, (uint32_t)(uintptr_t)self->ImageBase,
             self->SizeOfNtImage)) {
-        DbgPrint("fh1compat: wrapper targets are not resident in this module\\n");
+        DbgPrint("fh1compat: wrapper targets are not resident in this module\n");
         return;
     }
 
