@@ -50,6 +50,8 @@ static XNotifyQueueUI_t g_notify;
  */
 
 
+static const u16 kernel_support_candidates[] = { 0x00C4, 0x00C7 };
+
 static unsigned int g_shim_completion_count;
 static void *g_shim_completed_overlapped;
 static u32 g_shim_completion_result;
@@ -469,6 +471,8 @@ int main(void)
                                    FH1_KERNEL_CANDIDATES_COUNT);
     g_probe_status[3] = probe_list(xam, "XAM", fh1_xam_candidates,
                                    FH1_XAM_CANDIDATES_COUNT);
+    probe_list(kernel, "KRNL support", kernel_support_candidates,
+               sizeof(kernel_support_candidates) / sizeof(kernel_support_candidates[0]));
     g_probe_status[4] = g_notify_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii("FH1 probe complete; candidate-only results");
