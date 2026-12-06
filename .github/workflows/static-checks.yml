@@ -19,8 +19,12 @@ jobs:
           test -s docs/IMPORT_AUDIT.md
           test -s docs/IMPLEMENTATION_PLAN.md
           test -s docs/TEST_MATRIX.md
+          test -s docs/FH1_IMPORT_CANDIDATES.md
+          test -s docs/COMPATIBILITY_ARCHITECTURE.md
           test -s patches/9199/fh1_loader_checks.S
           test -s tools/xex_import_audit.py
+          test -s tools/build_openxechain_ci.sh
+          bash -n tools/build_openxechain_ci.sh
           grep -q 'KMAKEPATCH 0x800785E4' patches/9199/fh1_loader_checks.S
           grep -q 'KMAKEPATCH 0x800785E8' patches/9199/fh1_loader_checks.S
           grep -q 'KMAKEPATCH 0x800791C8' patches/9199/fh1_loader_checks.S
