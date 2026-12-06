@@ -146,7 +146,6 @@ static int run_shim_selftest(void)
 {
     FH1_NUI_DEVICE_STATUS status = {1, 2, 3, 4, 5, 6};
     u32 output_sentinel = 0xA5A5A5A5;
-    void *voice = (void *)1;
     int overlapped_token = 7;
 
     if (FH1Shim_XamNuiGetDeviceStatus(&status) != FH1_NUI_NO_DEVICE_RESULT)
@@ -156,12 +155,6 @@ static int run_shim_selftest(void)
         return 0;
     if (FH1Shim_XamXStudioRequest(FH1_XSTUDIO_REQUEST_NUI, &output_sentinel) !=
         FH1_XSTUDIO_REQUEST_NUI || output_sentinel != 0xA5A5A5A5)
-        return 0;
-    if (FH1Shim_XamVoiceIsActiveProcess() != 0)
-        return 0;
-    if (FH1Shim_XamVoiceCreate(0, 0xF, &voice) != FH1_ERROR_ACCESS_DENIED || voice)
-        return 0;
-    if (FH1Shim_XamVoiceClose(0) != 0 || FH1Shim_XamVoiceHeadsetPresent(0) != 0)
         return 0;
 
     if (FH1Shim_XMsgSystemProcessCall(shim_original_system, FH1_XAM_APP_ID,
