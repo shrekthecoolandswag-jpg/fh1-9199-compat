@@ -56,6 +56,10 @@ The audit and header generator read local files only; they do not upload or modi
 
 The project intentionally does not globally spoof the kernel version. See [the compatibility architecture](docs/COMPATIBILITY_ARCHITECTURE.md) for why loader-gate bypasses and missing-export shims are separate problems.
 
+## Latest probe build
+
+The standalone diagnostic XEX now builds and passes its import-audit self-test: [workflow run 47698952224](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224). The artifact is `fh1-9199-compat-pretest` (ID `16008486104`); the probe XEX SHA-256 is `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`. This is a diagnostic title, not the FH1 compatibility patch.
+
 ## Runtime export probe
 
 The [probe build workflow](.github/workflows/build-probe.yml) now produces a standalone title XEX successfully. Its candidate ordinal list is explicitly provisional and must not be mistaken for the game's verified import manifest. See [runtime probe notes](docs/RUNTIME_PROBE.md).
