@@ -11,6 +11,7 @@ extern "C" {
 #define FH1_XAM_MSG_GAMES_USED 0x0002B003u
 #define FH1_XSTUDIO_REQUEST_NUI 0x00001003u
 #define FH1_NUI_NO_DEVICE_RESULT 0xC0050006u
+#define FH1_ERROR_ACCESS_DENIED 0x80070005u
 #define FH1_ERROR_NOT_IMPLEMENTED 0x80004001u
 #define FH1_ERROR_IO_PENDING 0x000003E5u
 
@@ -38,6 +39,10 @@ typedef void (*FH1_SetLastErrorFn)(uint32_t error);
 
 uint32_t FH1Shim_XamNuiGetDeviceStatus(FH1_NUI_DEVICE_STATUS *status);
 uint32_t FH1Shim_XamXStudioRequest(uint32_t request, void *output);
+uint32_t FH1Shim_XamVoiceIsActiveProcess(void);
+uint32_t FH1Shim_XamVoiceCreate(uint32_t user, uint32_t flags, void **voice_out);
+uint32_t FH1Shim_XamVoiceClose(void *voice);
+uint32_t FH1Shim_XamVoiceHeadsetPresent(void *voice);
 
 uint32_t FH1Shim_XMsgSystemProcessCall(
     FH1_XMsgSystemProcessCallFn original,
