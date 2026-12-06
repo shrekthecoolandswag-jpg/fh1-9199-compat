@@ -102,8 +102,11 @@ def inspect_xex(path: Path, xex2ool: str) -> dict[str, Any]:
         decoded = decode_import_pairs(library, image, load_address)
         library_reports.append({
             "name": library.get("name"),
+            "import_id": library.get("import_id"),
+            "digest": library.get("digest"),
             "version": library.get("version"),
             "version_min": library.get("version_min"),
+            "record_count": len(library.get("records", [])),
             "import_count": len(decoded),
             "imports": decoded,
         })
@@ -117,6 +120,7 @@ def inspect_xex(path: Path, xex2ool: str) -> dict[str, Any]:
         "version": (info.get("execution_info") or {}).get("version"),
         "base_version": (info.get("execution_info") or {}).get("base_version"),
         "load_address": f"0x{load_address:08X}",
+        "image_size": info.get("image_size"),
         "extracted_image_size": len(image),
         "library_count": len(library_reports),
         "import_count": len(all_imports),
