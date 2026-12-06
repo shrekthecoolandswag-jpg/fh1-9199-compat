@@ -99,6 +99,18 @@ class ProbeImportGeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected FH1 title ID"):
             collect_imports(report)
 
+
+    def test_rejects_duplicate_modules(self):
+        module = {"module": "default.xex", "title_id": FH1_TITLE_ID, "libraries": []}
+        report = {
+            "format": "fh1-9199-import-audit-v1",
+            "modules": [module, module,
+                {"module": "XMediaFacade_default.xex", "title_id": None, "libraries": []},
+                {"module": "SpeechFacade_default.xex", "title_id": None, "libraries": []}],
+        }
+        with self.assertRaisesRegex(ValueError, "duplicate FH1 module"):
+            collect_imports(report)
+
     def test_rejects_incomplete_module_set(self):
         report = {
             "format": "fh1-9199-import-audit-v1",
