@@ -122,6 +122,9 @@ FH1_EXPORT_PATCH_RESULT FH1PatchEmptyXexExportSlot(
     count = read_be32(bytes + 0x24);
     base = read_be32(bytes + 0x28);
 
+    if (!image_base || base > 0xFFFFu || count > 0x10000u - base) {
+        return FH1_EXPORT_PATCH_INVALID_TABLE;
+    }
     if (count > (uint32_t)((table_size - XEX_EXPORT_HEADER_SIZE) / 4u)) {
         return FH1_EXPORT_PATCH_TABLE_TOO_SMALL;
     }
