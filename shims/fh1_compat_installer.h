@@ -101,6 +101,21 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
     FH1_QUERY_ADDRESS_PROTECT query_protect,
     FH1_SET_ADDRESS_PROTECT set_protect);
 
+
+/* Resident-plugin entry point for the pre-import phase. The caller must have
+ * already located the loaded kernel/XAM export tables and must invoke this
+ * before the title loader resolves any FH1 imports. The wrapper module must
+ * remain loaded for the lifetime of the patched exports. */
+FH1_INSTALL_STATUS FH1InstallBeforeImportResolution(
+    const void *kernel_table, size_t kernel_table_size,
+    void *xam_table, size_t xam_table_size,
+    const uint16_t *kernel_imports, size_t kernel_import_count,
+    const uint16_t *xam_imports, size_t xam_import_count,
+    int manifest_is_exact, const FH1_INSTALL_TARGETS *targets,
+    FH1_QUERY_ADDRESS_PROTECT query_protect,
+    FH1_SET_ADDRESS_PROTECT set_protect,
+    FH1_INSTALL_RESULT *result);
+
 /* Returns addresses of this module's forwarding wrappers. The module must be
  * loaded in a system address range above the XAM image base and remain resident
  * for as long as any patched export can be called. Caller must verify this. */
