@@ -73,15 +73,17 @@ The following points are still open:
 - **Installed DashLaunch match:** the user's installed DashLaunch binary has
   not been matched byte-for-byte to the reviewed public source. Its actual
   plugin-load order must be confirmed from the installed build.
-- **XAM loader entry:** the existing plugin checks that XexGetModuleHandle
-  returns a non-null xam.xex handle, but does not yet dereference it. The
-  loader-entry layout and XEX header pointer must be validated in this context.
-- **Live export table:** the table address, signature, bounds, and ordinal
-  base must be read from the live module and checked against the offline
-  reconstructed 9199 inventory.
-- **Page protection:** the table's pages may be read-only. The candidate
-  memory-protection ordinals used by the installer are not yet independently
-  identified for retail 9199. Do not call them by guessed ordinal.
+- **Loader-entry validation:** the diagnostic now dereferences loader-entry
+  fields, follows the XEX header pointer, validates the XEX security metadata,
+  and bounds-checks the export table against the reported image range. These
+  checks are source-level only; structure offsets and pointer assumptions have
+  not been validated on the user's installed console build.
+- **Live export table:** the diagnostic reads the table signature, bounds,
+  ordinal base, and slots. This has not been compared against a live console
+  capture. It deliberately avoids calling the candidate MmQueryAddressProtect
+  export until its retail-9199 identity is independently verified.
+- **Page protection:** the table's pages may be read-only. A verified 9199
+  query/protection API and safe write/restore sequence remain unknown.
 - **Relative target addresses:** export slots store image-relative offsets.
   The wrapper address must be representable from the XAM image base and remain
   valid for the full lifetime of the title.
