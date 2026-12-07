@@ -1,6 +1,8 @@
 #![no_main]
 #![feature(xbox360_ext)]
 
+// Read-only startup inventory of kernel/XAM exports; this module never patches them.
+
 use core::sync::atomic::{AtomicU32, Ordering};
 use std::os::xbox360::release_tls_slots;
 use xbox360::sys::xboxkrnl::{
