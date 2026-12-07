@@ -115,6 +115,7 @@ SHA-2 functions:
 | XeCryptSha256Final | 0x0312 | `void (CRYPT_SHA256_STATE *, uint8_t *, uint32_t)` |
 | XeCryptSha384Init | 0x0314 | `void (CRYPT_SHA512_STATE *)` |
 | XeCryptSha384Update | 0x0315 | `void (CRYPT_SHA512_STATE *, const uint8_t *, uint32_t)` |
+| XeCryptSha384Final | 0x0318 | `void (CRYPT_SHA512_STATE *, uint8_t *, uint32_t)` |
 | XeCryptSha512Init | 0x031F | `void (CRYPT_SHA512_STATE *)` |
 | XeCryptSha512Update | 0x0323 | `void (CRYPT_SHA512_STATE *, const uint8_t *, uint32_t)` |
 | XeCryptSha512Final | 0x0324 | `void (CRYPT_SHA512_STATE *, uint8_t *, uint32_t)` |
