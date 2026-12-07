@@ -10,6 +10,7 @@ Build and tooling rows may pass in CI. Console-behaviour rows are not marked pas
 | Probe XEX build | Reproducible standalone title XEX | Passed in CI; SHA-256 `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1` |
 | Import-audit parser self-test | Decode a real generated XEX record stream | Passed against probe XEX; 4 imports decoded |
 | FH1 shim host tests | NUI/XStudio no-device, XAM message dispatch, and source-matched voice no-device semantics | Passed in CI |
+| Candidate kernel SHA-2 host tests | SHA-256, SHA-384, and SHA-512 vectors, segmented updates, and bounded output sizes | Passed in CI; ABI and retail export identity remain unverified |
 | XEX export overlay tests | Validate export-table headers, fill empty slots, replace occupied slots, and reject invalid ranges | Passed in CI |
 | Compatibility preflight planner | Compare exact imports with runtime export slots and classify shim coverage | Synthetic tests pass in CI; real 9199 output not available yet |
 | FH1 shim Xbox cross-compile | Compile shim C for Xbox 360 PowerPC | Passed in CI |
