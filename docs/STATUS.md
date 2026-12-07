@@ -295,3 +295,30 @@ sequence or a safe resident-plugin interception point.
 The exact retail loader disassembly/call graph is still the gating dependency.
 The DashLaunch cooperative callback remains a design hypothesis, not an
 implemented or proven install point. No compatibility code was activated.
+
+
+## Latest loader research pass
+
+The import-binding timing note was corrected to reflect Xenia's actual split
+sequence: `XexModule::Load` loads the image, then `LoadContinue` parses
+imports and calls `SetupLibraryImports` to resolve and rewrite ordinal
+imports. This remains emulator evidence only. Static checks passed for the
+documentation commit [`57a97c2`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/57a97c26ffb749eac04207dafb048caf58987514)
+in workflow
+[47731560710](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47731560710).
+That workflow validates repository structure and synthetic host-side checks;
+it is not a retail console test.
+
+A further source review of FH1 ReImagined's `module_resident.cpp` confirms
+that both `XMediaFacade_default.xex` and `SpeechFacade_default.xex` are
+loaded at runtime through `XexLoadImage` and unloaded/reloaded around online
+races. This supports the facade public-API path, but does not prove that retail
+9199 routes those calls through DashLaunch's internal hook target or reveal
+the import-binding point. See
+[`PREIMPORT_LOADER_HOOK_RESEARCH.md`](PREIMPORT_LOADER_HOOK_RESEARCH.md).
+
+The new facade-source note is commit
+[`4a2c6fa`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/4a2c6fa12acb683b0459e221e3e8886f4de51df8);
+its CI result is not yet known. Main executable initial-launch routing and
+retail 9199 import-binding internals remain unresolved. Installer gate remains
+closed; no console action is requested.
