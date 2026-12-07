@@ -43,3 +43,14 @@ access is being validated by source and host build evidence, but no export
 write is approved until the table protection, wrapper residency, exact
 retail-9199 API identities, and ABI contracts are proven. No console test is
 requested or planned.
+
+
+## Host build evidence
+
+The combined kernel/XAM inspector and read-only page-protection query
+cross-compiled successfully in
+[workflow 47740200606](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47740200606).
+The plugin XEX SHA-256 is
+`6c54e23e1bd051572256eec93d9a0a575898755ba2e0b3da1d9108cc29a01cd6`.
+The build is kept inside CI; no downloadable artifact is published. This is
+host build evidence only, not a console validation or compatibility patch.
