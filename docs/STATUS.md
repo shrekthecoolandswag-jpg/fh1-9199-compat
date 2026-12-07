@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-Current branch head at the latest recorded update: 89193fc (static CI passed; see the probe-artifact safety-cleanup entry below).
+Current documentation commits: 2389ea0 (static CI passed, workflow 47732426288) and f011a0b (documentation-only follow-up; no matching push workflow was triggered). The latest branch head is f011a0b.
 
 ## Current six-part fix status
 
