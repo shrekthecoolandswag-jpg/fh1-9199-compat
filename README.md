@@ -10,18 +10,11 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 
 ### Established
 
-- Public XeBuild 9199 patch sources contain three relevant loader patch points:
-  - `0x800785E4`: media-flags check path.
-  - `0x800785E8`: XEX minimum-version check.
-  - `0x800791C8`: import-library version mismatch path.
-- These checks can be bypassed, but that does **not** add missing kernel or XAM exports.
-- The documented FH1 executable set includes `default.xex`, `XMediaFacade_default.xex`, and `SpeechFacade_default.xex`.
-- Public Forza reverse-engineering work documents Kinect/NUI, speech, XAM messaging, audio, and facade-loading paths. Their actual requirements on retail 9199 still need ordinal-by-ordinal verification.
-- Candidate shims are implemented and host-tested for no-Kinect status, XStudio polling, FH1's `0xFE / 0x2B003` XAM message, and four Xenia-matched no-voice stubs. They are not yet installed into XAM.
-- The probe inspects actual loaded XEX2 export tables and distinguishes occupied slots, zero slots, and out-of-range candidates. Its latest Xbox 360 XEX build and import-audit self-test both pass.
-- `docs/FH1_IMPORT_CANDIDATES.md` records FH1-related API candidates, the source of each name/ordinal mapping, and an important disc-revision mismatch.
-- `tools/xex_import_audit.py` now extracts import ordinals from local XEX modules using `xex2ool`, with synthetic tests in CI.
-- `probe/retail9199_export_probe.c` builds successfully as a standalone Xbox 360 XEX using the pinned Xenon Forge toolchain. Latest pretest bundle: [download probe, import-audit report, and loader patch records](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47699612960/artifacts/16008427036). Probe XEX SHA-256 `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1`; loader patch fragment SHA-256 `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`. The parser self-test decoded four imports and verified all record types and IAT/thunk ordinal pairs.
+- The three supplied FH1 modules have a structurally validated import audit: 421 records, comprising 239 unique kernel ordinals and 182 unique XAM ordinals.
+- Reconstructed 9199 kernel and XAM export inventories have been compared against those imports. Slot occupancy does not establish export identity or ABI.
+- Public Forza reverse-engineering work documents NUI/Kinect, speech, XAM messaging, audio, and facade-loading paths. Their exact retail-9199 requirements remain unverified.
+- Candidate shim helpers and export-table utilities have host-side tests, but no shim is approved for retail 9199.
+- The exact-import planner is fail-closed and approves no actions without independent identity and ABI evidence.
 
 ### Not established
 
@@ -56,13 +49,9 @@ The audit and header generator read local files only; they do not upload or modi
 
 The project intentionally does not globally spoof the kernel version. See [the compatibility architecture](docs/COMPATIBILITY_ARCHITECTURE.md) for why loader-gate bypasses and missing-export shims are separate problems.
 
-## Latest probe build
+## Diagnostic status
 
-The standalone diagnostic XEX now builds and passes its import-audit self-test: [workflow run 47698952224](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224). The artifact is `fh1-9199-compat-pretest` (ID `16008486104`); the probe XEX SHA-256 is `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`. This is a diagnostic title, not the FH1 compatibility patch.
-
-## Runtime export probe
-
-The [probe build workflow](.github/workflows/build-probe.yml) now produces a standalone title XEX successfully. Its candidate ordinal list is explicitly provisional and must not be mistaken for the game's verified import manifest. See [runtime probe notes](docs/RUNTIME_PROBE.md).
+The previous standalone probe used XAM notifications and debug output, not the requested USB log. Its source is retained only as historical research, is not published as a downloadable artifact, and must not be run on the console. The build workflow is being retired separately from the compatibility work. See [runtime-probe status](docs/RUNTIME_PROBE.md).
 
 ## Safety and scope
 
