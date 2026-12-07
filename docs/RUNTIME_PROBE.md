@@ -1,4 +1,4 @@
-# Legacy retail 9199 export-probe design (not for console use)
+# Retail 9199 diagnostic probe (host-validated only; not for console use)
 
 ## Status and safety boundary
 
@@ -26,7 +26,7 @@ not be repeated. CI can validate compilation and import parsing only; it
 cannot prove that the path resolves on the user's device or that FH1 is
 compatible.
 
-## Legacy implementation scope
+## Diagnostic scope
 
 `probe/retail9199_export_probe.c` builds as a standalone Xbox 360 title. It
 looks up the loaded `xboxkrnl.exe` and `xam.xex` modules and inspects their
