@@ -2,17 +2,29 @@
 
 ## Status and safety boundary
 
-This document describes a legacy diagnostic implementation. Its current C
-source reports through XAM notifications and DbgPrint; that is not the
-requested USB-file logging design. It is not a user-ready probe and must not
-be run on the console. Previous attempts ended in a DashLaunch fatal/black
-screen and a console power-off; those attempts must not be repeated.
+This source has now been changed to use synchronous kernel file I/O rather
+than XAM notifications or DbgPrint. It opens
+`\\Device\\Mass0\\fh1_9199_probe.log` with `NtCreateFile`, writes CRLF-terminated
+records with `NtWriteFile`, and closes the handle with `NtClose`. This is the
+native first USB mass-storage device path used by other Xbox 360 plugin source;
+it is intended to place the file at the USB root (the user's `Usb:\\` view),
+but the exact device-to-drive alias mapping on the user's console has not been
+verified. The logger overwrites the existing log each time it opens.
 
-The requested log destination is Usb:\\fh1_9199_probe.log. No safe, verified
-USB file-I/O implementation or target validation exists yet. The probe must
-be redesigned around a verified file-I/O contract and host-tested before it
-can be considered as a candidate artifact. This documentation does not ask
-for a console run.
+The pinned Xenon Forge SDK declares these kernel interfaces and structures:
+- [`NtCreateFile`, `NtWriteFile`](https://github.com/landaire/xenon-forge/blob/baef1fb7b33dfd69787f92d5070c7ad3eb6578d7/src/sdk/include/xbox360/xboxkrnl/io.h)
+- [`ANSI_STRING`, `OBJECT_ATTRIBUTES`, `IO_STATUS_BLOCK`](https://github.com/landaire/xenon-forge/blob/baef1fb7b33dfd69787f92d5070c7ad3eb6578d7/src/sdk/include/xbox360/xboxkrnl/ntdef.h)
+- [`NtClose`](https://github.com/landaire/xenon-forge/blob/baef1fb7b33dfd69787f92d5070c7ad3eb6578d7/src/sdk/include/xbox360/xboxkrnl/ex.h)
+
+An independent Xbox 360 plugin uses `\\Device\\Mass0\\` as its USB root path:
+[rtl_boot.c](https://github.com/JoaoCarlosPereira/xbox360-bluetooth/blob/2438fd9fc3551fc5f174d134e06fda726f23f7fc/src/plugin/rtl_boot.c).
+This is source-level precedent, not target-console validation.
+
+The old probe must still not be run on the console. Previous attempts ended
+in a DashLaunch fatal/black screen and a console power-off; those attempts must
+not be repeated. CI can validate compilation and import parsing only; it
+cannot prove that the path resolves on the user's device or that FH1 is
+compatible.
 
 ## Legacy implementation scope
 
@@ -61,11 +73,12 @@ and [export-table implementation limits](EXPORT_OVERLAY.md).
 
 ## Host build status
 
-The GitHub Actions workflow builds this legacy diagnostic XEX and runs a
-parser self-audit on the generated file. This proves only that the current
-source compiles and its own import records parse. It does not validate USB
-logging, safe console execution, retail import resolution, or FH1 compatibility.
-The artifact is not a user deliverable and must not be run on the console.
+The GitHub Actions workflow builds the diagnostic XEX with the USB logger and
+runs a parser self-audit on the generated file. This proves only that the
+source compiles and its own import records parse. It does not validate that the
+USB device path resolves on the target, safe console execution, retail import
+resolution, or FH1 compatibility. The artifact is not a user deliverable and
+must not be run on the console.
 
 The local import-audit and candidate-header generator remain research tools;
 their output is not an instruction to run this legacy probe.
@@ -84,9 +97,7 @@ The artifact contains the probe XEX and the audit JSON for that diagnostic probe
 Do not run this legacy probe. Prior attempts did not produce a usable capture,
 and further console runs are not part of the current validation plan.
 
-The legacy implementation uses XAM notification ordinal 656 (`XNotifyQueueUI`)
-and DbgPrint. These output mechanisms do not meet the requested USB-log
-requirement.
+The logger uses `NtCreateFile`/`NtWriteFile`/`NtClose` on the first USB mass-storage device path. It does not use XAM notifications or DbgPrint.
 
 Example output format (illustrative only):
 
