@@ -117,13 +117,3 @@ jobs:
           test -s ../out/fh1_9199_plugin_scaffold.xex
           file ../out/fh1_compat_framework.a ../out/fh1_9199_plugin_scaffold.xex
           sha256sum ../out/fh1_compat_framework.a ../out/fh1_9199_plugin_scaffold.xex
-
-      - name: Upload cross-compiled library
-        uses: actions/upload-artifact@v4
-        with:
-          name: fh1-9199-compat-framework-pretest
-          path: |
-            out/fh1_compat_framework.a
-            out/fh1_9199_plugin_scaffold.xex
-            docs/PLUGIN_SCAFFOLD.md
-          if-no-files-found: error
