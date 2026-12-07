@@ -7,6 +7,8 @@ on:
     paths:
       - "shims/**"
       - "tests/test_installer_fail_closed.c"
+      - "tests/test_fh1_shims.c"
+      - "tests/test_xex_export_overlay.c"
       - ".github/workflows/build-compat-framework.yml"
   workflow_dispatch:
 
