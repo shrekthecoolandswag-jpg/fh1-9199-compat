@@ -96,15 +96,16 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 
 ### DashLaunch startup diagnostic
 
-- On process attach, looks up xam.xex and reads the loader-entry fields,
-  XEX header, and live XAM export table.
-- Logs the image base/size, export-table address, base ordinal, slot count,
-  total empty slots, and live state of all 32 FH1 XAM import ordinals that were
-  empty or outside the reconstructed table.
+- On process attach, looks up xboxkrnl.exe and xam.xex, then reads both loader
+  entries, XEX headers, and live export tables.
+- Logs each image base/size, export-table address, base ordinal, slot count,
+  total empty slots, and live state of all 22 FH1 kernel plus 32 FH1 XAM import
+  ordinals that were empty or outside the reconstructed inventories.
 - It does not write export slots, change page protection, or install shims.
 - It truncates the USB log at startup; the standalone probe appends afterward.
 - It is a read-only diagnostic scaffold, not an installable compatibility
-  plugin. No downloadable XEX artifact is published.
+  plugin. The 22 missing kernel imports will require a separately verified
+  resolution path; the XAM overlay alone cannot supply them. No downloadable XEX artifact is published.
 
 ## CI evidence
 
