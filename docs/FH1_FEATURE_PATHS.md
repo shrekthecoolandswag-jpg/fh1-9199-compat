@@ -106,10 +106,13 @@ These observations are from public emulator/recompilation implementations. They 
 shim design but do not prove that the same shim will work on the original console.
 
 
-## Cross-check against the reconstructed 9199 XAM inventory
+## Provisional cross-check against the recorded 9199 XAM inventory
 
-The reconstructed 2.0.9199.0 XAM export table has empty slots at the following
-candidate ordinals:
+The currently recorded 2.0.9199.0 XAM export inventory flags empty slots at
+the following candidate ordinals. This comparison is provisional: the source
+image/decode has not been reproduced from the supplied base XAM XEX, whose
+first-block LZX digest check currently fails. Do not treat these as confirmed
+missing retail-9199 exports:
 
 | Public-source API candidate | Candidate ordinal | 9199 slot | Evidence still missing |
 |---|---:|---|---|
@@ -117,9 +120,10 @@ candidate ordinals:
 | `XamVoiceIsActiveProcess` | `0x0497` | Empty | Exact retail export identity and ABI confirmation |
 | `XamNuiGetDeviceStatus` | `0x0885` | Empty | Exact retail export identity, structure layout, and return contract |
 
-These are useful high-priority candidates because public FH1 source describes
-the corresponding speech/NUI paths and the reconstructed 9199 inventory has
-no populated slot at those ordinal values. The API names are still translated
+These are useful high-priority research candidates because public FH1 source
+describes the corresponding speech/NUI paths. The current XAM inventory flags
+no populated slot at those ordinal values, but that availability result is not
+validated. The API names are still translated
 from public Xenia/FH1 research, not from symbols in the retail XAM binary.
 Therefore this correlation is not sufficient to install a shim. In particular,
 the NUI return-register behavior remains unresolved across the reference
