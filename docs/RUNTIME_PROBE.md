@@ -50,8 +50,8 @@ the synthetic export-slot overlay self-test. All tests operate
 on local data; the probe does not patch the live kernel or XAM modules, change
 NAND, or modify game files.
 
-Results are displayed through XAM notifications and emitted through
-`DbgPrint` for environments that capture kernel debug output.
+Results are written as CRLF-terminated text records to the USB log file. The
+probe no longer imports or calls XAM notification or debug-output APIs.
 
 ## Critical limitation
 
@@ -81,7 +81,8 @@ resolution, or FH1 compatibility. The artifact is not a user deliverable and
 must not be run on the console.
 
 The local import-audit and candidate-header generator remain research tools;
-their output is not an instruction to run this legacy probe.
+their output is not an instruction to run this diagnostic. The USB logger is
+compiled into the title but has not been validated on a physical console.
 
 ## Historical build record
 
@@ -94,8 +95,9 @@ The artifact contains the probe XEX and the audit JSON for that diagnostic probe
 
 ## Console use
 
-Do not run this legacy probe. Prior attempts did not produce a usable capture,
-and further console runs are not part of the current validation plan.
+Do not run this diagnostic on the console. Prior attempts did not produce a
+usable capture, and further console runs are not part of the current validation
+plan.
 
 The logger uses `NtCreateFile`/`NtWriteFile`/`NtClose` on the first USB mass-storage device path. It does not use XAM notifications or DbgPrint.
 
