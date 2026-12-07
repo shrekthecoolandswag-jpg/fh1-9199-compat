@@ -109,9 +109,13 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 - On process attach, looks up xboxkrnl.exe and xam.xex, then reads both loader
   entries, XEX headers, and live export tables.
 - Logs each image base/size, export-table address, base ordinal, slot count,
-  total empty slots, and live state of all 22 FH1 kernel plus 32 FH1 XAM import
-  ordinals that were empty or outside the reconstructed inventories.
-- It does not write export slots, change page protection, or install shims.
+  total empty slots, page-protection flags for each table and security-info
+  pointer field (via candidate MmQueryAddressProtect ordinal 0xC4), and live
+  state of all 22 FH1 kernel plus 32 FH1 XAM import ordinals that were empty
+  or outside the reconstructed inventories.
+- It does not write export slots, change page protection, or install shims. The
+  MmQueryAddressProtect identity is a public-header candidate, not an
+  independently verified retail-9199 identity.
 - It truncates the USB log at startup; the standalone probe appends afterward.
 - It is a read-only diagnostic scaffold, not an installable compatibility
   plugin. The 22 missing kernel imports will require a separately verified
