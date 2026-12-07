@@ -12,12 +12,11 @@ spoof can therefore make unrelated plugins select offsets for the wrong
 kernel image. The source is:
 https://github.com/InvoxiPlayGames/UsbdSecPatch/blob/a9c7b9b303655120c0ff970c2b727dac1abf931a/UsbdSecPatchPlugin.cpp
 
-The FH1 project will preserve the real 9199 version and use title-loader
-compatibility patches instead.
+The FH1 project will preserve the real 9199 version. Publicly documented loader-check addresses remain research context only; the project does not currently have an approved loader patch.
 
-## Layer 1: loader gates
+## Layer 1: loader gates — research only
 
-The public 9199 patch sources identify these loader gates:
+Public 9199 patch sources identify these loader gates:
 
 | Address | Gate | Effect of the documented patch |
 |---|---|---|
@@ -25,8 +24,11 @@ The public 9199 patch sources identify these loader gates:
 | `0x800785E8` | Minimum kernel version | Removes the XEX minimum-version comparison |
 | `0x800791C8` | Import-library version mismatch | Treats the revision-mismatch path as success |
 
-These patches only get past the checks they target. They do not create missing
-kernel or XAM exports and do not implement any API.
+These documented locations are not a validated FH1 patch. The executable
+assembly fragment and fixed-address patch-record generator have been removed
+from this repository. Do not apply or reconstruct a patch from this table.
+Even if independently validated, these checks would not create missing kernel
+or XAM exports or implement any API.
 
 ## Layer 2: import binding
 
@@ -38,7 +40,7 @@ A runtime detour on the public `XexGetProcedureAddress` export is not assumed to
 intercept the loader's internal import-binding path. That must be established
 from the exact 9199 loader implementation before relying on such a hook.
 
-The viable compatibility options, in order, are:
+The possible research paths, none currently validated, are:
 
 1. Prove the required exports already exist on 9199; then the loader-gate
    patches may be sufficient.
@@ -68,8 +70,7 @@ pretending hardware exists.
 ## Current implementation boundary
 
 The repository currently contains:
-- source for the three documented 9199 loader-check patch sites and a generator
-  for the matching XeBuild patch-table fragment;
+- research notes on public 9199 loader-check locations; no executable patch source or generator;
 - a local XEX import-audit tool with synthetic tests and a generated-XEX self-test;
 - a read-only runtime export probe, with FH1-related and broader candidate ordinals;
 - a bounded export-table slot writer with host tests and a synthetic in-title self-test;
