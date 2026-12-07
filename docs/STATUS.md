@@ -210,3 +210,13 @@ The reviewed Xenia voice implementation does not supply their contracts, and
 the reviewed FH1 reference code does not establish their signatures or
 no-device behavior. The former has a populated reconstructed 9199 slot; the
 latter has an empty slot. Neither is approved for a shim.
+
+
+## Full empty-XAM ordinal name triage
+
+A new cross-reference,
+[`EMPTY_XAM_ORDINAL_CROSS_REFERENCE.md`](EMPTY_XAM_ORDINAL_CROSS_REFERENCE.md),
+maps all 32 empty FH1 XAM import ordinals against the public Xenia XAM table.
+It separates NUI UI/camera/identity, voice/microphone, XLFS, profile, input,
+and dashboard families. These names are public-map candidates only, not
+retail-9199 identity proof. No shim approvals were added.
