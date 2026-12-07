@@ -71,19 +71,18 @@ def probe_output(kernel_summary=None, xam_summary=None, kernel_support=None,
 
 
 class CompatibilityPlannerTests(unittest.TestCase):
-    def test_complete_present_imports_are_preflight_covered(self):
+    def test_present_slots_are_not_mistaken_for_verified_exports(self):
         plan = build_plan(import_report(), probe_output())
-        self.assertTrue(plan["all_import_slots_present_or_shimmable"])
-        self.assertTrue(plan["installer_prerequisites_ready"])
-        self.assertTrue(plan["ready_for_enabled_installer_build"])
-        self.assertEqual(len(plan["uncovered_imports"]), 0)
-        self.assertEqual(
-            {item["shim"] for item in plan["shim_actions"]},
-            {"XMsgInProcessCall", "XMsgSystemProcessCall",
-             "XMsgStartIORequest", "XMsgStartIORequestEx"},
-        )
+        self.assertFalse(plan["all_imports_resolved_and_verified"])
+        self.assertFalse(plan["ready_for_enabled_installer_build"])
+        self.assertEqual(len(plan["uncovered_imports"]), 7)
+        self.assertEqual(plan["shim_actions"], [])
+        self.assertTrue(all(
+            item["status"] == "slot_present_identity_unverified"
+            for item in plan["uncovered_imports"]
+        ))
 
-    def test_empty_nui_slot_is_classified_as_supported_shim(self):
+    def test_empty_nui_slot_is_not_claimed_as_supported_shim(self):
         output = probe_output(
             xam_summary=(
                 "XAM b=0x00000000 n=0x00000900 q=0x00000006 p=0x00000005 z=0x00000001 "
@@ -92,11 +91,9 @@ class CompatibilityPlannerTests(unittest.TestCase):
             missing_lines="XAM miss: 0x0885",
         )
         plan = build_plan(import_report(), output)
-        self.assertTrue(plan["all_import_slots_present_or_shimmable"])
-        self.assertIn(
-            "XamNuiGetDeviceStatus",
-            {item["shim"] for item in plan["shim_actions"]},
-        )
+        self.assertFalse(plan["all_imports_resolved_and_verified"])
+        self.assertIn(0x0885, {item["ordinal"] for item in plan["uncovered_imports"]})
+        self.assertEqual(plan["shim_actions"], [])
 
     def test_out_of_range_import_is_not_claimed_as_shimmable(self):
         report = import_report(kernel=(0x1000,), xam=(0x01F4,))
@@ -112,7 +109,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
             missing_lines="KRNL miss: 0x1000",
         )
         plan = build_plan(report, output)
-        self.assertFalse(plan["all_import_slots_present_or_shimmable"])
+        self.assertFalse(plan["all_imports_resolved_and_verified"])
         self.assertEqual(plan["uncovered_imports"][0]["status"], "out_of_range")
 
     def test_unimplemented_missing_voice_api_is_uncovered(self):
