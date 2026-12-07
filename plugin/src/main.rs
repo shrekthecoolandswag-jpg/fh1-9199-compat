@@ -404,8 +404,8 @@ extern "C" fn module_main(_module: u32, reason: u32, _reserved: u32) -> Boolean 
             if let Some(handle) = log {
                 log_write(handle, b"FH1 startup XAM inspection begin");
             }
-            let kernel_status = inspect_module(b"xboxkrnl.exe\\0", b"KRNL", log);
-            let xam_status = inspect_module(b"xam.xex\\0", b"XAM", log);
+            let kernel_status = inspect_module(b"xboxkrnl.exe\0", b"KRNL", log);
+            let xam_status = inspect_module(b"xam.xex\0", b"XAM", log);
             let status = if kernel_status != LOOKUP_OK {
                 kernel_status
             } else {
