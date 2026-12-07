@@ -51,7 +51,7 @@ The project intentionally does not globally spoof the kernel version. See [the c
 
 ## Diagnostic status
 
-The standalone diagnostic writes to the USB mass-storage root through native kernel file APIs. A separate DashLaunch startup diagnostic now cross-compiles successfully; it reads XAM's loader entry and export-table metadata before title launch and writes a summary to the same log. Neither diagnostic patches XAM, and neither is approved for console use. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md) and [plugin scaffold](docs/PLUGIN_SCAFFOLD.md).
+The standalone diagnostic writes to the USB mass-storage root through native kernel file APIs. A separate DashLaunch startup diagnostic now cross-compiles successfully; it reads both kernel and XAM loader entries/export tables before title launch, checks all 54 unavailable FH1 import ordinals, and writes the results to the same log. Neither diagnostic patches XAM, and neither is approved for console use. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md) and [plugin scaffold](docs/PLUGIN_SCAFFOLD.md).
 
 ## Safety and scope
 
