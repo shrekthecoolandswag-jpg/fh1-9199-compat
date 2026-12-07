@@ -44,14 +44,17 @@ The current research paths are:
 
 1. Prove the required exports already exist on 9199; no compatibility shim is
    needed for those imports.
-2. If an imported export is absent, prepare the XAM export table before FH1
-   loads. Public DashLaunch source indicates its configured plugins load
-   during startup while XAM is already available, making a process-attach
-   export overlay a plausible route. The installed DashLaunch build, live
-   table permissions, and plugin residency still need verification.
-3. Use a loader callback only if the startup overlay proves unavailable. Do
-   not add a second detour to DashLaunch's private XexpLoadImage hook.
-4. Implement a shim only after the exact signature, calling convention,
+2. For the 32 missing XAM imports, prepare the XAM export table before FH1
+   loads. Public DashLaunch source makes a process-attach overlay plausible;
+   live table permissions and plugin residency still need verification.
+3. Six missing kernel imports are empty slots within the 9199 kernel table
+   and could potentially be supplied by a verified kernel export overlay.
+   Sixteen more kernel imports are outside the table range; the current slot
+   writer cannot service them. A table-extension or importing-XEX ordinal
+   remap design is required and has not been validated.
+4. Use a loader callback only if startup overlays prove unavailable. Do not
+   add a second detour to DashLaunch's private XexpLoadImage hook.
+5. Implement a shim only after the exact signature, calling convention,
    structure layout, lifetime, and expected return semantics are known.
 
 A post-load IAT patch cannot solve an import failure that prevents the title
@@ -60,12 +63,15 @@ from reaching its entry point.
 The repository now has XEX2 export-table inspection helpers and a bounded slot
 writer. Given a loaded XEX header base, they locate the export-table pointer in
 security info, validate the table signature and ordinal bounds, and can fill an
-existing zero slot with a relative target offset. They do not install themselves: the caller must locate the XEX header base,
-provide a writable table, handle memory protection, ensure wrapper code remains
-resident, and run before the importing title is loaded. A DashLaunch plugin
-process-attach overlay may provide that timing without hooking the loader, but
-its live-table access and page-protection prerequisites remain unverified.
-The helpers cannot extend the table. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
+existing zero slot with a relative target offset. They do not install
+ themselves: the caller must locate the XEX header base, provide a writable
+table, handle memory protection, ensure wrapper code remains resident, and run
+before the importing title is loaded. A read-only DashLaunch startup plugin
+now inspects both live kernel/XAM tables and reports all 54 unavailable FH1
+import ordinals. The pre-title overlay remains unimplemented; live table
+permissions, wrapper residency, and a resolution for the 16 out-of-range
+kernel ordinals remain open. The helpers cannot extend the table. See
+[EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
 
 ## Layer 3: title behaviour
 
@@ -79,16 +85,18 @@ pretending hardware exists.
 The repository currently contains:
 - research notes on public 9199 loader-check locations; no executable patch source or generator;
 - a local XEX import-audit tool with synthetic tests and a generated-XEX self-test;
-- a read-only runtime export probe, with FH1-related and broader candidate ordinals;
+- a read-only runtime export probe driven by the exact 421-ordinal FH1 manifest;
 - a bounded export-table slot writer with host tests and a synthetic in-title self-test;
 - candidate C shims for no-device NUI, XStudio polling, four Xenia-matched voice stubs, and FH1's XAM app message,
   with host-side unit tests and cross-compilation checks in CI;
 - evidence and test documentation.
 
-The candidate shim functions are **not yet installed into the 9199 XAM export
-table**. The preferred startup-overlay plugin is not implemented; it remains
-dependent on proving live XAM table access/protection, plugin residency, and
-the verified missing-import list. A second loader detour is not planned.
+The candidate shim functions are **not yet installed into the 9199 XAM or
+kernel export tables**. The DashLaunch startup plugin is implemented only as a
+read-only diagnostic; it does not install an overlay. A future overlay remains
+dependent on proving live table access/protection, plugin residency, verified
+API identities/ABIs, and a solution for the 16 out-of-range kernel imports. A
+second loader detour is not planned.
 
 
 ## Import-library metadata: evidence boundary
