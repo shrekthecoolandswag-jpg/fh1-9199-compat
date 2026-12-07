@@ -256,3 +256,22 @@ inside the existing DashLaunch hook or independent proof of a separate
 pre-import extension point. The current xadapter plugin and launch.ini remain
 untouched. No console test, hook code, or patch bytes were added. Installer
 activation remains disabled and the retail-identity allowlist remains empty.
+
+
+## DashLaunch callback-order refinement
+
+The pinned public DashLaunch source review is now more precise in
+[`PREIMPORT_LOADER_HOOK_RESEARCH.md`](PREIMPORT_LOADER_HOOK_RESEARCH.md).
+DashLaunch installs its `XexpLoadImage` detour during startup, then its first
+dashboard-load callback parses configuration and loads plugins before calling
+the saved original loader. Later non-dashboard loads go directly to that
+private saved-original trampoline; the reviewed source exposes no general
+plugin callback list.
+
+This means the existing plugin is loaded while DashLaunch already owns the
+loader entry, but it does not gain a supported way to join the hook. A second
+detour remains rejected. The leading design is a cooperative callback in the
+existing DashLaunch hook, with explicit pre-import timing and reentrancy rules.
+Exact retail-9199 loader binding order and coverage of the initial title
+executable and both facades remain unproven. No console action, loader patch,
+or installer activation was made.
