@@ -33,10 +33,9 @@ static unsigned int g_log_count;
 static int g_log_failed;
 
 /*
- * The low ordinals below are FH1-related API candidates, mapped through the
- * public Xenia export-name tables. That mapping is NOT a 9199 export inventory
- * and may differ from the exact game import table. Higher ordinals are broader
- * later-build candidates; see docs/FH1_IMPORT_CANDIDATES.md.
+ * The ordinal arrays are the exact unique FH1 imports from the committed manifest.
+ * Names shown in research documents may come from later-build Xenia maps and
+ * are not asserted to be retail-9199 export identities.
  */
 
 
