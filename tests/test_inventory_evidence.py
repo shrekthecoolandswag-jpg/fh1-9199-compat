@@ -16,7 +16,7 @@ class InventoryEvidenceTests(unittest.TestCase):
         xam = report["inventories"]["xam"]
         self.assertEqual(xam["inventory_status"], "provisional_unverified")
         self.assertIn("has no committed derivation", xam["provenance_note"])
-        self.assertIn("first-block LZX digest check", xam["provenance_note"])
+        self.assertIn("first-block decryption did not match", xam["provenance_note"])
 
     def test_kernel_inventory_records_the_expected_input_hash(self):
         report = json.loads(
