@@ -187,3 +187,15 @@ slot for each candidate, and the remaining ABI/identity gaps.
 This closes the documentation pass for these three candidates only. It does
 **not** close their retail-9199 API verification: all three remain unapproved,
 the per-ordinal allowlist remains empty, and no shim is installed.
+
+
+## Three populated voice-slot dossiers
+
+The next three voice candidates are documented in
+[`VOICE_POPULATED_SLOT_DOSSIERS.md`](VOICE_POPULATED_SLOT_DOSSIERS.md):
+`XamVoiceCreate` (0x030C), `XamVoiceHeadsetPresent` (0x030D), and
+`XamVoiceClose` (0x030F). All three are in the audited FH1 imports and have
+populated slots in the reconstructed 9199 XAM table. Xenia provides
+reference-level no-voice contracts, but retail 9199 export identity and ABI
+remain unverified. These are identity checks, not newly discovered missing
+exports; preserve their slots until exact identity is established.
