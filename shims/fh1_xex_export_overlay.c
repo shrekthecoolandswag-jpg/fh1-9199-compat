@@ -378,6 +378,7 @@ FH1_EXPORT_PATCH_RESULT FH1BuildExtendedXexExportTable(
     FH1_SHIM_INSTALL_REPORT local_report = {0, 0, 0, 0};
     uint32_t table_image_base = 0, source_slot_count = 0, base_ordinal = 0;
     uint64_t source_bytes, destination_bytes;
+    uintptr_t source_start, destination_start;
     FH1_EXPORT_PATCH_RESULT result;
 
     if (!source || !destination || !module_image_base ||
@@ -408,6 +409,16 @@ FH1_EXPORT_PATCH_RESULT FH1BuildExtendedXexExportTable(
     if (destination_bytes > destination_table_size ||
         destination_bytes > 0xFFFFFFFFu) {
         return FH1_EXPORT_PATCH_TABLE_TOO_SMALL;
+    }
+    source_start = (uintptr_t)source;
+    destination_start = (uintptr_t)destination;
+    if (source_bytes > (uint64_t)UINTPTR_MAX - source_start ||
+        destination_bytes > (uint64_t)UINTPTR_MAX - destination_start) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
+    }
+    if (source_start < destination_start + (uintptr_t)destination_bytes &&
+        destination_start < source_start + (uintptr_t)source_bytes) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
     }
 
     /* Validate every requested slot before touching the destination. */
