@@ -94,9 +94,12 @@ The following points are still open:
   way to load an additional resident compatibility module under that
   constraint.
 
-The current plugin's XexGetModuleHandle check is diagnostic only. The export
-table parsing helper is host-tested, but the plugin does not yet dereference
-the loader entry or write any XAM export slots.
+The current plugin dereferences the XexGetModuleHandle result as a loader
+entry and reads the XEX header and export table. This is diagnostic only:
+the assumed loader-entry offsets and pointer relationships are not validated
+against the user's installed retail build. The parser is source-reviewed and
+host-side checked, but no live console capture is available. The plugin does
+not write any XAM export slots.
 
 ## Why a second XexpLoadImage detour is rejected
 
