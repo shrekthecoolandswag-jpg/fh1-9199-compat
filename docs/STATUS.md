@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-Static CI passed for documentation correction 2389ea0 (workflow 47732426288). The later documentation and workflow-safety commits are recorded below; docs-only changes do not trigger the build workflow. Latest branch head recorded here: 05ef25a.
+Recent CI and cleanup commits are recorded below. The fixed-address loader patch source, generator, and tests have now been removed; the static workflow is being updated to match. The legacy notification probe remains retired and is not published.
 
 ## Current six-part fix status
 
@@ -43,9 +43,10 @@ Public XeBuild 9199 sources contain boot-time kernel patch records related to
 XEX media flags, minimum-version checks, and import-library version handling.
 Those records are not a resident-plugin implementation, do not establish the
 retail loader's complete import-binding sequence, and are not approved
-installation instructions. The project workflow no longer packages generated
-fixed-address loader patch records. Do not apply those records as a substitute
-for a verified pre-import integration point.
+installation instructions. The executable assembly fragment, fixed-address record generator, and
+associated generator tests have been removed from the repository. The
+remaining addresses are research notes only; do not reconstruct or apply them
+as a substitute for a verified pre-import integration point.
 
 ### Game modules
 
@@ -73,10 +74,9 @@ XEX import binding depends on module export tables and ordinal resolution. A gen
 A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 (`UsbdIsDeviceAuthenticated`) is not publicly exported on 9199; it uses a private 9199 address instead. This illustrates why export presence must be checked per build.
 
 A standalone diagnostic XEX has been built in CI with the pinned
-Xenon Forge toolchain. The workflow still builds the legacy probe XEX and runs its parser self-audit
-inside CI, but no longer publishes a downloadable probe artifact. The
-previously generated fixed-address loader-patch fragment was removed from the
-workflow earlier. The probe's earlier
+Xenon Forge toolchain. The legacy probe build workflow is retained only as a host-side compile/parser
+check; it no longer publishes a downloadable probe artifact. The old
+fixed-address loader-patch generator and source have been removed entirely. The probe's earlier
 runtime reporting design used XAM notifications and is not the user's
 requested USB-file logging implementation.
 
@@ -115,7 +115,7 @@ installed into the 9199 XAM export table.
 
 ## Version-spoof decision
 
-The project will not globally report 17559 on a real 9199 kernel. A reported version does not add exports, and public 9199-target plugin code demonstrates that plugins may select different hard-coded addresses for 9199 versus 17559. The project will preserve the actual kernel version unless target-build evidence demonstrates a specific loader check must be addressed. No loader-gate patch or API shim is currently approved. See [COMPATIBILITY_ARCHITECTURE.md](COMPATIBILITY_ARCHITECTURE.md).
+The project will not globally report 17559 on a real 9199 kernel. A reported version does not add exports, and public 9199-target plugin code demonstrates that plugins may select different hard-coded addresses for 9199 versus 17559. The project will preserve the actual kernel version. No loader-gate patch or API shim is currently approved. See [COMPATIBILITY_ARCHITECTURE.md](COMPATIBILITY_ARCHITECTURE.md).
 
 ## Unverified / open questions
 
@@ -348,3 +348,18 @@ and
 [`8827b3a`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/8827b3a95fe7f08a944cf73d840736c7e98a80aa).
 The installer activation gate and empty per-ordinal allowlist remain
 unchanged. No console action is requested.
+
+
+## December 2026 repository cleanup
+
+The old fixed-address loader patch fragment was removed from
+`patches/9199/`, along with its record generator and tests. The public
+XeBuild addresses are retained only as historical research notes in
+`docs/LOADER_PATCH.md`. The static CI workflow no longer treats those
+unverified records as required project artifacts.
+
+The legacy notification-based probe is not the requested USB logger and is
+not published as a downloadable artifact. No console run is requested or
+planned. This cleanup reduces the chance that an old, unverified fragment or
+probe binary is mistaken for the compatibility patch; it does not resolve any
+missing API or loader blocker.
