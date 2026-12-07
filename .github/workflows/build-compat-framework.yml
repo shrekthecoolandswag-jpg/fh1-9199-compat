@@ -9,6 +9,8 @@ on:
       - "tests/test_installer_fail_closed.c"
       - "tests/test_fh1_shims.c"
       - "tests/test_xex_export_overlay.c"
+      - "plugin/**"
+      - "docs/PLUGIN_SCAFFOLD.md"
       - ".github/workflows/build-compat-framework.yml"
   workflow_dispatch:
 
@@ -80,6 +82,13 @@ jobs:
           )
           EOF
 
+      - name: Prepare inert DashLaunch system module
+        run: |
+          set -euo pipefail
+          mkdir -p xenon-forge-template/plugin/src
+          cp plugin/BUCK plugin/Cargo.toml plugin/xex.toml xenon-forge-template/plugin/
+          cp plugin/src/main.rs xenon-forge-template/plugin/src/
+
       - name: Bootstrap pinned Buck2
         working-directory: xenon-forge-template
         run: ./bootstrap.sh
@@ -88,18 +97,20 @@ jobs:
         working-directory: xenon-forge-template
         run: |
           set -euo pipefail
-          ./bin/buck2 build //shims:fh1_compat_framework --show-output
+          ./bin/buck2 build //shims:fh1_compat_framework //plugin:fh1_9199_plugin --show-output
           mkdir -p ../out
           library="$(find buck-out -type f -name '*.a' -print -quit)"
           test -n "$library"
           cp "$library" ../out/fh1_compat_framework.a
+          ./bin/buck2 build //plugin:fh1_9199_plugin --out ../out/fh1_9199_plugin_scaffold.xex
           test -s ../out/fh1_compat_framework.a
-          file ../out/fh1_compat_framework.a
-          sha256sum ../out/fh1_compat_framework.a
+          test -s ../out/fh1_9199_plugin_scaffold.xex
+          file ../out/fh1_compat_framework.a ../out/fh1_9199_plugin_scaffold.xex
+          sha256sum ../out/fh1_compat_framework.a ../out/fh1_9199_plugin_scaffold.xex
 
       - name: Upload cross-compiled library
         uses: actions/upload-artifact@v4
         with:
           name: fh1-9199-compat-framework-pretest
-          path: out/fh1_compat_framework.a
+          path: |\n            out/fh1_compat_framework.a\n            out/fh1_9199_plugin_scaffold.xex\n            docs/PLUGIN_SCAFFOLD.md
           if-no-files-found: error
