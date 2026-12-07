@@ -73,6 +73,14 @@ static uint32_t shim_target_for_ordinal(const FH1_INSTALL_TARGETS *t,
     }
 }
 
+/* No retail-9199 XAM ordinal has a fully verified identity/ABI record yet.
+ * This allowlist must be populated one ordinal at a time from independent
+ * target-build evidence before the installer gate can ever be opened. */
+static int is_verified_xam_import(uint16_t ordinal) {
+    (void)ordinal;
+    return 0;
+}
+
 static int is_xmsg_wrapper(uint16_t ordinal) {
     return ordinal == 0x01F4 || ordinal == 0x01F6 ||
            ordinal == 0x01F7 || ordinal == 0x01FC;
@@ -149,6 +157,13 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
     for (size_t i = 0; i < xam_import_count; ++i) {
         uint16_t ordinal = xam_imports[i];
         uint32_t previous = 0;
+
+        /* A populated slot is not proof that its ordinal names the expected
+         * API on retail 9199. Refuse both pass-through and wrapper treatment
+         * until this exact import has an audited identity and ABI record. */
+        if (!is_verified_xam_import(ordinal)) {
+            return FH1_INSTALL_UNVERIFIED_XAM_IMPORT;
+        }
         uint32_t target = shim_target_for_ordinal(targets, ordinal);
         int wrapper = is_xmsg_wrapper(ordinal);
 
