@@ -4,7 +4,10 @@
 
 #define XEX_EXPORT_HEADER_SIZE 0x2Cu
 
-/* Keep installer activation disabled until 9199 export identities and ABI\n * semantics are independently verified. This is intentionally source-gated. */\n#define FH1_INSTALLER_ENABLE_VERIFIED_MANIFEST 0u\n#define ORD_MMQ_ADDRESS_PROTECT 0x00C4u
+/* Keep installer activation disabled until 9199 export identities and ABI
+ * semantics are independently verified. This is intentionally source-gated. */
+#define FH1_INSTALLER_ENABLE_VERIFIED_MANIFEST 0u
+#define ORD_MMQ_ADDRESS_PROTECT 0x00C4u
 #define ORD_MMS_ADDRESS_PROTECT 0x00C7u
 #define ORD_XMSG_COMPLETE_IO_REQUEST 0x01F5u
 #define ORD_RTL_SET_LAST_ERROR 0x03EFu
@@ -93,7 +96,9 @@ FH1_INSTALL_STATUS FH1BuildXamShimInstallPlan(
     uint32_t xam_image_base, xam_count, xam_base, xam_empty;
     uint32_t value;
 
-    if (!manifest_is_exact || !FH1_INSTALLER_ENABLE_VERIFIED_MANIFEST) {\n        return FH1_INSTALL_PROVISIONAL_MANIFEST;\n    }
+    if (!manifest_is_exact || !FH1_INSTALLER_ENABLE_VERIFIED_MANIFEST) {
+        return FH1_INSTALL_PROVISIONAL_MANIFEST;
+    }
     if (!kernel_table || !xam_table || !targets || !plan ||
         (kernel_import_count && !kernel_imports) ||
         (xam_import_count && !xam_imports)) {
