@@ -22,9 +22,86 @@ SUPPORTED_LIBRARIES = {
 }
 
 
+def collect_manifest_imports(manifest: dict[str, Any]) -> tuple[list[int], list[int], list[str]]:
+    modules = manifest.get("modules")
+    if not isinstance(modules, list):
+        raise ValueError("manifest has no modules array")
+
+    source_modules: list[str] = []
+    module_libraries: dict[str, dict[str, int]] = {}
+    seen_modules: set[str] = set()
+    for module in modules:
+        if not isinstance(module, dict):
+            raise ValueError("manifest module entry is not an object")
+        filename = module.get("file")
+        if not isinstance(filename, str) or not filename:
+            raise ValueError("manifest module has no file name")
+        key = Path(filename).name.casefold()
+        if key in seen_modules:
+            raise ValueError(f"duplicate FH1 module: {filename}")
+        seen_modules.add(key)
+        source_modules.append(filename)
+        if module.get("title_id") != f"0x{FH1_TITLE_ID:08X}":
+            raise ValueError(f"{filename}: unexpected title ID {module.get('title_id')!r}")
+        libraries = module.get("libraries")
+        if not isinstance(libraries, list):
+            raise ValueError(f"{filename}: missing libraries array")
+        counts: dict[str, int] = {}
+        for library in libraries:
+            if not isinstance(library, dict):
+                raise ValueError(f"{filename}: invalid library entry")
+            name = library.get("name")
+            if not isinstance(name, str) or name.strip().lower() not in SUPPORTED_LIBRARIES:
+                raise ValueError(f"{filename}: unsupported import library {name!r}")
+            normalized = name.strip().lower()
+            family = SUPPORTED_LIBRARIES[normalized]
+            if family in counts:
+                raise ValueError(f"{filename}: duplicate {family} import library")
+            count = library.get("imports")
+            if not isinstance(count, int) or count < 0:
+                raise ValueError(f"{filename}/{name}: invalid import count")
+            if library.get("decode_errors") != []:
+                raise ValueError(f"{filename}/{name}: decode errors present")
+            counts[family] = count
+        if set(counts) != {"kernel", "xam"}:
+            raise ValueError(f"{filename}: expected kernel and XAM libraries")
+        module_libraries[key] = counts
+
+    if seen_modules != REQUIRED_MODULES:
+        missing = REQUIRED_MODULES.difference(seen_modules)
+        extra = seen_modules.difference(REQUIRED_MODULES)
+        raise ValueError(
+            "manifest module set mismatch; missing: "
+            + ", ".join(sorted(missing))
+            + "; extra: " + ", ".join(sorted(extra))
+        )
+
+    union = manifest.get("union")
+    if not isinstance(union, dict):
+        raise ValueError("manifest has no union object")
+    result: dict[str, list[int]] = {}
+    for library_name, family in (("xboxkrnl.exe", "kernel"), ("xam.xex", "xam")):
+        values = union.get(library_name)
+        if not isinstance(values, list) or not values:
+            raise ValueError(f"manifest union has no {library_name} ordinals")
+        if any(not isinstance(value, int) or not 0 <= value <= 0xFFFF for value in values):
+            raise ValueError(f"manifest union has invalid {library_name} ordinal")
+        if values != sorted(set(values)):
+            raise ValueError(f"manifest union {library_name} ordinals are not unique and sorted")
+        expected_count = 239 if family == "kernel" else 182
+        if len(values) != expected_count:
+            raise ValueError(f"manifest union {library_name} count mismatch")
+        result[family] = values
+
+    return result["kernel"], result["xam"], source_modules
+
+
 def collect_imports(report: dict[str, Any]) -> tuple[list[int], list[int], list[str]]:
-    if report.get("format") != "fh1-9199-import-audit-v1":
-        raise ValueError("unsupported import-audit report format")
+    report_format = report.get("format")
+    if report_format == "fh1-9199-import-manifest-v1":
+        return collect_manifest_imports(report)
+    if report_format != "fh1-9199-import-audit-v1":
+        raise ValueError("unsupported import-audit or manifest format")
     modules = report.get("modules")
     if not isinstance(modules, list) or not modules:
         raise ValueError("report has no modules")
@@ -139,7 +216,7 @@ def render_header(kernel: list[int], xam: list[int], source_modules: list[str]) 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("report", type=Path, help="local JSON report from xex_import_audit.py")
+    parser.add_argument("report", type=Path, help="local import-audit JSON report or data/fh1_import_manifest.json")
     parser.add_argument("-o", "--output", type=Path, required=True, help="generated C header path")
     args = parser.parse_args()
 
