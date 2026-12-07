@@ -40,7 +40,15 @@ jobs:
             tests/test_installer_fail_closed.c \
             -o /tmp/fh1-installer-guard-test
           /tmp/fh1-installer-guard-test
-          echo "Fail-closed installer guard passed."
+          cc -std=c11 -Wall -Wextra -Werror -Ishims \
+            shims/fh1_xam_shims.c tests/test_fh1_shims.c \
+            -o /tmp/fh1-shim-tests
+          /tmp/fh1-shim-tests
+          cc -std=c11 -Wall -Wextra -Werror -Ishims \
+            shims/fh1_xex_export_overlay.c tests/test_xex_export_overlay.c \
+            -o /tmp/fh1-export-overlay-tests
+          /tmp/fh1-export-overlay-tests
+          echo "All host-side safety and unit tests passed."
 
       - name: Prepare compatibility library
         run: |
