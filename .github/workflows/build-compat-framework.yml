@@ -14,8 +14,6 @@ on:
       - "tests/test_fh1_shims.c"
       - "tests/test_xex_export_overlay.c"
       - "plugin/**"
-      - "probe/usb_log.c"
-      - "probe/usb_log.h"
       - "docs/PLUGIN_SCAFFOLD.md"
       - ".github/workflows/build-compat-framework.yml"
   workflow_dispatch:
@@ -67,7 +65,6 @@ jobs:
           cp shims/fh1_compat_installer.c shims/fh1_compat_installer.h \
              shims/fh1_xam_shims.c shims/fh1_xam_shims.h \
              shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h \
-             probe/usb_log.c probe/usb_log.h \
              xenon-forge-template/shims/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
           load("@xbox360//buck:xex.bzl", "xbox360_c_library")
@@ -79,16 +76,13 @@ jobs:
                   "fh1_compat_installer.c",
                   "fh1_xam_shims.c",
                   "fh1_xex_export_overlay.c",
-                  "usb_log.c",
               ],
               private_headers = [
                   "fh1_compat_installer.h",
                   "fh1_xam_shims.h",
                   "fh1_xex_export_overlay.h",
-                  "usb_log.h",
               ],
               compiler_flags = ["-Wall", "-Wextra", "-Werror"],
-              deps = ["@xbox360//src/sdk:crt"],
           )
           EOF
 
