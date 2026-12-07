@@ -132,6 +132,14 @@ checked against the exact 2.0.21119.0 import-library ABI, PPC calling
 convention, structure alignment, digest-size behavior, and retail 9199 loader
 requirements before any wrapper is approved.
 
+A separate public emulator HLE for XeCryptSha256 describes a 100-byte
+big-endian state, treats the count as total input bytes, rehydrates its SHA-256
+context on update, and copies up to the requested output size on finalization.
+That implementation explicitly labels the state size unconfirmed. It is
+behavioral reference only and does not settle the SHA-384/SHA-512 contracts.
+
+- [Public XeCryptSha256 HLE reference](https://github.com/codepdbh/nfsmw-android/blob/71b4c8056481fb8652eb0e7433017644e5df54f5/sdk/src/kernel/xboxkrnl/xboxkrnl_crypt.cpp)
+
 Sources:
 - [xecorelib crypto prototypes](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_crypto.h)
 - [xecorelib crypto state layouts](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_types.h)
