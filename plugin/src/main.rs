@@ -7,7 +7,7 @@ use core::sync::atomic::{AtomicU32, Ordering};
 use std::os::xbox360::release_tls_slots;
 use xbox360::sys::xboxkrnl::{
     AccessMask, AnsiString, Boolean, CreateDisposition, CreateOptions, DllEntryReason,
-    FileAttributes, Handle, IoStatusBlock, MmQueryAddressProtect, NtClose, NtCreateFile, NtWriteFile,
+    FileAttributes, Handle, IoStatusBlock, NtClose, NtCreateFile, NtWriteFile,
     ObjectAttributeFlags, ObjectAttributes, ShareAccess, XexGetModuleHandle,
 };
 
@@ -263,13 +263,6 @@ fn inspect_module(module_name: &'static [u8], label: &[u8], log: Option<Handle>)
     {
         return EXPORT_BOUNDS_INVALID;
     }
-    let table_page_protection = unsafe {
-        MmQueryAddressProtect(table_address & !0xFFF)
-    }.bits();
-    let pointer_page_protection = unsafe {
-        MmQueryAddressProtect(table_field & !0xFFF)
-    }.bits();
-
     let table_magic0 = read_be32(table_address);
     let table_magic1 = table_address.checked_add(4).and_then(read_be32);
     let table_magic2 = table_address.checked_add(8).and_then(read_be32);
@@ -325,8 +318,6 @@ fn inspect_module(module_name: &'static [u8], label: &[u8], log: Option<Handle>)
 
     if let Some(handle) = log {
         log_value(handle, b"Image export table=", table_address);
-        log_value(handle, b"Export table page protection=", table_page_protection);
-        log_value(handle, b"Export pointer page protection=", pointer_page_protection);
         log_value(handle, b"Export base ordinal=", base_ordinal);
         log_value(handle, b"Export slot count=", slot_count);
         log_value(handle, b"Empty export slots=", empty_slots);
