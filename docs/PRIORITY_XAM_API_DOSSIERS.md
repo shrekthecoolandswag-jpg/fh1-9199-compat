@@ -3,8 +3,10 @@
 Scope: this records the strongest public-reference evidence for the first
 three empty-slot candidates. "Reference contract" means behavior in public
 FH1 ReImagined/Xenia sources. It is not a retail 9199 symbol, signature, or
-calling-convention verification. The reconstructed 9199 table has zero at
-each candidate ordinal.
+calling-convention verification. The currently recorded XAM inventory has zero at each candidate ordinal,
+but that inventory is provisional: its source image/decode has not been
+reproduced from the supplied base XAM XEX. These ordinals are therefore
+prioritization candidates, not confirmed empty retail-9199 slots.
 
 ## 1. XamNuiGetDeviceStatus — candidate ordinal 0x0885
 
@@ -74,14 +76,14 @@ Sources:
 
 ## Shared 9199 evidence and approval status
 
-| Candidate | Ordinal | Reconstructed 9199 slot | Reference behavior | Retail 9199 approval |
+| Candidate | Ordinal | Provisional inventory slot | Reference behavior | Retail 9199 approval |
 |---|---:|---|---|---|
 | XamNuiGetDeviceStatus | 0x0885 | Empty | 24-byte status structure; no-device state; return register conflict | Not approved |
 | XamXStudioRequest | 0x0686 | Empty | request 0x1003 polled; output untouched; r3 preserved | Not approved |
 | XamVoiceIsActiveProcess | 0x0497 | Empty | no-argument Xenia stub returns zero | Not approved |
 
-An empty slot is evidence that the reconstructed table has no target at that
-ordinal. It does not independently prove the API name associated with the
+If the provisional inventory is accurate, an empty slot would indicate no
+target at that ordinal. The inventory itself must first be reproduced. It does not independently prove the API name associated with the
 ordinal on retail 9199. Public Xenia ordinals and FH1 ReImagined behavior are
 cross-reference evidence only.
 
