@@ -84,6 +84,18 @@ The local import-audit and candidate-header generator remain research tools;
 their output is not an instruction to run this diagnostic. The USB logger is
 compiled into the title but has not been validated on a physical console.
 
+## Latest host build (USB logger)
+
+- [Successful pinned-toolchain build and import audit](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47733433982)
+- Output type: Xbox 360 executable (FX-14641)
+- SHA-256: `c66b037b4bd95c76dd139098e123a77b64b43ceda9b7d256f95d3ff68b114c6f`
+- The parser validated six imports and explicitly confirmed kernel ordinals
+  `0x00CF`, `0x00D2`, and `0x00FF` for `NtClose`, `NtCreateFile`, and
+  `NtWriteFile`.
+
+This is a CI build output only. No downloadable artifact is published, and
+the USB device path and file-write behavior have not been tested on a console.
+
 ## Historical build record
 
 - [Successful GitHub Actions run](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224)
