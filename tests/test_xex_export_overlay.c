@@ -133,11 +133,106 @@ static void test_batch_installer(void) {
     assert(report.installed == 0 && report.already_present == 2);
 }
 
+
+static void test_extended_export_table_builder(void) {
+    uint8_t source[0x38];
+    uint8_t source_copy[0x38];
+    uint8_t destination[0x40];
+    uint8_t second_destination[0x40];
+    FH1_SHIM_EXPORT exports[] = {
+        {0x01F5, 0x90001000}, /* existing empty slot */
+        {0x01F8, 0x90002000}, /* newly extended slot */
+    };
+    FH1_SHIM_INSTALL_REPORT report = {0, 0, 0, 0};
+
+    make_table(source, sizeof(source));
+    memcpy(source_copy, source, sizeof(source));
+    memset(destination, 0xA5, sizeof(destination));
+    assert(FH1BuildExtendedXexExportTable(
+        source, sizeof(source), destination, sizeof(destination),
+        0x82000000, 5, exports, 2, &report) == FH1_EXPORT_PATCH_OK);
+    assert(memcmp(source, source_copy, sizeof(source)) == 0);
+    assert(get32(destination + 0x24) == 5);
+    assert(get32(destination + 0x2C) == 0x00001000);
+    assert(get32(destination + 0x30) == 0x0E001000);
+    assert(get32(destination + 0x34) == 0);
+    assert(get32(destination + 0x38) == 0);
+    assert(get32(destination + 0x3C) == 0x0E002000);
+    assert(report.installed == 2 && report.already_present == 0);
+    assert(report.rejected == 0);
+
+    report = (FH1_SHIM_INSTALL_REPORT){0, 0, 0, 0};
+    assert(FH1BuildExtendedXexExportTable(
+        destination, sizeof(destination), second_destination,
+        sizeof(second_destination), 0x82000000, 5, exports, 2,
+        &report) == FH1_EXPORT_PATCH_OK);
+    assert(report.installed == 0 && report.already_present == 2);
+
+    {
+        FH1_SHIM_EXPORT conflict = {0x01F4, 0x90003000};
+        memset(second_destination, 0x5A, sizeof(second_destination));
+        assert(FH1BuildExtendedXexExportTable(
+            source, sizeof(source), second_destination,
+            sizeof(second_destination), 0x82000000, 5, &conflict, 1,
+            NULL) == FH1_EXPORT_PATCH_SLOT_OCCUPIED);
+        for (size_t i = 0; i < sizeof(second_destination); ++i)
+            assert(second_destination[i] == 0x5A);
+    }
+    {
+        FH1_SHIM_EXPORT outside = {0x01F9, 0x90003000};
+        assert(FH1BuildExtendedXexExportTable(
+            source, sizeof(source), second_destination,
+            sizeof(second_destination), 0x82000000, 5, &outside, 1,
+            NULL) == FH1_EXPORT_PATCH_ORDINAL_OUT_OF_RANGE);
+    }
+    assert(FH1BuildExtendedXexExportTable(
+        source, sizeof(source), second_destination, sizeof(second_destination),
+        0x82000000, 2, exports, 2, NULL) == FH1_EXPORT_PATCH_INVALID_TABLE);
+    assert(FH1BuildExtendedXexExportTable(
+        source, sizeof(source), second_destination, 0x3F,
+        0x82000000, 5, exports, 2, NULL) == FH1_EXPORT_PATCH_TABLE_TOO_SMALL);
+    assert(FH1BuildExtendedXexExportTable(
+        source, sizeof(source), source, sizeof(source),
+        0x82000000, 5, exports, 2, NULL) == FH1_EXPORT_PATCH_INVALID_ARGUMENT);
+}
+
+static void test_export_table_pointer_redirect(void) {
+    uint8_t header[0x240] = {0};
+    uint32_t previous = 0;
+
+    put32(header + 0x00, 0x58455832);
+    put32(header + 0x08, 0x00000240);
+    put32(header + 0x10, 0x00000040);
+    put32(header + 0x40, 0x00000184);
+    put32(header + 0x40 + 0x160, 0x82003000);
+
+    assert(FH1RedirectXexExportTablePointer(
+        header, 0x82003000, 0x90001000, &previous) == FH1_EXPORT_PATCH_OK);
+    assert(previous == 0x82003000);
+    assert(get32(header + 0x40 + 0x160) == 0x90001000);
+
+    previous = 0;
+    assert(FH1RedirectXexExportTablePointer(
+        header, 0x82003000, 0x90002000, &previous) ==
+        FH1_EXPORT_PATCH_SLOT_OCCUPIED);
+    assert(previous == 0x90001000);
+    assert(get32(header + 0x40 + 0x160) == 0x90001000);
+
+    assert(FH1RedirectXexExportTablePointer(
+        header, 0x90001000, 0x90002002, NULL) ==
+        FH1_EXPORT_PATCH_INVALID_ARGUMENT);
+    assert(FH1RedirectXexExportTablePointer(
+        NULL, 0x82003000, 0x90001000, NULL) ==
+        FH1_EXPORT_PATCH_INVALID_ARGUMENT);
+}
+
 int main(void) {
     test_xex_header_locator();
     test_loaded_module_bounds();
     test_export_table_info();
     test_batch_installer();
+    test_extended_export_table_builder();
+    test_export_table_pointer_redirect();
     uint8_t table[0x38];
     uint32_t previous = 0xFFFFFFFF;
 
