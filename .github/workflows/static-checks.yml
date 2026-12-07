@@ -25,6 +25,7 @@ jobs:
           test -s tools/xex_import_audit.py
           test -s tools/generate_probe_imports.py
           test -s data/fh1_import_manifest.json
+          test -s data/9199_import_availability.json
           test -s tools/plan_compatibility.py
           test -s probe/fh1_import_candidates.h
           test -s tests/test_generate_probe_imports.py
