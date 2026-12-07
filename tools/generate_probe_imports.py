@@ -196,7 +196,7 @@ def render_header(kernel: list[int], xam: list[int], source_modules: list[str]) 
     safe_modules = [Path(name.replace(chr(92), "/")).name.replace("*/", "* /").replace("\n", " ") for name in source_modules]
     module_comment = ", ".join(safe_modules)
     return (
-        "/* Generated from a local FH1 XEX import-audit report.\n"
+        "/* Generated from an exact FH1 import-audit report or manifest.\n"
         f" * Source modules: {module_comment}\n"
         " * The ordinal list is exact for those audited files; it is not an\n"
         " * export-name map for retail 9199. Keep the XEX files local.\n"
