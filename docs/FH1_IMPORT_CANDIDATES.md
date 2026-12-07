@@ -103,6 +103,38 @@ cannot service those ordinals; a separate table-extension or importing-XEX
 ordinal-remap design would be required, and neither is implemented or
 validated. This is a major blocker beyond the 32 missing XAM slots.
 
+## Candidate SHA-2 ABI dossier
+
+A public xecorelib crypto header gives candidate prototypes for the imported
+SHA-2 functions:
+
+| Candidate API | FH1 ordinal | Public prototype |
+|---|---:|---|
+| XeCryptSha256Init | 0x0310 | `void (CRYPT_SHA256_STATE *)` |
+| XeCryptSha256Update | 0x0311 | `void (CRYPT_SHA256_STATE *, const uint8_t *, uint32_t)` |
+| XeCryptSha256Final | 0x0312 | `void (CRYPT_SHA256_STATE *, uint8_t *, uint32_t)` |
+| XeCryptSha384Init | 0x0314 | `void (CRYPT_SHA512_STATE *)` |
+| XeCryptSha384Update | 0x0315 | `void (CRYPT_SHA512_STATE *, const uint8_t *, uint32_t)` |
+| XeCryptSha512Init | 0x031F | `void (CRYPT_SHA512_STATE *)` |
+| XeCryptSha512Update | 0x0323 | `void (CRYPT_SHA512_STATE *, const uint8_t *, uint32_t)` |
+| XeCryptSha512Final | 0x0324 | `void (CRYPT_SHA512_STATE *, uint8_t *, uint32_t)` |
+
+The same public header defines a 100-byte SHA-256 state
+(`uint32_t count; uint32_t state[8]; uint8_t buffer[64]`) and a 200-byte
+SHA-384/SHA-512 state (`uint64_t count; uint64_t state[8]; uint8_t buffer[128]`).
+It also declares XeCryptSha384Final at ordinal 0x0318 (decimal 792), but that
+ordinal is not imported by the supplied FH1 modules.
+
+These signatures and layouts are useful implementation leads, not verified
+retail-9199 contracts. They come from a public 2025 header and must still be
+checked against the exact 2.0.21119.0 import-library ABI, PPC calling
+convention, structure alignment, digest-size behavior, and retail 9199 loader
+requirements before any wrapper is approved.
+
+Sources:
+- [xecorelib crypto prototypes](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_crypto.h)
+- [xecorelib crypto state layouts](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_types.h)
+
 ## Probe scope
 
 The runtime probe checks all 239 unique kernel ordinals and 182 unique XAM
