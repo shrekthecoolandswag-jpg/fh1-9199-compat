@@ -13,7 +13,7 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - The three supplied FH1 modules have a structurally validated import audit: 421 records, comprising 239 unique kernel ordinals and 182 unique XAM ordinals.
 - Reconstructed 9199 kernel and XAM export-slot inventories have been compared against those imports. The kernel table is ordinal-only, and XAM names/ABIs for missing imports remain unresolved.
 - Public Forza reverse-engineering work documents NUI/Kinect, speech, XAM messaging, audio, and facade-loading paths. Their exact retail-9199 requirements remain unverified.
-- Candidate shim helpers and export-table utilities have host-side tests, but no shim is approved for retail 9199.
+- Candidate shim helpers and export-table utilities have host-side tests, including a copy-and-extend table builder and guarded XEX pointer-redirect prototype. Retail acceptance of an external resident table is unproven, and no shim is approved for 9199.
 - The exact-import planner is fail-closed and approves no actions without independent identity and ABI evidence.
 
 ### Not established
