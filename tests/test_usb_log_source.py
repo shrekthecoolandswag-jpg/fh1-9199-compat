@@ -23,7 +23,7 @@ class UsbLogSourceTests(unittest.TestCase):
         self.assertNotIn("XNotifyQueueUI", source)
         self.assertNotIn("DbgPrint", source)
         self.assertNotIn("g_notify", source)
-        self.assertIn("FH1UsbLogOpen()", source)
+        self.assertIn("FH1UsbLogOpenAppend()", source)
         self.assertIn("FH1UsbLogWrite(text)", source)
         self.assertIn("FH1UsbLogClose()", source)
 
