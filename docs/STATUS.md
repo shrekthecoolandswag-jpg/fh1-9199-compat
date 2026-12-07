@@ -120,18 +120,22 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 ## CI evidence
 
 - Exact-manifest standalone probe build and import audit passed in
-  [workflow 47737859478](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737859478).
+  [workflow 47739056853](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056853).
   Probe XEX SHA-256:
   `b20809fd02a995217010c023e8848fc562e898d5f49eab260ed76f6b85c8f929`.
   The build parser validated six imports and confirmed the NtClose,
   NtCreateFile, and NtWriteFile kernel imports.
-- Combined read-only startup plugin build passed in
-  [workflow 47737691763](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737691763).
-  It parses both live kernel and XAM export tables and reports all 54
-  unavailable FH1 import ordinals. Plugin XEX SHA-256:
+- The compatibility C library and read-only kernel/XAM startup diagnostic
+  cross-compiled successfully in
+  [workflow 47739056879](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056879).
+  C library archive SHA-256:
+  `ca0e79cb4102bc4ae99c26d660d1c1b0b5c44a7afc5e34fa7d1d5840d8e8303b`.
+  Plugin XEX SHA-256:
   `f53b485089d1d0d9bcd1d0aa6602a4a87863adb9479b2efaaf020a2d0ad1525c`.
-- Host-side source-contract and manifest tests passed in
-  [workflow 47737910288](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737910288).
+  The host-compiled overlay tests cover table extension and guarded XEX
+  pointer redirection; these helpers are not integrated into the plugin.
+- Static source-contract and manifest tests passed in
+  [workflow 47739056857](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056857).
 - These workflows keep diagnostic binaries inside CI; no downloadable XEX
   artifacts are published.
 
