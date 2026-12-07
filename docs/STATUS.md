@@ -151,3 +151,25 @@ gate remains disabled.
 
 This is a safety hardening change, not a compatibility milestone: it does not
 resolve any additional FH1 imports, install a shim, or change console behavior.
+
+
+## Import binding metadata cross-check
+
+The XEX export table carries module identity and version metadata in addition
+to its ordinal slots. Xenon Forge's documented XEX toolchain states that
+`XexGetProcedureAddress` resolves using the ordinal table, while module
+ID and version compatibility are checked when a XEX imports a module by name.
+This is a toolchain/format cross-check, not a recovered retail-9199 loader
+implementation.
+
+This adds a required evidence item to the FH1 import audit: record each
+import-library ID, requested version, and minimum version, then compare them
+with the reconstructed 9199 XAM export header. A filled ordinal slot or a
+successful procedure-address query alone cannot establish that the title's
+normal import-binding step will accept XAM. The export overlay intentionally
+does not modify module ID/version metadata.
+
+Reference: https://github.com/landaire/xenon-forge#xex-link
+
+The exact retail 9199 loader comparison behavior remains unverified. No
+installer gate or shim approval changes as a result of this finding.
