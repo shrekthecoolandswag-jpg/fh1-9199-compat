@@ -17,6 +17,7 @@ class InventoryEvidenceTests(unittest.TestCase):
         self.assertEqual(xam["inventory_status"], "provisional_unverified")
         self.assertIn("has no committed derivation", xam["provenance_note"])
         self.assertIn("first-block decryption did not match", xam["provenance_note"])
+        self.assertIn("devkit-key result has not been checked", xam["provenance_note"])
 
     def test_kernel_sha384_ordinal_is_imported_but_semantically_suspect(self):
         availability = json.loads(
