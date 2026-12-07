@@ -12,12 +12,12 @@ class PluginStartupSourceTests(unittest.TestCase):
         source = (ROOT / "plugin" / "src" / "main.rs").read_text(
             encoding="utf-8"
         )
-        self.assertIn('XexGetModuleHandle(c"xam.xex"', source)
+        self.assertIn("XexGetModuleHandle(module_name.as_ptr()", source)
         self.assertIn("read_be32", source)
         self.assertIn("XEX_EXPORT_MAGIC_0", source)
         self.assertIn("XEX_SECURITY_EXPORT_TABLE_OFFSET", source)
         self.assertIn("FH1_XAM_UNAVAILABLE_ORDINALS: [u16; 32]", source)
-        self.assertIn("log_xam_ordinal_state", source)
+        self.assertIn("log_import_ordinal_state", source)
         self.assertNotIn("FH1PatchEmptyXexExportSlot", source)
         self.assertNotIn("FH1SetXexExportSlotValue", source)
         self.assertNotIn("FH1ApplyXamShimInstallPlan", source)
@@ -43,6 +43,24 @@ class PluginStartupSourceTests(unittest.TestCase):
         expected = sorted(xam["empty"] + xam["outside_table"])
         self.assertEqual(ordinals, expected)
         self.assertEqual(len(set(ordinals)), 32)
+
+
+    def test_kernel_unavailable_import_list_matches_9199_inventory(self):
+        source = (ROOT / "plugin" / "src" / "main.rs").read_text(
+            encoding="utf-8"
+        )
+        array_body = source.split("FH1_KERNEL_UNAVAILABLE_ORDINALS", 1)[1]
+        array_body = array_body.split("= [", 1)[1].split("];", 1)[0]
+        ordinals = [int(value) for value in re.findall(r"\d+", array_body)]
+        inventory = json.loads(
+            (ROOT / "data" / "9199_import_availability.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        kernel = inventory["inventories"]["xboxkrnl"]["unavailable_fh1_import_ordinals"]
+        expected = sorted(kernel["empty"] + kernel["outside_table"])
+        self.assertEqual(ordinals, expected)
+        self.assertEqual(len(set(ordinals)), 22)
 
     def test_plugin_logs_startup_summary_to_usb(self):
         source = (ROOT / "plugin" / "src" / "main.rs").read_text(
