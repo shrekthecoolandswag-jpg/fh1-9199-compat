@@ -83,9 +83,12 @@ requested USB-file logging implementation.
 The old probe must not be treated as an instruction to repeat the failed
 console attempts. Probe #141 caused a DashLaunch fatal/black-screen failure
 and probe #144 ended with the console powering off. No further console probe
-runs are planned. The USB file logger is implemented in source and is undergoing host-side
-cross-compilation. Its device path has not been validated on the user's
-console; no console test is requested or planned. A successful XEX build or parser
+runs are planned. The USB file logger is implemented and has passed pinned-toolchain cross-
+compilation. The generated diagnostic XEX's import audit confirmed kernel
+ordinals 0x00CF (NtClose), 0x00D2 (NtCreateFile), and 0x00FF (NtWriteFile).
+This verifies the logger's linked imports and build structure, not the
+Mass0-to-Usb drive mapping or runtime file writes. No console test is requested
+or planned. A successful XEX build or parser
 self-audit is host-side build evidence only, not retail-console compatibility
 evidence.
 
@@ -365,3 +368,20 @@ or planned. The logger's native USB mass-storage path is based on pinned SDK
 interfaces and independent Xbox 360 plugin precedent, but still needs a
 non-console way to confirm its device mapping. This cleanup does not resolve
 any missing API or loader blocker.
+
+
+## USB logger build verification
+
+- USB logger implementation: `probe/usb_log.c` and `probe/usb_log.h`.
+- Probe reporting no longer uses XAM notifications or DbgPrint.
+- Host-side source contract tests passed in static workflow
+  [47733537060](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47733537060).
+- Pinned Xenon Forge cross-build and XEX import audit passed in workflow
+  [47733433982](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47733433982).
+- The generated diagnostic XEX contains the expected kernel imports:
+  `NtClose` (0x00CF), `NtCreateFile` (0x00D2), and `NtWriteFile`
+  (0x00FF). The parser reported six total imports and validated the XEX
+  import-record structure.
+- No downloadable XEX artifact is published, and no console run is requested.
+  The USB device path's mapping to the user's `Usb:\\` alias and actual
+  runtime file output remain unverified.
