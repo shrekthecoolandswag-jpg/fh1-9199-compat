@@ -24,6 +24,7 @@ jobs:
           test -s docs/COMPATIBILITY_PLAN.md
           test -s tools/xex_import_audit.py
           test -s tools/generate_probe_imports.py
+          test -s data/fh1_import_manifest.json
           test -s tools/plan_compatibility.py
           test -s probe/fh1_import_candidates.h
           test -s tests/test_generate_probe_imports.py
@@ -34,7 +35,9 @@ jobs:
           test -s shims/fh1_xex_export_overlay.h
           test -s tests/test_xex_export_overlay.c
           test -s tests/test_fh1_shims.c
-          python3 -m py_compile tools/xex_metadata.py tools/xex_import_audit.py tests/test_xex_import_audit.py tests/test_generate_probe_imports.py
+          python3 -m py_compile tools/xex_metadata.py tools/xex_import_audit.py tools/generate_probe_imports.py tests/test_xex_import_audit.py tests/test_generate_probe_imports.py
+          python3 tools/generate_probe_imports.py data/fh1_import_manifest.json --output /tmp/fh1_import_candidates.h
+          cmp /tmp/fh1_import_candidates.h probe/fh1_import_candidates.h
           python3 -m unittest discover -s tests -v
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xam_shims.c tests/test_fh1_shims.c -o /tmp/fh1-shims-test
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xex_export_overlay.c tests/test_xex_export_overlay.c -o /tmp/fh1-export-overlay-test
