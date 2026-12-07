@@ -122,8 +122,9 @@ SHA-2 functions:
 The same public header defines a 100-byte SHA-256 state
 (`uint32_t count; uint32_t state[8]; uint8_t buffer[64]`) and a 200-byte
 SHA-384/SHA-512 state (`uint64_t count; uint64_t state[8]; uint8_t buffer[128]`).
-It also declares XeCryptSha384Final at ordinal 0x0318 (decimal 792), but that
-ordinal is not imported by the supplied FH1 modules.
+It also declares the xboxkrnl XeCryptSha384Final at ordinal 0x0318 (decimal
+792); FH1 does not import that kernel symbol. An XAM import at numeric ordinal
+792 is a separate library namespace and is unrelated.
 
 These signatures and layouts are useful implementation leads, not verified
 retail-9199 contracts. They come from a public 2025 header and must still be
