@@ -39,7 +39,7 @@ const XEX_EXPORT_MAGIC_2: u32 = 0x4800_0000;
 const XEX_EXPORT_HEADER_SIZE: u32 = 0x2C;
 const LDR_ENTRY_MIN_SIZE: u32 = 0x5C;
 
-const FH1_XAM_UNAVAILABLE_ORDINALS: [u16; 32] = [
+const FH1_XAM_PROVISIONAL_ORDINALS: [u16; 32] = [
     685, 792, 854, 1131, 1136, 1143, 1146, 1154,
     1155, 1156, 1157, 1166, 1168, 1175, 1189, 1670,
     2017, 2121, 2122, 2147, 2149, 2153, 2154, 2157,
@@ -330,7 +330,7 @@ fn inspect_module(module_name: &'static [u8], label: &[u8], log: Option<Handle>)
         log_value(handle, b"Export slot count=", slot_count);
         log_value(handle, b"Empty export slots=", empty_slots);
         let ordinals: &[u16] = if label == b"XAM" {
-            &FH1_XAM_UNAVAILABLE_ORDINALS
+            &FH1_XAM_PROVISIONAL_ORDINALS
         } else {
             &FH1_KERNEL_UNAVAILABLE_ORDINALS
         };
