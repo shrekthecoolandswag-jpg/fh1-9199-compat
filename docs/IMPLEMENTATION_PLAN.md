@@ -15,8 +15,8 @@ Current progress: the kernel 9199 export inventory and reconstructed XAM 2.0.919
 Preferred evidence order:
 
 1. Exact retail 9199 kernel/XAM binaries with provenance and hashes, if publicly available.
-2. A read-only runtime probe on the target console using documented resolver APIs.
-3. Cross-check against 9199-target plugin sources and exact 9199 symbol/export maps.
+2. Cross-check against 9199-target plugin sources and exact 9199 symbol/export maps.
+3. A safe target-side capture only if it can be obtained without repeating the failed probe runs. No further console probe run is currently planned.
 
 Do not infer missing exports from a 17559, 17489, 12611, or emulator table.
 
@@ -35,7 +35,7 @@ Classify as present, absent, unresolved, or not applicable. Do not mark an impor
 
 ## Phase 4 — loader architecture
 
-Determine the exact 9199 internal import-binding path and whether a compatibility export can be exposed before game import binding. Do not assume a detour on the public `XexGetProcedureAddress` export intercepts the loader. Preserve module identity and the real kernel version; do not globally spoof 17559. See [the compatibility architecture](COMPATIBILITY_ARCHITECTURE.md).
+Determine whether a resident DashLaunch plugin can prepare the already-loaded XAM export table during startup, before FH1 is launched. Public DashLaunch source shows its own startup code uses XAM before loading configured plugins, making this a plausible pre-title overlay path. Verify the installed DashLaunch build, live XAM table layout/protection, wrapper address encoding, and module residency. Do not assume a detour on the public `XexGetProcedureAddress` export intercepts the loader. A second detour on DashLaunch's private XexpLoadImage hook is not planned. Preserve module identity and the real kernel version; do not globally spoof 17559. See [the compatibility architecture](COMPATIBILITY_ARCHITECTURE.md).
 
 A post-load IAT patch is insufficient if the stock loader rejects the module before entry point execution.
 
@@ -63,7 +63,7 @@ These helpers have host tests and synthetic self-tests, but are not installed
 into XAM. Do not add `XamVoiceSubmitPacket`, `XamVoiceGetMicArrayStatus`, or
 other speculative APIs until their exact ABI and semantics are verified.
 Final shim selection depends on the exact FH1 import manifest, retail-9199
-export identity evidence, and a proven pre-import integration path.
+export identity evidence, and a proven pre-title startup-overlay path.
 
 Every integrated shim needs:
 - verified calling convention and signature;
