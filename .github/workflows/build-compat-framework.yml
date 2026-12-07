@@ -111,7 +111,7 @@ jobs:
           set -euo pipefail
           ./bin/buck2 build //shims:fh1_compat_framework //plugin:fh1_9199_plugin --show-output
           for source in fh1_compat_installer fh1_xam_shims fh1_xex_export_overlay fh1_kernel_sha2; do
-            object="$(find buck-out -type f -name "${source}.o" -print -quit)"
+            object="$(find buck-out -type f -name "${source}.c.o" -print -quit)"
             test -n "$object"
             echo "Cross-compiled C object: $object"
             file "$object"
