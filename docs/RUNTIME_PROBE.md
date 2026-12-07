@@ -51,8 +51,7 @@ GitHub Actions workflow: [Build retail 9199 export probe](../.github/workflows/b
 
 The workflow uses a pinned Xenon Forge Xbox 360 toolchain and emits
 `fh1_9199_export_probe.xex`. It then runs the import-audit tool against the
-generated probe XEX, checks IAT/thunk record consistency, and generates the
-48-byte XeBuild loader-patch fragment.
+generated probe XEX, checks IAT/thunk record consistency, 
 
 For an exact local FH1 import manifest, run `tools/xex_import_audit.py` on the
 three local modules, then run `tools/generate_probe_imports.py` on its JSON
@@ -70,13 +69,11 @@ needed for a custom probe build.
 - Probe XEX: 98,304 bytes; SHA-256 `c01319d9a0c1ae761447db4b8aadbd2aece1c6f295c2a6e6821d92521e41d69c`
 - Artifact ZIP SHA-256: `12fbe57772ee342a8a39f24610a3db09f3d26086b09a359bf43f2ab93540bcfe`
 
-The ZIP contains the probe XEX, the audit JSON for that diagnostic probe title, and the 48-byte loader patch records. The audit JSON is a build self-test; it is **not** FH1's import manifest. The committed probe header remains provisional until generated from the three local FH1 modules.
+The artifact contains the probe XEX and the audit JSON for that diagnostic probe title. The audit JSON is a build self-test; it is **not** FH1's import manifest. The committed probe header remains provisional until generated from the three local FH1 modules.
 
 ## Run and interpret
 
-Launch the generated XEX as a normal title on the retail 9199 console. It
-does not write NAND, patch kernel memory, modify game files, or change system
-modules.
+This document records the probe's original design, not an instruction to run it. Prior attempts did not produce a usable capture, and further console runs are not part of the current validation plan.
 
 Notifications use XAM ordinal 656 (`XNotifyQueueUI`). If that resolver lookup
 fails, the title exits with a debug message instead of presenting the report.
