@@ -1,7 +1,7 @@
-/* Generated from the exact FH1 import manifest.
+/* Generated from a local FH1 XEX import-audit report.
  * Source modules: default.xex, XMediaFacade_default.xex, SpeechFacade_default.xex
- * The ordinals are exact for those audited files; they are not an export-name
- * map for retail 9199. Keep the original game XEX files local.
+ * The ordinal list is exact for those audited files; it is not an
+ * export-name map for retail 9199. Keep the XEX files local.
  */
 #ifndef FH1_IMPORT_CANDIDATES_H
 #define FH1_IMPORT_CANDIDATES_H
