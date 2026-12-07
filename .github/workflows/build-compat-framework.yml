@@ -1,0 +1,95 @@
+name: Cross-compile FH1 compatibility framework
+
+on:
+  push:
+    branches:
+      - build/compat-framework-ci
+    paths:
+      - "shims/**"
+      - "tests/test_installer_fail_closed.c"
+      - ".github/workflows/build-compat-framework.yml"
+  workflow_dispatch:
+
+jobs:
+  cross-compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout FH1 compatibility project
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Xenon Forge toolchain template
+        uses: actions/checkout@v4
+        with:
+          repository: landaire/xenon-forge-template
+          ref: 35d597aab20725b907bcd06ea32359025ec84f87
+          path: xenon-forge-template
+
+      - name: Install host prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang cmake git curl python3 file
+
+      - name: Host-compile and run fail-closed installer test
+        run: |
+          set -euo pipefail
+          cc -std=c11 -Wall -Wextra -Werror -Ishims \
+            shims/fh1_compat_installer.c \
+            shims/fh1_xam_shims.c \
+            shims/fh1_xex_export_overlay.c \
+            tests/test_installer_fail_closed.c \
+            -o /tmp/fh1-installer-guard-test
+          /tmp/fh1-installer-guard-test
+          echo "Fail-closed installer guard passed."
+
+      - name: Prepare compatibility library
+        run: |
+          set -euo pipefail
+          mkdir -p xenon-forge-template/shims
+          cp shims/fh1_compat_installer.c shims/fh1_compat_installer.h \
+             shims/fh1_xam_shims.c shims/fh1_xam_shims.h \
+             shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h \
+             xenon-forge-template/shims/
+          cat > xenon-forge-template/shims/BUCK <<'EOF'
+          load("@xbox360//buck:xex.bzl", "xbox360_c_library")
+
+          xbox360_c_library(
+              name = "fh1_compat_framework",
+              visibility = ["PUBLIC"],
+              srcs = [
+                  "fh1_compat_installer.c",
+                  "fh1_xam_shims.c",
+                  "fh1_xex_export_overlay.c",
+              ],
+              private_headers = [
+                  "fh1_compat_installer.h",
+                  "fh1_xam_shims.h",
+                  "fh1_xex_export_overlay.h",
+              ],
+              compiler_flags = ["-Wall", "-Wextra", "-Werror"],
+          )
+          EOF
+
+      - name: Bootstrap pinned Buck2
+        working-directory: xenon-forge-template
+        run: ./bootstrap.sh
+
+      - name: Cross-compile PowerPC compatibility library
+        working-directory: xenon-forge-template
+        run: |
+          set -euo pipefail
+          ./bin/buck2 build //shims:fh1_compat_framework --show-output
+          mkdir -p ../out
+          library="$(find buck-out -type f -name '*.a' -print -quit)"
+          test -n "$library"
+          cp "$library" ../out/fh1_compat_framework.a
+          test -s ../out/fh1_compat_framework.a
+          file ../out/fh1_compat_framework.a
+          sha256sum ../out/fh1_compat_framework.a
+
+      - name: Upload cross-compiled library
+        uses: actions/upload-artifact@v4
+        with:
+          name: fh1-9199-compat-framework-pretest
+          path: out/fh1_compat_framework.a
+          if-no-files-found: error
