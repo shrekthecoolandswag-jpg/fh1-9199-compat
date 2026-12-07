@@ -258,6 +258,12 @@ fn inspect_module(module_name: &'static [u8], label: &[u8], log: Option<Handle>)
         Some(value) if value != 0 => value,
         _ => return EXPORT_BOUNDS_INVALID,
     };
+    let table_page_protection = unsafe {
+        MmQueryAddressProtect(table_address & !0xFFF)
+    }.bits();
+    let pointer_page_protection = unsafe {
+        MmQueryAddressProtect(table_field & !0xFFF)
+    }.bits();
     if table_address < image_base
         || table_address as u64 + XEX_EXPORT_HEADER_SIZE as u64 > image_end
     {
@@ -319,6 +325,8 @@ fn inspect_module(module_name: &'static [u8], label: &[u8], log: Option<Handle>)
 
     if let Some(handle) = log {
         log_value(handle, b"Image export table=", table_address);
+        log_value(handle, b"Export table page protection=", table_page_protection);
+        log_value(handle, b"Export pointer page protection=", pointer_page_protection);
         log_value(handle, b"Export base ordinal=", base_ordinal);
         log_value(handle, b"Export slot count=", slot_count);
         log_value(handle, b"Empty export slots=", empty_slots);
