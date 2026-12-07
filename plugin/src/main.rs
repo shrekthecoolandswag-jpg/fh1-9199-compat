@@ -303,20 +303,20 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
                 || ordinal32 >= base_ordinal + slot_count
             {
                 fh1_outside += 1;
-                b"outside".as_slice()
+                &b"outside"[..]
             } else {
                 let slot_offset = XEX_EXPORT_HEADER_SIZE
                     + (ordinal32 - base_ordinal) * 4;
                 match table_address.checked_add(slot_offset).and_then(read_be32) {
                     Some(0) => {
                         fh1_empty += 1;
-                        b"empty".as_slice()
+                        &b"empty"[..]
                     }
                     Some(_) => {
                         fh1_occupied += 1;
-                        b"occupied".as_slice()
+                        &b"occupied"[..]
                     }
-                    None => b"read-error".as_slice(),
+                    None => &b"read-error"[..],
                 }
             };
             log_xam_ordinal_state(handle, ordinal, state);
