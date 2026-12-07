@@ -13,5 +13,10 @@ int main(void) {
     status = FH1BuildXamShimInstallPlan(
         0, 0, 0, 0, 0, 0, 0, 0, 1, 0, &plan);
     assert(status == FH1_INSTALL_PROVISIONAL_MANIFEST);
+
+    /* Direct apply must fail closed even with a non-null empty plan. */
+    FH1_INSTALL_RESULT result = FH1ApplyXamShimInstallPlan(
+        0, 0, &plan, 0, 0);
+    assert(result.status == FH1_INSTALL_PROVISIONAL_MANIFEST);
     return 0;
 }
