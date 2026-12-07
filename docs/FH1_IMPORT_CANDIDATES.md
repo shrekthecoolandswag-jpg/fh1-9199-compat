@@ -122,9 +122,16 @@ SHA-2 functions:
 The same public header defines a 100-byte SHA-256 state
 (`uint32_t count; uint32_t state[8]; uint8_t buffer[64]`) and a 200-byte
 SHA-384/SHA-512 state (`uint64_t count; uint64_t state[8]; uint8_t buffer[128]`).
-It also declares the xboxkrnl XeCryptSha384Final at ordinal 0x0318 (decimal
-792); FH1 does not import that kernel symbol. An XAM import at numeric ordinal
-792 is a separate library namespace and is unrelated.
+It also declares the xboxkrnl `XeCryptSha384Final` candidate at ordinal
+`0x0318` (decimal 792). The committed FH1 import manifest does include kernel
+ordinal 792; an XAM import at numeric ordinal 792 is a separate library
+namespace and must not be conflated with it. A reported static disassembly of
+the 9199 kernel slot at RVA `0x000E6598` returns constant `0x80132B7C`, not a
+SHA-384 digest. FH1's callsite analysis associates the imported ordinal with
+the SHA-384-final branch of its hash dispatch. This is therefore a suspect
+present-but-incompatible kernel export, not an absent import. The disassembly
+and name/ABI association still need independent reproduction before selecting
+an occupied-slot replacement.
 
 These signatures and layouts are useful implementation leads, not verified
 retail-9199 contracts. They come from a public 2025 header and must still be
