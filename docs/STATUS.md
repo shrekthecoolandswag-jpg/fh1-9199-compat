@@ -73,6 +73,16 @@ The 22 unavailable kernel ordinals comprise six empty slots
 (799, 800, 801, 802, 803, 804, 818, 820, 821, 844, 845, 848, 849, 851,
 853, 855).
 
+A separate populated-slot concern exists at kernel ordinal 792 (`0x0318`).
+The supplied FH1 manifest includes this kernel ordinal. A reported static
+disassembly of the 9199 image at RVA `0x000E6598` says the slot returns the
+constant `0x80132B7C`, while FH1's callsite analysis associates the import with
+the SHA-384-final branch of its hash dispatch. This is a **suspect
+present-but-incompatible export**, not one of the 22 absent slots. The
+name-to-ordinal identity and ABI still require independent confirmation; if
+confirmed, it may need an occupied-slot replacement rather than an empty-slot
+fill.
+
 ## Preferred integration research: pre-title kernel/XAM export-table overlay
 
 Pinned public DashLaunch source indicates its startup code calls XAM APIs
