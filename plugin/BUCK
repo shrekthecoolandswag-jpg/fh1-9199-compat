@@ -1,6 +1,6 @@
 load("@xbox360//buck:xex.bzl", "xbox360_title")
 
-# Inert system-module scaffold. It intentionally performs no patches.
+# Read-only system-module diagnostic; it inspects XAM metadata but does not patch.
 xbox360_title(
     name = "fh1_9199_plugin",
     srcs = glob(["src/**/*.rs"]),
