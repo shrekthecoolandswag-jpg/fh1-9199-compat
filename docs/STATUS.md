@@ -4,14 +4,14 @@ Last updated: 2026-12-07
 
 ## Overall state
 
-<badge color="warning">Research and diagnostics only — no installable patch</badge>
+**Research and diagnostics only — no installable patch.**
 
 The project has completed a substantial offline import audit and now has
 read-only USB-logging diagnostics. It does **not** yet contain a verified,
 installable FH1 compatibility patch. No console test is requested or planned.
 
 The existing DashLaunch adapter plugin at
-Usb:\\Apps\\xadapter\\xa.xex and launch.ini remain untouched. The installer
+Usb:\Apps\xadapter\xa.xex and launch.ini remain untouched. The installer
 activation gate remains disabled, and the per-ordinal XAM identity allowlist
 remains empty.
 
@@ -88,7 +88,7 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 
 - Uses the exact 421-ordinal manifest.
 - Uses NtCreateFile, NtWriteFile, and NtClose to write to the native first
-  USB mass-storage path \\Device\\Mass0\\fh1_9199_probe.log.
+  USB mass-storage path \Device\Mass0\fh1_9199_probe.log.
 - Opens in append mode so it can follow the startup plugin's log.
 - The exact mapping from Mass0 to the user's Usb: alias has not been validated.
 - The diagnostic XEX is built and parsed in CI only; it is not published as a
