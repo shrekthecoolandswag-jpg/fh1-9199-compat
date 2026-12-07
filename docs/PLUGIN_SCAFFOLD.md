@@ -12,12 +12,10 @@ On process attach, the module:
    image base, image size, and XEX header pointer;
 3. validates each live export-table address, signature, and bounds;
 4. reads each table's base ordinal, slot count, and empty-slot count;
-5. queries the page-protection flags for each export table and its XEX
-   security-info pointer field using the candidate MmQueryAddressProtect import (ordinal 0xC4 in a public XDK header; its 9199 identity is not independently verified);
-6. checks all 22 kernel candidates and 32 XAM candidates flagged by the offline
+5. checks all 22 kernel candidates and 32 XAM candidates flagged by the offline
    inventories against the live slot tables; the XAM comparison is provisional;
-7. writes both table summaries, protection flags, and all 54 per-ordinal
-   states to the USB log path through the native first mass-storage device path, then closes the file.
+6. writes both table summaries and all 54 per-ordinal states to the USB log
+   path through the native first mass-storage device path, then closes the file.
 
 The startup plugin truncates the log at boot using the pinned SDK's kernel
 file imports. The current source does not query page-protection flags or call
