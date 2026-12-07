@@ -42,7 +42,19 @@
           855
         ]
       },
-      "inventory_status": "offline_source_hash_recorded"
+      "inventory_status": "offline_source_hash_recorded",
+      "suspect_present_imports": [
+        {
+          "ordinal": 792,
+          "ordinal_hex": "0x0318",
+          "candidate_name": "XeCryptSha384Final",
+          "slot_status": "populated",
+          "reported_9199_behavior": "Static disassembly report says the slot at RVA 0x000E6598 returns constant 0x80132B7C rather than performing SHA-384 finalization.",
+          "fh1_use": "The supplied FH1 import manifest includes kernel ordinal 792; callsite analysis reports use in the SHA-384 final arm of the hash dispatch.",
+          "evidence_status": "reported_static_analysis_not_independently_reproduced",
+          "required_action": "Verify the exact export identity and ABI, then determine whether an occupied-slot replacement is required."
+        }
+      ]
     },
     "xam": {
       "source_sha256": "e494d428d2e4246a2cf4790b3ff5a331685dffec5dfa30465fb5a5e062fa904f",
