@@ -28,8 +28,10 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 
 - `docs/LOADER_PATCH.md`: historical research notes on public loader-check locations; executable fixed-address patch source and generator have been removed.
 - `tools/`: local-only XEX metadata and import analysis tools.
+- `data/fh1_import_manifest.json`: exact ordinal union from the three supplied FH1 modules (no game code).
+- `data/9199_import_availability.json`: ordinal-only comparison against reconstructed 9199 kernel/XAM export slots.
 - `probe/`: standalone read-only export-presence diagnostic with USB file logging.
-- `plugin/`: read-only DashLaunch startup diagnostic that inspects the live XAM export table; it does not patch.
+- `plugin/`: read-only DashLaunch startup diagnostic that inspects live kernel/XAM export tables and all 54 unavailable FH1 import ordinals; it does not patch.
 - `docs/`: evidence ledger, compatibility architecture, bounded export-overlay notes, candidate XAM shim behavior, FH1 import candidates, import-audit method, runtime-probe notes, implementation plan, and test matrix.
 - `.github/workflows/`: independent CI and probe-build workflows.
 
