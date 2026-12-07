@@ -56,12 +56,15 @@ candidate labels, not a retail-9199 export map.
 `e494d428d2e4246a2cf4790b3ff5a331685dffec5dfa30465fb5a5e062fa904f` has no
 committed derivation tying it to the supplied base XAM XEX (SHA-256
 `b735585475af402b96f3617322d64444ddecd841352cbaafa32da647c40871f4`). The
-supplied XEX declares normal encryption and LZX compression, but the tested
-first-block decryption did not match its header SHA-1. Xenia's reference framing
+supplied XEX declares normal encryption and LZX compression, but the retail-key first-block decryption tested so far did not match its
+header SHA-1. The archived decoder also tries the devkit XEX2 key, but that
+fallback has not been checked against this file. Xenia's reference framing
 confirms that the digest covers the entire decrypted block, including its
-24-byte descriptor. Therefore the 32 XAM ordinals below are provisional
-comparison results, not confirmed missing exports. Do not use them to approve
-shims or enable the installer until the source image and decode are reproduced.
+24-byte descriptor. The archived LZX path was tested only with a synthetic
+stream. Therefore the 32 XAM ordinals below are provisional comparison
+results, not confirmed missing exports. Do not use them to approve shims or
+enable the installer until the source image, key selection, and real-file
+decode are reproduced.
 
 The 32 candidate XAM ordinals flagged by the provisional comparison are:
 685, 792, 854, 1131, 1136, 1143, 1146, 1154, 1155, 1156, 1157, 1166,
