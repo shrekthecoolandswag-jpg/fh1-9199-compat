@@ -220,3 +220,18 @@ maps all 32 empty FH1 XAM import ordinals against the public Xenia XAM table.
 It separates NUI UI/camera/identity, voice/microphone, XLFS, profile, input,
 and dashboard families. These names are public-map candidates only, not
 retail-9199 identity proof. No shim approvals were added.
+
+
+## Pre-import hook research update
+
+[`PREIMPORT_LOADER_HOOK_RESEARCH.md`](PREIMPORT_LOADER_HOOK_RESEARCH.md)
+records a concrete DashLaunch 9199-era loader-hook precedent: DashLaunch hooks
+internal `XexpLoadImage` during startup and loads configured plugins after
+installing that hook. Public XPatch360 documentation separately confirms
+`XexStartExecutable` runs after title imports have already been loaded, so it
+cannot repair a missing initial import.
+
+The internal `XexpLoadImage` path is now the leading research candidate, not
+an approved hook. Safe chaining with DashLaunch's existing hook, exact 9199
+pre-resolution timing, and export-table stability remain unproven. No hook
+code or patch bytes were added; installer remains disabled.
