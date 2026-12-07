@@ -23,22 +23,14 @@ SUMMARY_RE = re.compile(
 MISSING_RE = re.compile(r"^(KRNL(?: support)?|XAM(?: support)?) miss:\s*(.*)$")
 PROTECT_RE = re.compile(r"^XAM prot=(0x[0-9A-Fa-f]+)(?:/(0x[0-9A-Fa-f]+))?$")
 
-SUPPORTED_XAM_SHIMS = {
-    0x0885: "XamNuiGetDeviceStatus",
-    0x0686: "XamXStudioRequest",
-    0x0497: "XamVoiceIsActiveProcess",
-    0x030C: "XamVoiceCreate",
-    0x030D: "XamVoiceHeadsetPresent",
-    0x030F: "XamVoiceClose",
-}
+# No 9199 shim has a verified historical identity, signature, and behavior.
+# Keep these registries empty until each candidate is independently proven.
+SUPPORTED_XAM_SHIMS: dict[int, str] = {}
 WRITABLE_PAGE_PROTECTIONS = {0x04, 0x08, 0x40, 0x80}
 
-XMSG_WRAPPERS = {
-    0x01F4: "XMsgInProcessCall",
-    0x01F6: "XMsgSystemProcessCall",
-    0x01F7: "XMsgStartIORequest",
-    0x01FC: "XMsgStartIORequestEx",
-}
+# Forwarding wrappers are disabled until 9199 export identities and ABI
+# contracts are verified from the target kernel/XAM build.
+XMSG_WRAPPERS: dict[int, str] = {}
 
 
 def parse_probe_output(text: str) -> dict[str, Any]:
@@ -108,7 +100,7 @@ def classify_ordinal(
         return "present_wrap", XMSG_WRAPPERS[ordinal]
     if family == "xam" and ordinal in SUPPORTED_XAM_SHIMS:
         return "present", SUPPORTED_XAM_SHIMS[ordinal]
-    return "present", None
+    return "slot_present_identity_unverified", None
 
 
 def build_plan(report: dict[str, Any], probe_text: str) -> dict[str, Any]:
@@ -159,7 +151,7 @@ def build_plan(report: dict[str, Any], probe_text: str) -> dict[str, Any]:
                     "action": "replace_export_with_forwarding_wrapper",
                     "shim": name,
                 })
-            elif status in ("empty_slot", "out_of_range", "resolver_mismatch", "unknown"):
+            elif status in ("empty_slot", "out_of_range", "resolver_mismatch", "unknown", "slot_present_identity_unverified"):
                 uncovered.append(item)
 
     kernel_support = probe["summaries"].get("KRNL support", {})
@@ -204,8 +196,8 @@ def build_plan(report: dict[str, Any], probe_text: str) -> dict[str, Any]:
         )
     elif not memory_protection_ready or not overlapped_ready:
         recommendation = (
-            "Import slots appear covered, but the export-table installer prerequisites "
-            "are incomplete on this console."
+            "No compatibility installer can be enabled: slot presence does not verify "
+            "historical export identity, function signature, or behavior."
         )
     else:
         recommendation = (
@@ -218,7 +210,7 @@ def build_plan(report: dict[str, Any], probe_text: str) -> dict[str, Any]:
         "source_modules": modules,
         "exact_manifest": probe["exact_manifest"],
         "probe_complete": probe["complete"],
-        "all_import_slots_present_or_shimmable": covered,
+        "all_imports_resolved_and_verified": covered,
         "installer_prerequisites_ready": memory_protection_ready and overlapped_ready,
         "ready_for_enabled_installer_build": ready,
         "shim_actions": shim_actions,
