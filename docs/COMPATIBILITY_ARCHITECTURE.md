@@ -50,8 +50,8 @@ The current research paths are:
 3. Six missing kernel imports are empty slots within the 9199 kernel table
    and could potentially be supplied by a verified kernel export overlay.
    Sixteen more kernel imports are outside the table range; the current slot
-   writer cannot service them. A table-extension or importing-XEX ordinal
-   remap design is required and has not been validated.
+   writer cannot service them. A table-extension, importing-XEX ordinal remap, or verified loader-resolver
+   integration is required; none has been validated.
 4. Use a loader callback only if startup overlays prove unavailable. Do not
    add a second detour to DashLaunch's private XexpLoadImage hook.
 5. Implement a shim only after the exact signature, calling convention,
@@ -63,8 +63,7 @@ from reaching its entry point.
 The repository now has XEX2 export-table inspection helpers and a bounded slot
 writer. Given a loaded XEX header base, they locate the export-table pointer in
 security info, validate the table signature and ordinal bounds, and can fill an
-existing zero slot with a relative target offset. They do not install
- themselves: the caller must locate the XEX header base, provide a writable
+existing zero slot with a relative target offset. They do not install themselves: the caller must locate the XEX header base, provide a writable
 table, handle memory protection, ensure wrapper code remains resident, and run
 before the importing title is loaded. A read-only DashLaunch startup plugin
 now inspects both live kernel/XAM tables and reports all 54 unavailable FH1
