@@ -104,3 +104,24 @@ probe workflow. They are not yet wired into XAM's export table or the XEX loader
 
 These observations are from public emulator/recompilation implementations. They guide
 shim design but do not prove that the same shim will work on the original console.
+
+
+## Cross-check against the reconstructed 9199 XAM inventory
+
+The reconstructed 2.0.9199.0 XAM export table has empty slots at the following
+candidate ordinals:
+
+| Public-source API candidate | Candidate ordinal | 9199 slot | Evidence still missing |
+|---|---:|---|---|
+| `XamXStudioRequest` | `0x0686` | Empty | Exact retail export identity and ABI confirmation |
+| `XamVoiceIsActiveProcess` | `0x0497` | Empty | Exact retail export identity and ABI confirmation |
+| `XamNuiGetDeviceStatus` | `0x0885` | Empty | Exact retail export identity, structure layout, and return contract |
+
+These are useful high-priority candidates because public FH1 source describes
+the corresponding speech/NUI paths and the reconstructed 9199 inventory has
+no populated slot at those ordinal values. The API names are still translated
+from public Xenia/FH1 research, not from symbols in the retail XAM binary.
+Therefore this correlation is not sufficient to install a shim. In particular,
+the NUI return-register behavior remains unresolved across the reference
+implementations. Keep the planner registries empty and the installer disabled
+until the retail identity, ABI, and required behavior are independently proven.
