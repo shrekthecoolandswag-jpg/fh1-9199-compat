@@ -1,4 +1,4 @@
-/* Generated from a local FH1 XEX import-audit report.
+/* Generated from an exact FH1 import-audit report or manifest.
  * Source modules: default.xex, XMediaFacade_default.xex, SpeechFacade_default.xex
  * The ordinal list is exact for those audited files; it is not an
  * export-name map for retail 9199. Keep the XEX files local.
