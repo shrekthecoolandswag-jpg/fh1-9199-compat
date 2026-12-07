@@ -378,10 +378,12 @@ any missing API or loader blocker.
   [47733537060](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47733537060).
 - Pinned Xenon Forge cross-build and XEX import audit passed in workflow
   [47733433982](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47733433982).
-- The generated diagnostic XEX contains the expected kernel imports:
-  `NtClose` (0x00CF), `NtCreateFile` (0x00D2), and `NtWriteFile`
-  (0x00FF). The parser reported six total imports and validated the XEX
-  import-record structure.
+- The generated diagnostic XEX was identified as an Xbox 360 executable
+  (FX-14641) with SHA-256
+  `c66b037b4bd95c76dd139098e123a77b64b43ceda9b7d256f95d3ff68b114c6f`.
+  It contains the expected kernel imports: `NtClose` (0x00CF),
+  `NtCreateFile` (0x00D2), and `NtWriteFile` (0x00FF). The parser reported
+  six total imports and validated the XEX import-record structure.
 - No downloadable XEX artifact is published, and no console run is requested.
   The USB device path's mapping to the user's `Usb:\\` alias and actual
   runtime file output remain unverified.
