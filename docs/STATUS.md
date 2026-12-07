@@ -113,7 +113,7 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 ## CI evidence
 
 - Exact-manifest standalone probe build and import audit passed in
-  [workflow 47736741917](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47736741917).
+  [workflow 47737859478](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737859478).
   Probe XEX SHA-256:
   `b20809fd02a995217010c023e8848fc562e898d5f49eab260ed76f6b85c8f929`.
   The build parser validated six imports and confirmed the NtClose,
@@ -124,7 +124,7 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
   unavailable FH1 import ordinals. Plugin XEX SHA-256:
   `f53b485089d1d0d9bcd1d0aa6602a4a87863adb9479b2efaaf020a2d0ad1525c`.
 - Host-side source-contract and manifest tests passed in
-  [workflow 47737691762](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737691762).
+  [workflow 47737910288](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737910288).
 - These workflows keep diagnostic binaries inside CI; no downloadable XEX
   artifacts are published.
 
