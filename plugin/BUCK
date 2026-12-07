@@ -1,0 +1,15 @@
+load("@xbox360//buck:xex.bzl", "xbox360_title")
+
+# Inert system-module scaffold. It intentionally performs no patches.
+xbox360_title(
+    name = "fh1_9199_plugin",
+    srcs = glob(["src/**/*.rs"]),
+    crate_root = "src/main.rs",
+    edition = "2024",
+    manifest = "xex.toml",
+    rust_project = "Cargo.toml",
+    std = "system",
+    rewrite = True,
+    deps = ["//third-party/rust:xbox360"],
+    visibility = ["PUBLIC"],
+)
