@@ -83,8 +83,9 @@ requested USB-file logging implementation.
 The old probe must not be treated as an instruction to repeat the failed
 console attempts. Probe #141 caused a DashLaunch fatal/black-screen failure
 and probe #144 ended with the console powering off. No further console probe
-runs are planned. The requested USB file path Usb:\\fh1_9199_probe.log has
-not yet been implemented or validated. A successful XEX build or parser
+runs are planned. The USB file logger is implemented in source and is undergoing host-side
+cross-compilation. Its device path has not been validated on the user's
+console; no console test is requested or planned. A successful XEX build or parser
 self-audit is host-side build evidence only, not retail-console compatibility
 evidence.
 
@@ -358,8 +359,9 @@ XeBuild addresses are retained only as historical research notes in
 `docs/LOADER_PATCH.md`. The static CI workflow no longer treats those
 unverified records as required project artifacts.
 
-The legacy notification-based probe is not the requested USB logger and is
-not published as a downloadable artifact. No console run is requested or
-planned. This cleanup reduces the chance that an old, unverified fragment or
-probe binary is mistaken for the compatibility patch; it does not resolve any
-missing API or loader blocker.
+The notification-based probe has been replaced in source by a USB file logger
+and is not published as a downloadable artifact. No console run is requested
+or planned. The logger's native USB mass-storage path is based on pinned SDK
+interfaces and independent Xbox 360 plugin precedent, but still needs a
+non-console way to confirm its device mapping. This cleanup does not resolve
+any missing API or loader blocker.
