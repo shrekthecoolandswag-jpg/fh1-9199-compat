@@ -230,3 +230,48 @@ source revision. Also still required from the exact retail 9199 kernel:
 
 No addresses or hook instructions are inferred from this source review. No
 second detour is proposed, and the installer remains disabled.
+
+
+## Emulator comparison: import binding occurs in the image-load continuation
+
+A separate read of Xenia's current `src/xenia/cpu/xex_module.cc` provides a
+useful comparison point, but **not a retail-9199 implementation**.
+
+In Xenia:
+- `XexModule::Load` reads the XEX header/security data and image, then returns
+  with a comment that the caller must invoke `LoadContinue`.
+- `XexModule::LoadContinue` parses the PE headers and then walks the XEX
+  import-library records.
+- For each import record, `SetupLibraryImports` looks up the export by
+  ordinal and rewrites the variable slot or function thunk. The source also
+  preserves import-library ID/version/minimum-version metadata in its
+  `ImportLibrary` structure.
+
+This establishes the ordering in Xenia's emulator: the image has been loaded
+into memory before import records are resolved, and import binding is part of
+the continuation before the module is considered ready for normal use.
+It does **not** establish the retail kernel's order, nor does it show that
+retail 9199 exposes an equivalent gap where a resident plugin can safely
+rewrite XAM exports.
+
+Source reviewed:
+https://github.com/xenia-project/xenia/blob/master/src/xenia/cpu/xex_module.cc
+
+### Why this does not close the hook question
+
+DashLaunch's `XexpLoadImageHook` calls its saved original loader after its
+own pre-load work. The Xenia sequence suggests that import resolution is
+within the original image-load operation, but Xenia is a reimplementation
+with its own split `Load` / `LoadContinue` design. We cannot transplant
+that internal ordering onto the retail kernel.
+
+The decisive missing evidence remains a retail-9199 disassembly/call graph
+that locates:
+1. image mapping/decryption completion;
+2. export-library lookup and ordinal binding;
+3. the first point at which the loader can safely call a pre-binding
+   extension without recursion or racing other loads.
+
+Until that sequence is recovered, the callback position is a design
+requirement, not a proven address or install point. No code or patch records
+were generated from the emulator comparison.
