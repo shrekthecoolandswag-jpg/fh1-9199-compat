@@ -60,16 +60,20 @@ The current research paths are:
 A post-load IAT patch cannot solve an import failure that prevents the title
 from reaching its entry point.
 
-The repository now has XEX2 export-table inspection helpers and a bounded slot
-writer. Given a loaded XEX header base, they locate the export-table pointer in
-security info, validate the table signature and ordinal bounds, and can fill an
-existing zero slot with a relative target offset. They do not install themselves: the caller must locate the XEX header base, provide a writable
+The repository now has XEX2 export-table inspection helpers, a bounded slot
+writer, a host-tested extended-table builder, and a guarded XEX export-pointer
+redirect helper. Given a loaded XEX header base, they locate the export-table
+pointer in security info, validate the table signature and ordinal bounds, can
+fill an existing zero slot, and can copy/extend a table into caller-owned
+resident storage. They do not install themselves: the caller must locate the XEX header base, provide a writable
 table, handle memory protection, ensure wrapper code remains resident, and run
 before the importing title is loaded. A read-only DashLaunch startup plugin
 now inspects both live kernel/XAM tables and reports all 54 unavailable FH1
 import ordinals. The pre-title overlay remains unimplemented; live table
-permissions, wrapper residency, and a resolution for the 16 out-of-range
-kernel ordinals remain open. The helpers cannot extend the table. See
+permissions, wrapper residency, retail acceptance of an external table pointer,
+and a resolution for the 16 out-of-range kernel ordinals remain open. The new
+copy-and-redirect helper is only a host-tested prototype; it is not called by
+the startup plugin or installer. The helpers cannot extend the table. See
 [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
 
 ## Layer 3: title behaviour
