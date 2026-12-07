@@ -163,3 +163,70 @@ configuration change.
 
 No hook code, patch bytes, installer activation, or per-ordinal approvals
 result from this analysis.
+
+
+## Source-level refinement: where DashLaunch's callback actually runs
+
+The pinned public DashLaunch source reviewed for this pass is commit
+`f57eca9ba6dbba15dbdb226059fa94ad0dfaee98`.
+
+Its control flow is more specific than the broad "pre-load hook" description:
+
+1. `launchStartup` calls `XexHook()` during DashLaunch DLL process attach.
+2. `XexHook()` finds the internal `XexpLoadImage` target by following the
+   kernel's `XexLoadImage` import (ordinal 409), then installs the entry
+   detour.
+3. During the first dashboard image load, `XexpLoadImageHook` detects the
+   dashboard and calls `firstRunTasks` **before** calling its saved original
+   `XexpLoadImage`.
+4. `firstRunTasks` parses the launch configuration and calls
+   `loadPlugins()`; each configured plugin is loaded with `XexLoadImage`.
+   Thus the DashLaunch hook is active before the configured plugin images are
+   loaded.
+5. For a later non-dashboard image, the reviewed wrapper does not call
+   `firstRunTasks`; it proceeds directly to its saved original loader call.
+   The public wrapper has no general registered callback list for plugins.
+
+This confirms the ordering of DashLaunch's own startup work and plugin loading.
+It does **not** show that a third-party plugin can insert a callback before
+the original loader's import binding. The pre-original code path is private
+DashLaunch logic, and the original loader's internal sequence remains opaque
+in this source.
+
+### Revised integration conclusion
+
+A normal resident DashLaunch plugin is loaded early enough to observe that
+DashLaunch already owns the `XexpLoadImage` entry, but not early enough to
+claim ownership of that hook or its private trampoline. The source offers no
+documented extension point for a plugin callback. Therefore the preferred
+architecture is now explicitly **a DashLaunch-cooperative callback or patch
+to the existing DashLaunch hook**, not a second plugin detour.
+
+The callback contract would need to specify:
+- invocation before the original loader begins binding imports;
+- the image identity/path and load context supplied to the callback;
+- safe behavior for nested/reentrant image loads (DashLaunch itself loads
+  plugins from inside its loader hook);
+- callback lifetime and error handling;
+- preservation of DashLaunch's existing saved-original call and post-load
+  behavior.
+
+The reentrancy point is important: plugin loading occurs inside the first
+dashboard load's hook. A callback design must not recursively try to install
+the FH1 overlay while unrelated startup plugins are still loading.
+
+### Remaining target-build proof
+
+The DashLaunch source is pinned and its 9199 support is documented, but the
+user's installed DashLaunch binary has not been matched byte-for-byte to this
+source revision. Also still required from the exact retail 9199 kernel:
+- disassembly/call graph from the public `XexLoadImage` entry to the
+  `XexpLoadImage` hook target;
+- confirmation whether initial title executable loading follows that same
+  target, rather than a separate executable-start path;
+- confirmation whether the facade `XexLoadImage` calls reach that target;
+- the exact import-binding point inside the original loader, relative to any
+  safe callback position.
+
+No addresses or hook instructions are inferred from this source review. No
+second detour is proposed, and the installer remains disabled.
