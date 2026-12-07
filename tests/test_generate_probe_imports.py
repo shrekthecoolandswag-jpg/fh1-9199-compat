@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -54,6 +55,21 @@ class ProbeImportGeneratorTests(unittest.TestCase):
         self.assertIn("#define FH1_XAM_CANDIDATES_COUNT 2", header)
         self.assertIn("0x0100", header)
         self.assertIn("0x0069, 0x0070", header)
+
+
+    def test_committed_manifest_produces_all_exact_import_ordinals(self):
+        manifest_path = Path(__file__).resolve().parents[1] / "data" / "fh1_import_manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        kernel, xam, modules = collect_imports(manifest)
+        self.assertEqual(len(modules), 3)
+        self.assertEqual(len(kernel), 239)
+        self.assertEqual(len(xam), 182)
+        self.assertEqual(kernel, sorted(set(kernel)))
+        self.assertEqual(xam, sorted(set(xam)))
+        header = render_header(kernel, xam, modules)
+        self.assertIn("#define FH1_IMPORT_MANIFEST_EXACT 1", header)
+        self.assertIn("#define FH1_KERNEL_CANDIDATES_COUNT 239", header)
+        self.assertIn("#define FH1_XAM_CANDIDATES_COUNT 182", header)
 
     def test_rejects_unknown_library_instead_of_dropping_imports(self):
         report = {
