@@ -275,3 +275,32 @@ that locates:
 Until that sequence is recovered, the callback position is a design
 requirement, not a proven address or install point. No code or patch records
 were generated from the emulator comparison.
+
+
+## Independent FH1 facade-load confirmation
+
+The FH1 ReImagined source provides stronger evidence for the two facade
+modules' public load API than the XEX manifest alone:
+
+- `forza-recomp/src/kernel/module_resident.cpp` explicitly states that FH1
+  loads `XMediaFacade_default.xex` and `SpeechFacade_default.xex` with
+  `XexLoadImage`, and unloads/reloads them around online races.
+- Its `XexUnloadImage` replacement identifies facade modules by name and
+  keeps them resident on the last unload. This is a reimplementation-side
+  workaround for its own module lifecycle, not evidence about the retail
+  kernel's loader internals.
+- The project's `docs/PROJECT.md` records the facade load addresses as
+  `0x88000000` and `0x89000000`, respectively. Those are image load
+  addresses in the documented game configuration, not loader function
+  addresses and not proof of import-binding order.
+
+This independently corroborates that both facades use the public
+`XexLoadImage` API at runtime. It still does not prove that the retail
+implementation of that API routes through the same internal `XexpLoadImage`
+entry detoured by DashLaunch, nor where import binding occurs relative to that
+entry. The main executable's initial title-launch path remains a separate
+unresolved question.
+
+Source reviewed:
+https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/e4623edbcbe3a245c1305a1afc55373295368aad/forza-recomp/src/kernel/module_resident.cpp
+https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/e4623edbcbe3a245c1305a1afc55373295368aad/docs/PROJECT.md
