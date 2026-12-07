@@ -33,7 +33,9 @@ void FH1Shim_XeCryptSha256Final(FH1_SHA256_STATE *state,
 void FH1Shim_XeCryptSha384Init(FH1_SHA512_STATE *state);
 void FH1Shim_XeCryptSha384Update(FH1_SHA512_STATE *state,
                                 const void *input, uint32_t input_size);
-/* Test/reference helper only; FH1's supplied imports do not include this. */
+/* Candidate helper for imported kernel ordinal 0x0318. The 9199 slot's
+ * reported implementation is suspect; identity, ABI, and runtime need remain
+ * unverified. This helper is not wired into the installer. */
 void FH1Shim_XeCryptSha384Final(FH1_SHA512_STATE *state,
                                void *output, uint32_t output_size);
 
