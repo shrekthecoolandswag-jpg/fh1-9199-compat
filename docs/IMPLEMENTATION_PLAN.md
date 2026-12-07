@@ -10,7 +10,7 @@
 
 ## Phase 2 — establish exact 9199 exports
 
-Current progress: the kernel 9199 export inventory and reconstructed XAM 2.0.9199.0 export inventory have been analyzed offline. The standalone probe also builds in CI and has been run on the console, but earlier probe attempts ended in console failures and did not produce an accepted complete inventory. Offline slot presence is not runtime resolver proof or API identity proof.
+Current progress: the kernel 9199 export inventory has been analyzed against a source binary hash. The XAM 2.0.9199.0 inventory is provisional: its recorded source hash has no committed derivation tying it to the supplied base XAM XEX, and the tested first-block LZX decryption did not match the header digest. The standalone probe builds in CI and has been run on the console, but earlier attempts ended in console failures and did not produce an accepted complete runtime inventory. No further console probe run is planned. Offline slot presence is not runtime resolver proof or API identity proof.
 
 Preferred evidence order:
 
