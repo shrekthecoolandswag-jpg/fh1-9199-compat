@@ -28,6 +28,62 @@ static void write_be32(uint8_t *p, uint32_t value) {
 #endif
 }
 
+FH1_EXPORT_PATCH_RESULT FH1GetLoadedModuleImageInfo(
+    const void *loader_entry, size_t loader_entry_size,
+    uint32_t *xex_header_address, uint32_t *image_base,
+    uint32_t *image_size) {
+    const uint8_t *entry = (const uint8_t *)loader_entry;
+    uint32_t header_address, base, size;
+    uint64_t image_end;
+
+    if (!entry || loader_entry_size < FH1_LDR_ENTRY_MIN_SIZE ||
+        !xex_header_address || !image_base || !image_size) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
+    }
+
+    /* LDR_DATA_TABLE_ENTRY is a big-endian 32-bit kernel structure. */
+    base = read_be32(entry + 0x1Cu);
+    size = read_be32(entry + 0x20u);
+    header_address = read_be32(entry + 0x58u);
+    image_end = (uint64_t)base + (uint64_t)size;
+
+    if (!header_address || (header_address & 3u) || !base || !size ||
+        image_end > 0x100000000ull) {
+        return FH1_EXPORT_PATCH_INVALID_TABLE;
+    }
+
+    *xex_header_address = header_address;
+    *image_base = base;
+    *image_size = size;
+    return FH1_EXPORT_PATCH_OK;
+}
+
+FH1_EXPORT_PATCH_RESULT FH1GetModuleExportTableBounds(
+    const void *xex_header, uint32_t image_base, uint32_t image_size,
+    uint32_t *table_virtual_address, uint32_t *available_size) {
+    uint32_t table_va = 0;
+    uint64_t image_end;
+    FH1_EXPORT_PATCH_RESULT result;
+
+    if (!xex_header || !image_base || !image_size ||
+        !table_virtual_address || !available_size) {
+        return FH1_EXPORT_PATCH_INVALID_ARGUMENT;
+    }
+
+    result = FH1GetXexExportTableAddress(xex_header, &table_va);
+    if (result != FH1_EXPORT_PATCH_OK) return result;
+
+    image_end = (uint64_t)image_base + (uint64_t)image_size;
+    if (image_end > 0x100000000ull || table_va < image_base ||
+        (uint64_t)table_va + XEX_EXPORT_HEADER_SIZE > image_end) {
+        return FH1_EXPORT_PATCH_INVALID_TABLE;
+    }
+
+    *table_virtual_address = table_va;
+    *available_size = (uint32_t)(image_end - table_va);
+    return FH1_EXPORT_PATCH_OK;
+}
+
 FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableAddress(
     const void *xex_header, uint32_t *table_virtual_address) {
     const uint8_t *header = (const uint8_t *)xex_header;
