@@ -1,0 +1,6606 @@
+{
+ "format": "fh1-9199-import-manifest-v1",
+ "generated_by": "tools/xex_decode.py + tools/build_compat_matrix.py",
+ "note": "Exact import ordinals decoded from the user's three FH1 XEX files. Contains no game code. Names are labels from the latest-kernel Xenia tables, not a 9199 inventory.",
+ "modules": [
+  {
+   "file": "default.xex",
+   "size": 20856832,
+   "sha256": "4de2ff6545088cbabc4e18080a67a85eaafccb292b6cbda3630fcf53e5c8c2ca",
+   "load_address": "0x82000000",
+   "title_id": "0x4D5309C9",
+   "encryption_type": 1,
+   "compression_type": 1,
+   "key_used": "retail",
+   "decoded_image_size": 23166976,
+   "libraries": [
+    {
+     "name": "xboxkrnl.exe",
+     "version": "2.0.21119.0",
+     "min_version": "2.0.15574.0",
+     "raw_records": 431,
+     "imports": 222,
+     "functions": 209,
+     "variables": 13,
+     "decode_errors": []
+    },
+    {
+     "name": "xam.xex",
+     "version": "2.0.21119.0",
+     "min_version": "2.0.15574.0",
+     "raw_records": 348,
+     "imports": 174,
+     "functions": 174,
+     "variables": 0,
+     "decode_errors": []
+    }
+   ]
+  },
+  {
+   "file": "XMediaFacade_default.xex",
+   "size": 2662400,
+   "sha256": "df4d92608fd16e696a3d46c56a67f5077fec56218aecdb196de991c151bac208",
+   "load_address": "0x88000000",
+   "title_id": "0x4D5309C9",
+   "encryption_type": 1,
+   "compression_type": 1,
+   "key_used": "retail",
+   "decoded_image_size": 2654208,
+   "libraries": [
+    {
+     "name": "xboxkrnl.exe",
+     "version": "2.0.21119.0",
+     "min_version": "2.0.15574.0",
+     "raw_records": 119,
+     "imports": 62,
+     "functions": 57,
+     "variables": 5,
+     "decode_errors": []
+    },
+    {
+     "name": "xam.xex",
+     "version": "2.0.21119.0",
+     "min_version": "2.0.15574.0",
+     "raw_records": 2,
+     "imports": 1,
+     "functions": 1,
+     "variables": 0,
+     "decode_errors": []
+    }
+   ]
+  },
+  {
+   "file": "SpeechFacade_default.xex",
+   "size": 2138112,
+   "sha256": "a14a6ade33ec967aeef2a28fffc496fbbca05de1f1d94ae8c342cf3f3819b3ca",
+   "load_address": "0x89000000",
+   "title_id": "0x4D5309C9",
+   "encryption_type": 1,
+   "compression_type": 1,
+   "key_used": "retail",
+   "decoded_image_size": 2195456,
+   "libraries": [
+    {
+     "name": "xboxkrnl.exe",
+     "version": "2.0.21119.0",
+     "min_version": "2.0.15574.0",
+     "raw_records": 202,
+     "imports": 104,
+     "functions": 98,
+     "variables": 6,
+     "decode_errors": []
+    },
+    {
+     "name": "xam.xex",
+     "version": "2.0.21119.0",
+     "min_version": "2.0.15574.0",
+     "raw_records": 46,
+     "imports": 23,
+     "functions": 23,
+     "variables": 0,
+     "decode_errors": []
+    }
+   ]
+  }
+ ],
+ "union": {
+  "xboxkrnl.exe": [
+   1,
+   3,
+   9,
+   11,
+   13,
+   14,
+   15,
+   16,
+   21,
+   25,
+   27,
+   33,
+   40,
+   43,
+   44,
+   52,
+   53,
+   55,
+   57,
+   59,
+   60,
+   65,
+   69,
+   71,
+   77,
+   82,
+   83,
+   84,
+   89,
+   90,
+   93,
+   95,
+   102,
+   107,
+   108,
+   111,
+   114,
+   116,
+   117,
+   123,
+   125,
+   129,
+   131,
+   132,
+   135,
+   136,
+   137,
+   143,
+   144,
+   146,
+   149,
+   151,
+   153,
+   154,
+   155,
+   157,
+   166,
+   173,
+   175,
+   176,
+   177,
+   180,
+   182,
+   183,
+   184,
+   186,
+   187,
+   188,
+   189,
+   190,
+   194,
+   196,
+   197,
+   198,
+   199,
+   204,
+   205,
+   206,
+   207,
+   209,
+   210,
+   211,
+   212,
+   213,
+   215,
+   217,
+   218,
+   219,
+   220,
+   223,
+   224,
+   228,
+   231,
+   232,
+   236,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   265,
+   270,
+   271,
+   272,
+   281,
+   282,
+   283,
+   285,
+   289,
+   292,
+   293,
+   294,
+   295,
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   307,
+   309,
+   310,
+   314,
+   315,
+   317,
+   319,
+   320,
+   321,
+   322,
+   323,
+   327,
+   329,
+   333,
+   334,
+   337,
+   338,
+   339,
+   340,
+   341,
+   342,
+   344,
+   394,
+   399,
+   400,
+   401,
+   402,
+   403,
+   404,
+   405,
+   406,
+   407,
+   409,
+   411,
+   417,
+   421,
+   430,
+   433,
+   436,
+   438,
+   441,
+   442,
+   445,
+   446,
+   447,
+   448,
+   449,
+   450,
+   451,
+   453,
+   454,
+   455,
+   457,
+   458,
+   467,
+   468,
+   469,
+   473,
+   476,
+   479,
+   499,
+   500,
+   501,
+   504,
+   511,
+   548,
+   550,
+   582,
+   590,
+   593,
+   598,
+   599,
+   601,
+   602,
+   603,
+   614,
+   617,
+   618,
+   696,
+   781,
+   784,
+   785,
+   786,
+   788,
+   789,
+   792,
+   799,
+   800,
+   801,
+   802,
+   803,
+   804,
+   818,
+   820,
+   821,
+   844,
+   845,
+   848,
+   849,
+   851,
+   853,
+   855
+  ],
+  "xam.xex": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   60,
+   62,
+   63,
+   64,
+   65,
+   66,
+   69,
+   70,
+   72,
+   73,
+   75,
+   309,
+   310,
+   400,
+   401,
+   402,
+   405,
+   416,
+   417,
+   420,
+   422,
+   423,
+   424,
+   425,
+   431,
+   433,
+   435,
+   463,
+   474,
+   476,
+   477,
+   478,
+   479,
+   490,
+   492,
+   500,
+   501,
+   502,
+   503,
+   504,
+   507,
+   508,
+   520,
+   522,
+   526,
+   528,
+   529,
+   530,
+   531,
+   535,
+   536,
+   537,
+   546,
+   551,
+   561,
+   562,
+   590,
+   591,
+   592,
+   601,
+   602,
+   603,
+   604,
+   605,
+   606,
+   610,
+   613,
+   614,
+   615,
+   616,
+   617,
+   624,
+   625,
+   640,
+   642,
+   650,
+   651,
+   685,
+   692,
+   693,
+   695,
+   700,
+   703,
+   705,
+   709,
+   711,
+   712,
+   714,
+   715,
+   717,
+   725,
+   729,
+   732,
+   743,
+   748,
+   750,
+   757,
+   778,
+   780,
+   781,
+   782,
+   783,
+   790,
+   791,
+   792,
+   854,
+   971,
+   972,
+   973,
+   977,
+   1131,
+   1136,
+   1143,
+   1146,
+   1154,
+   1155,
+   1156,
+   1157,
+   1166,
+   1168,
+   1175,
+   1189,
+   1670,
+   2017,
+   2121,
+   2122,
+   2147,
+   2149,
+   2153,
+   2154,
+   2157,
+   2160,
+   2163,
+   2176,
+   2177,
+   2179,
+   2181,
+   2197,
+   2269
+  ]
+ },
+ "matrix": {
+  "target_kernel_build": 9199,
+  "inventory_supplied": false,
+  "summary": {
+   "xboxkrnl.exe": {
+    "undetermined": 239
+   },
+   "xam.xex": {
+    "undetermined": 182
+   }
+  },
+  "rows": [
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 1,
+    "ordinal_hex": "0x0001",
+    "name_label": "DbgBreakPoint",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 3,
+    "ordinal_hex": "0x0003",
+    "name_label": "DbgPrint",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 9,
+    "ordinal_hex": "0x0009",
+    "name_label": "ExAllocatePool",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 11,
+    "ordinal_hex": "0x000B",
+    "name_label": "ExAllocatePoolTypeWithTag",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 13,
+    "ordinal_hex": "0x000D",
+    "name_label": "ExCreateThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 14,
+    "ordinal_hex": "0x000E",
+    "name_label": "ExEventObjectType",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 15,
+    "ordinal_hex": "0x000F",
+    "name_label": "ExFreePool",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 16,
+    "ordinal_hex": "0x0010",
+    "name_label": "ExGetXConfigSetting",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 21,
+    "ordinal_hex": "0x0015",
+    "name_label": "ExRegisterTitleTerminateNotification",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 25,
+    "ordinal_hex": "0x0019",
+    "name_label": "ExTerminateThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 27,
+    "ordinal_hex": "0x001B",
+    "name_label": "ExThreadObjectType",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 33,
+    "ordinal_hex": "0x0021",
+    "name_label": "FscSetCacheElementCount",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 40,
+    "ordinal_hex": "0x0028",
+    "name_label": "HalReturnToFirmware",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 43,
+    "ordinal_hex": "0x002B",
+    "name_label": "InterlockedFlushSList",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 44,
+    "ordinal_hex": "0x002C",
+    "name_label": "InterlockedPopEntrySList",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 52,
+    "ordinal_hex": "0x0034",
+    "name_label": "IoCheckShareAccess",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 53,
+    "ordinal_hex": "0x0035",
+    "name_label": "IoCompleteRequest",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 55,
+    "ordinal_hex": "0x0037",
+    "name_label": "IoCreateDevice",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 57,
+    "ordinal_hex": "0x0039",
+    "name_label": "IoDeleteDevice",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 59,
+    "ordinal_hex": "0x003B",
+    "name_label": "IoDismountVolume",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 60,
+    "ordinal_hex": "0x003C",
+    "name_label": "IoDismountVolumeByFileHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 65,
+    "ordinal_hex": "0x0041",
+    "name_label": "IoInvalidDeviceRequest",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 69,
+    "ordinal_hex": "0x0045",
+    "name_label": "IoRemoveShareAccess",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 71,
+    "ordinal_hex": "0x0047",
+    "name_label": "IoSetShareAccess",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 77,
+    "ordinal_hex": "0x004D",
+    "name_label": "KeAcquireSpinLockAtRaisedIrql",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 82,
+    "ordinal_hex": "0x0052",
+    "name_label": "KeBugCheck",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 83,
+    "ordinal_hex": "0x0053",
+    "name_label": "KeBugCheckEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 84,
+    "ordinal_hex": "0x0054",
+    "name_label": "KeCancelTimer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 89,
+    "ordinal_hex": "0x0059",
+    "name_label": "KeDebugMonitorData",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 90,
+    "ordinal_hex": "0x005A",
+    "name_label": "KeDelayExecutionThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 93,
+    "ordinal_hex": "0x005D",
+    "name_label": "KeEnableFpuExceptions",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 95,
+    "ordinal_hex": "0x005F",
+    "name_label": "KeEnterCriticalRegion",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 102,
+    "ordinal_hex": "0x0066",
+    "name_label": "KeGetCurrentProcessType",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 107,
+    "ordinal_hex": "0x006B",
+    "name_label": "KeLockL2",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 108,
+    "ordinal_hex": "0x006C",
+    "name_label": "KeUnlockL2",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 111,
+    "ordinal_hex": "0x006F",
+    "name_label": "KeInitializeDpc",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 114,
+    "ordinal_hex": "0x0072",
+    "name_label": "KeInitializeMutant",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 116,
+    "ordinal_hex": "0x0074",
+    "name_label": "KeInitializeSemaphore",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 117,
+    "ordinal_hex": "0x0075",
+    "name_label": "KeInitializeTimerEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 123,
+    "ordinal_hex": "0x007B",
+    "name_label": "KeInsertQueueDpc",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 125,
+    "ordinal_hex": "0x007D",
+    "name_label": "KeLeaveCriticalRegion",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 129,
+    "ordinal_hex": "0x0081",
+    "name_label": "KeQueryBasePriorityThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 131,
+    "ordinal_hex": "0x0083",
+    "name_label": "KeQueryPerformanceFrequency",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 132,
+    "ordinal_hex": "0x0084",
+    "name_label": "KeQuerySystemTime",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 135,
+    "ordinal_hex": "0x0087",
+    "name_label": "KeReleaseMutant",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 136,
+    "ordinal_hex": "0x0088",
+    "name_label": "KeReleaseSemaphore",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 137,
+    "ordinal_hex": "0x0089",
+    "name_label": "KeReleaseSpinLockFromRaisedIrql",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 143,
+    "ordinal_hex": "0x008F",
+    "name_label": "KeResetEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 144,
+    "ordinal_hex": "0x0090",
+    "name_label": "KeRestoreFloatingPointState",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 146,
+    "ordinal_hex": "0x0092",
+    "name_label": "KeResumeThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 149,
+    "ordinal_hex": "0x0095",
+    "name_label": "KeSaveFloatingPointState",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 151,
+    "ordinal_hex": "0x0097",
+    "name_label": "KeSetAffinityThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 153,
+    "ordinal_hex": "0x0099",
+    "name_label": "KeSetBasePriorityThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 154,
+    "ordinal_hex": "0x009A",
+    "name_label": "KeSetCurrentProcessType",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 155,
+    "ordinal_hex": "0x009B",
+    "name_label": "KeSetCurrentStackPointers",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 157,
+    "ordinal_hex": "0x009D",
+    "name_label": "KeSetEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 166,
+    "ordinal_hex": "0x00A6",
+    "name_label": "KeSetTimer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 173,
+    "ordinal_hex": "0x00AD",
+    "name_label": "KeTimeStampBundle",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 175,
+    "ordinal_hex": "0x00AF",
+    "name_label": "KeWaitForMultipleObjects",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 176,
+    "ordinal_hex": "0x00B0",
+    "name_label": "KeWaitForSingleObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 177,
+    "ordinal_hex": "0x00B1",
+    "name_label": "KfAcquireSpinLock",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 180,
+    "ordinal_hex": "0x00B4",
+    "name_label": "KfReleaseSpinLock",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 182,
+    "ordinal_hex": "0x00B6",
+    "name_label": "LDICreateDecompression",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 183,
+    "ordinal_hex": "0x00B7",
+    "name_label": "LDIDecompress",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 184,
+    "ordinal_hex": "0x00B8",
+    "name_label": "LDIDestroyDecompression",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 186,
+    "ordinal_hex": "0x00BA",
+    "name_label": "MmAllocatePhysicalMemoryEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 187,
+    "ordinal_hex": "0x00BB",
+    "name_label": "MmCreateKernelStack",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 188,
+    "ordinal_hex": "0x00BC",
+    "name_label": "MmDeleteKernelStack",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 189,
+    "ordinal_hex": "0x00BD",
+    "name_label": "MmFreePhysicalMemory",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 190,
+    "ordinal_hex": "0x00BE",
+    "name_label": "MmGetPhysicalAddress",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 194,
+    "ordinal_hex": "0x00C2",
+    "name_label": "MmMapIoSpace",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 196,
+    "ordinal_hex": "0x00C4",
+    "name_label": "MmQueryAddressProtect",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 197,
+    "ordinal_hex": "0x00C5",
+    "name_label": "MmQueryAllocationSize",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 198,
+    "ordinal_hex": "0x00C6",
+    "name_label": "MmQueryStatistics",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 199,
+    "ordinal_hex": "0x00C7",
+    "name_label": "MmSetAddressProtect",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 204,
+    "ordinal_hex": "0x00CC",
+    "name_label": "NtAllocateVirtualMemory",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 205,
+    "ordinal_hex": "0x00CD",
+    "name_label": "NtCancelTimer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 206,
+    "ordinal_hex": "0x00CE",
+    "name_label": "NtClearEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 207,
+    "ordinal_hex": "0x00CF",
+    "name_label": "NtClose",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 209,
+    "ordinal_hex": "0x00D1",
+    "name_label": "NtCreateEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 210,
+    "ordinal_hex": "0x00D2",
+    "name_label": "NtCreateFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 211,
+    "ordinal_hex": "0x00D3",
+    "name_label": "NtCreateIoCompletion",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 212,
+    "ordinal_hex": "0x00D4",
+    "name_label": "NtCreateMutant",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 213,
+    "ordinal_hex": "0x00D5",
+    "name_label": "NtCreateSemaphore",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 215,
+    "ordinal_hex": "0x00D7",
+    "name_label": "NtCreateTimer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 217,
+    "ordinal_hex": "0x00D9",
+    "name_label": "NtDeviceIoControlFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 218,
+    "ordinal_hex": "0x00DA",
+    "name_label": "NtDuplicateObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 219,
+    "ordinal_hex": "0x00DB",
+    "name_label": "NtFlushBuffersFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 220,
+    "ordinal_hex": "0x00DC",
+    "name_label": "NtFreeVirtualMemory",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 223,
+    "ordinal_hex": "0x00DF",
+    "name_label": "NtOpenFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 224,
+    "ordinal_hex": "0x00E0",
+    "name_label": "NtOpenSymbolicLinkObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 228,
+    "ordinal_hex": "0x00E4",
+    "name_label": "NtQueryDirectoryFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 231,
+    "ordinal_hex": "0x00E7",
+    "name_label": "NtQueryFullAttributesFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 232,
+    "ordinal_hex": "0x00E8",
+    "name_label": "NtQueryInformationFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 236,
+    "ordinal_hex": "0x00EC",
+    "name_label": "NtQuerySymbolicLinkObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 238,
+    "ordinal_hex": "0x00EE",
+    "name_label": "NtQueryVirtualMemory",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 239,
+    "ordinal_hex": "0x00EF",
+    "name_label": "NtQueryVolumeInformationFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 240,
+    "ordinal_hex": "0x00F0",
+    "name_label": "NtReadFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 241,
+    "ordinal_hex": "0x00F1",
+    "name_label": "NtReadFileScatter",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 242,
+    "ordinal_hex": "0x00F2",
+    "name_label": "NtReleaseMutant",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 243,
+    "ordinal_hex": "0x00F3",
+    "name_label": "NtReleaseSemaphore",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 244,
+    "ordinal_hex": "0x00F4",
+    "name_label": "NtRemoveIoCompletion",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 245,
+    "ordinal_hex": "0x00F5",
+    "name_label": "NtResumeThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 246,
+    "ordinal_hex": "0x00F6",
+    "name_label": "NtSetEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 247,
+    "ordinal_hex": "0x00F7",
+    "name_label": "NtSetInformationFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 248,
+    "ordinal_hex": "0x00F8",
+    "name_label": "NtSetIoCompletion",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 250,
+    "ordinal_hex": "0x00FA",
+    "name_label": "NtSetTimerEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 251,
+    "ordinal_hex": "0x00FB",
+    "name_label": "NtSignalAndWaitForSingleObjectEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 252,
+    "ordinal_hex": "0x00FC",
+    "name_label": "NtSuspendThread",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "XMediaFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 253,
+    "ordinal_hex": "0x00FD",
+    "name_label": "NtWaitForSingleObjectEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 254,
+    "ordinal_hex": "0x00FE",
+    "name_label": "NtWaitForMultipleObjectsEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 255,
+    "ordinal_hex": "0x00FF",
+    "name_label": "NtWriteFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 256,
+    "ordinal_hex": "0x0100",
+    "name_label": "NtWriteFileGather",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 257,
+    "ordinal_hex": "0x0101",
+    "name_label": "NtYieldExecution",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 258,
+    "ordinal_hex": "0x0102",
+    "name_label": "ObCreateObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 259,
+    "ordinal_hex": "0x0103",
+    "name_label": "ObCreateSymbolicLink",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 260,
+    "ordinal_hex": "0x0104",
+    "name_label": "ObDeleteSymbolicLink",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 261,
+    "ordinal_hex": "0x0105",
+    "name_label": "ObDereferenceObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 265,
+    "ordinal_hex": "0x0109",
+    "name_label": "ObIsTitleObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 270,
+    "ordinal_hex": "0x010E",
+    "name_label": "ObOpenObjectByPointer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 271,
+    "ordinal_hex": "0x010F",
+    "name_label": "ObReferenceObject",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 272,
+    "ordinal_hex": "0x0110",
+    "name_label": "ObReferenceObjectByHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 281,
+    "ordinal_hex": "0x0119",
+    "name_label": "RtlCaptureContext",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 282,
+    "ordinal_hex": "0x011A",
+    "name_label": "RtlCompareMemory",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 283,
+    "ordinal_hex": "0x011B",
+    "name_label": "RtlCompareMemoryUlong",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 285,
+    "ordinal_hex": "0x011D",
+    "name_label": "RtlCompareStringN",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 289,
+    "ordinal_hex": "0x0121",
+    "name_label": "RtlCopyString",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 292,
+    "ordinal_hex": "0x0124",
+    "name_label": "RtlDowncaseUnicodeChar",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 293,
+    "ordinal_hex": "0x0125",
+    "name_label": "RtlEnterCriticalSection",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 294,
+    "ordinal_hex": "0x0126",
+    "name_label": "RtlFillMemoryUlong",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 295,
+    "ordinal_hex": "0x0127",
+    "name_label": "RtlFreeAnsiString",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 299,
+    "ordinal_hex": "0x012B",
+    "name_label": "RtlImageXexHeaderField",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 300,
+    "ordinal_hex": "0x012C",
+    "name_label": "RtlInitAnsiString",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 301,
+    "ordinal_hex": "0x012D",
+    "name_label": "RtlInitUnicodeString",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 302,
+    "ordinal_hex": "0x012E",
+    "name_label": "RtlInitializeCriticalSection",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 303,
+    "ordinal_hex": "0x012F",
+    "name_label": "RtlInitializeCriticalSectionAndSpinCount",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 304,
+    "ordinal_hex": "0x0130",
+    "name_label": "RtlLeaveCriticalSection",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 307,
+    "ordinal_hex": "0x0133",
+    "name_label": "RtlMultiByteToUnicodeN",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 309,
+    "ordinal_hex": "0x0135",
+    "name_label": "RtlNtStatusToDosError",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 310,
+    "ordinal_hex": "0x0136",
+    "name_label": "RtlRaiseException",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 314,
+    "ordinal_hex": "0x013A",
+    "name_label": "_snprintf",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 315,
+    "ordinal_hex": "0x013B",
+    "name_label": "sprintf",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 317,
+    "ordinal_hex": "0x013D",
+    "name_label": "_snwprintf",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 319,
+    "ordinal_hex": "0x013F",
+    "name_label": "RtlTimeFieldsToTime",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 320,
+    "ordinal_hex": "0x0140",
+    "name_label": "RtlTimeToTimeFields",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 321,
+    "ordinal_hex": "0x0141",
+    "name_label": "RtlTryEnterCriticalSection",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 322,
+    "ordinal_hex": "0x0142",
+    "name_label": "RtlUnicodeStringToAnsiString",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 323,
+    "ordinal_hex": "0x0143",
+    "name_label": "RtlUnicodeToMultiByteN",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 327,
+    "ordinal_hex": "0x0147",
+    "name_label": "RtlUnwind",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 329,
+    "ordinal_hex": "0x0149",
+    "name_label": "RtlUpcaseUnicodeChar",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 333,
+    "ordinal_hex": "0x014D",
+    "name_label": "_vsnprintf",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 334,
+    "ordinal_hex": "0x014E",
+    "name_label": "vsprintf",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 337,
+    "ordinal_hex": "0x0151",
+    "name_label": "vswprintf",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 338,
+    "ordinal_hex": "0x0152",
+    "name_label": "KeTlsAlloc",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 339,
+    "ordinal_hex": "0x0153",
+    "name_label": "KeTlsFree",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 340,
+    "ordinal_hex": "0x0154",
+    "name_label": "KeTlsGetValue",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 341,
+    "ordinal_hex": "0x0155",
+    "name_label": "KeTlsSetValue",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 342,
+    "ordinal_hex": "0x0156",
+    "name_label": "XboxHardwareInfo",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 344,
+    "ordinal_hex": "0x0158",
+    "name_label": "XboxKrnlVersion",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 394,
+    "ordinal_hex": "0x018A",
+    "name_label": "XeCryptRandom",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 399,
+    "ordinal_hex": "0x018F",
+    "name_label": "XeCryptShaInit",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 400,
+    "ordinal_hex": "0x0190",
+    "name_label": "XeCryptShaUpdate",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 401,
+    "ordinal_hex": "0x0191",
+    "name_label": "XeCryptShaFinal",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 402,
+    "ordinal_hex": "0x0192",
+    "name_label": "XeCryptSha",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 403,
+    "ordinal_hex": "0x0193",
+    "name_label": "XexExecutableModuleHandle",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 404,
+    "ordinal_hex": "0x0194",
+    "name_label": "XexCheckExecutablePrivilege",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 405,
+    "ordinal_hex": "0x0195",
+    "name_label": "XexGetModuleHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 406,
+    "ordinal_hex": "0x0196",
+    "name_label": "XexGetModuleSection",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 407,
+    "ordinal_hex": "0x0197",
+    "name_label": "XexGetProcedureAddress",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 409,
+    "ordinal_hex": "0x0199",
+    "name_label": "XexLoadImage",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 411,
+    "ordinal_hex": "0x019B",
+    "name_label": "XexLoadImageHeaders",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 417,
+    "ordinal_hex": "0x01A1",
+    "name_label": "XexUnloadImage",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 421,
+    "ordinal_hex": "0x01A5",
+    "name_label": "__C_specific_handler",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 430,
+    "ordinal_hex": "0x01AE",
+    "name_label": "ExLoadedCommandLine",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 433,
+    "ordinal_hex": "0x01B1",
+    "name_label": "VdCallGraphicsNotificationRoutines",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 436,
+    "ordinal_hex": "0x01B4",
+    "name_label": "VdEnableDisableClockGating",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 438,
+    "ordinal_hex": "0x01B6",
+    "name_label": "VdEnableRingBufferRPtrWriteBack",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 441,
+    "ordinal_hex": "0x01B9",
+    "name_label": "VdGetCurrentDisplayGamma",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 442,
+    "ordinal_hex": "0x01BA",
+    "name_label": "VdGetCurrentDisplayInformation",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 445,
+    "ordinal_hex": "0x01BD",
+    "name_label": "VdGetSystemCommandBuffer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 446,
+    "ordinal_hex": "0x01BE",
+    "name_label": "VdGlobalDevice",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 447,
+    "ordinal_hex": "0x01BF",
+    "name_label": "VdGlobalXamDevice",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 448,
+    "ordinal_hex": "0x01C0",
+    "name_label": "VdGpuClockInMHz",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 449,
+    "ordinal_hex": "0x01C1",
+    "name_label": "VdHSIOCalibrationLock",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 450,
+    "ordinal_hex": "0x01C2",
+    "name_label": "VdInitializeEngines",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 451,
+    "ordinal_hex": "0x01C3",
+    "name_label": "VdInitializeRingBuffer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 453,
+    "ordinal_hex": "0x01C5",
+    "name_label": "VdInitializeScalerCommandBuffer",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 454,
+    "ordinal_hex": "0x01C6",
+    "name_label": "VdIsHSIOTrainingSucceeded",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 455,
+    "ordinal_hex": "0x01C7",
+    "name_label": "VdPersistDisplay",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 457,
+    "ordinal_hex": "0x01C9",
+    "name_label": "VdQueryVideoFlags",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 458,
+    "ordinal_hex": "0x01CA",
+    "name_label": "VdQueryVideoMode",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 467,
+    "ordinal_hex": "0x01D3",
+    "name_label": "VdSetDisplayMode",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 468,
+    "ordinal_hex": "0x01D4",
+    "name_label": "VdSetDisplayModeOverride",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 469,
+    "ordinal_hex": "0x01D5",
+    "name_label": "VdSetGraphicsInterruptCallback",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 473,
+    "ordinal_hex": "0x01D9",
+    "name_label": "VdSetSystemCommandBufferGpuIdentifierAddress",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 476,
+    "ordinal_hex": "0x01DC",
+    "name_label": "VdShutdownEngines",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 479,
+    "ordinal_hex": "0x01DF",
+    "name_label": "KiApcNormalRoutineNop",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 499,
+    "ordinal_hex": "0x01F3",
+    "name_label": "XAudioRegisterRenderDriverClient",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 500,
+    "ordinal_hex": "0x01F4",
+    "name_label": "XAudioUnregisterRenderDriverClient",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 501,
+    "ordinal_hex": "0x01F5",
+    "name_label": "XAudioSubmitRenderDriverFrame",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 504,
+    "ordinal_hex": "0x01F8",
+    "name_label": "XAudioGetVoiceCategoryVolume",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 511,
+    "ordinal_hex": "0x01FF",
+    "name_label": "XAudioGetSpeakerConfig",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 548,
+    "ordinal_hex": "0x0224",
+    "name_label": "XMACreateContext",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 550,
+    "ordinal_hex": "0x0226",
+    "name_label": "XMAReleaseContext",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 582,
+    "ordinal_hex": "0x0246",
+    "name_label": "XeKeysGetConsoleID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 590,
+    "ordinal_hex": "0x024E",
+    "name_label": "XeKeysObscureKey",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 593,
+    "ordinal_hex": "0x0251",
+    "name_label": "XeKeysAesCbcUsingKey",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 598,
+    "ordinal_hex": "0x0256",
+    "name_label": "XeKeysConsolePrivateKeySign",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 599,
+    "ordinal_hex": "0x0257",
+    "name_label": "XeKeysConsoleSignatureVerification",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 601,
+    "ordinal_hex": "0x0259",
+    "name_label": "StfsCreateDevice",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 602,
+    "ordinal_hex": "0x025A",
+    "name_label": "StfsControlDevice",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 603,
+    "ordinal_hex": "0x025B",
+    "name_label": "VdSwap",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 614,
+    "ordinal_hex": "0x0266",
+    "name_label": "KeCertMonitorData",
+    "label_kind": "variable",
+    "xex_kind": "variable",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 617,
+    "ordinal_hex": "0x0269",
+    "name_label": "VdRetrainEDRAM",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 618,
+    "ordinal_hex": "0x026A",
+    "name_label": "VdRetrainEDRAMWorker",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 696,
+    "ordinal_hex": "0x02B8",
+    "name_label": "NtCancelIoFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 781,
+    "ordinal_hex": "0x030D",
+    "name_label": "PsCamDeviceRequest",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 784,
+    "ordinal_hex": "0x0310",
+    "name_label": "XeCryptSha256Init",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 785,
+    "ordinal_hex": "0x0311",
+    "name_label": "XeCryptSha256Update",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 786,
+    "ordinal_hex": "0x0312",
+    "name_label": "XeCryptSha256Final",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 788,
+    "ordinal_hex": "0x0314",
+    "name_label": "XeCryptSha384Init",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 789,
+    "ordinal_hex": "0x0315",
+    "name_label": "XeCryptSha384Update",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 792,
+    "ordinal_hex": "0x0318",
+    "name_label": "XeCryptSha384Final",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 799,
+    "ordinal_hex": "0x031F",
+    "name_label": "XeCryptSha512Init",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 800,
+    "ordinal_hex": "0x0320",
+    "name_label": "XAudioRegisterRenderDriverMECClient",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 801,
+    "ordinal_hex": "0x0321",
+    "name_label": "XAudioUnregisterRenderDriverMECClient",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 802,
+    "ordinal_hex": "0x0322",
+    "name_label": "XAudioCaptureRenderDriverFrame",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 803,
+    "ordinal_hex": "0x0323",
+    "name_label": "XeCryptSha512Update",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 804,
+    "ordinal_hex": "0x0324",
+    "name_label": "XeCryptSha512Final",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 818,
+    "ordinal_hex": "0x0332",
+    "name_label": "EtxProducerLog",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 820,
+    "ordinal_hex": "0x0334",
+    "name_label": "EtxProducerRegister",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 821,
+    "ordinal_hex": "0x0335",
+    "name_label": "EtxProducerUnregister",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 844,
+    "ordinal_hex": "0x034C",
+    "name_label": "XAudioGetRenderDriverTic",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 845,
+    "ordinal_hex": "0x034D",
+    "name_label": "XAudioEnableDucker",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 848,
+    "ordinal_hex": "0x0350",
+    "name_label": "XAudioGetDuckerLevel",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 849,
+    "ordinal_hex": "0x0351",
+    "name_label": "XAudioGetDuckerThreshold",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 851,
+    "ordinal_hex": "0x0353",
+    "name_label": "XAudioGetDuckerAttackTime",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 853,
+    "ordinal_hex": "0x0355",
+    "name_label": "XAudioGetDuckerReleaseTime",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xboxkrnl.exe",
+    "ordinal": 855,
+    "ordinal_hex": "0x0357",
+    "name_label": "XAudioGetDuckerHoldTime",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1,
+    "ordinal_hex": "0x0001",
+    "name_label": "NetDll_WSAStartup",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2,
+    "ordinal_hex": "0x0002",
+    "name_label": "NetDll_WSACleanup",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 3,
+    "ordinal_hex": "0x0003",
+    "name_label": "NetDll_socket",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 4,
+    "ordinal_hex": "0x0004",
+    "name_label": "NetDll_closesocket",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 5,
+    "ordinal_hex": "0x0005",
+    "name_label": "NetDll_shutdown",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 6,
+    "ordinal_hex": "0x0006",
+    "name_label": "NetDll_ioctlsocket",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 7,
+    "ordinal_hex": "0x0007",
+    "name_label": "NetDll_setsockopt",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 8,
+    "ordinal_hex": "0x0008",
+    "name_label": "NetDll_getsockopt",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 9,
+    "ordinal_hex": "0x0009",
+    "name_label": "NetDll_getsockname",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 10,
+    "ordinal_hex": "0x000A",
+    "name_label": "NetDll_getpeername",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 11,
+    "ordinal_hex": "0x000B",
+    "name_label": "NetDll_bind",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 12,
+    "ordinal_hex": "0x000C",
+    "name_label": "NetDll_connect",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 13,
+    "ordinal_hex": "0x000D",
+    "name_label": "NetDll_listen",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 14,
+    "ordinal_hex": "0x000E",
+    "name_label": "NetDll_accept",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 15,
+    "ordinal_hex": "0x000F",
+    "name_label": "NetDll_select",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 16,
+    "ordinal_hex": "0x0010",
+    "name_label": "NetDll_WSAGetOverlappedResult",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 17,
+    "ordinal_hex": "0x0011",
+    "name_label": "NetDll_WSACancelOverlappedIO",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 18,
+    "ordinal_hex": "0x0012",
+    "name_label": "NetDll_recv",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 19,
+    "ordinal_hex": "0x0013",
+    "name_label": "NetDll_WSARecv",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 20,
+    "ordinal_hex": "0x0014",
+    "name_label": "NetDll_recvfrom",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 21,
+    "ordinal_hex": "0x0015",
+    "name_label": "NetDll_WSARecvFrom",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 22,
+    "ordinal_hex": "0x0016",
+    "name_label": "NetDll_send",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 23,
+    "ordinal_hex": "0x0017",
+    "name_label": "NetDll_WSASend",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 24,
+    "ordinal_hex": "0x0018",
+    "name_label": "NetDll_sendto",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 25,
+    "ordinal_hex": "0x0019",
+    "name_label": "NetDll_WSASendTo",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 26,
+    "ordinal_hex": "0x001A",
+    "name_label": "NetDll_inet_addr",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 27,
+    "ordinal_hex": "0x001B",
+    "name_label": "NetDll_WSAGetLastError",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 28,
+    "ordinal_hex": "0x001C",
+    "name_label": "NetDll_WSASetLastError",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 29,
+    "ordinal_hex": "0x001D",
+    "name_label": "NetDll_WSACreateEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 30,
+    "ordinal_hex": "0x001E",
+    "name_label": "NetDll_WSACloseEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 31,
+    "ordinal_hex": "0x001F",
+    "name_label": "NetDll_WSASetEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 32,
+    "ordinal_hex": "0x0020",
+    "name_label": "NetDll_WSAResetEvent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 33,
+    "ordinal_hex": "0x0021",
+    "name_label": "NetDll_WSAWaitForMultipleEvents",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 34,
+    "ordinal_hex": "0x0022",
+    "name_label": "NetDll___WSAFDIsSet",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 35,
+    "ordinal_hex": "0x0023",
+    "name_label": "NetDll_WSAEventSelect",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 51,
+    "ordinal_hex": "0x0033",
+    "name_label": "NetDll_XNetStartup",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 52,
+    "ordinal_hex": "0x0034",
+    "name_label": "NetDll_XNetCleanup",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 53,
+    "ordinal_hex": "0x0035",
+    "name_label": "NetDll_XNetRandom",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 54,
+    "ordinal_hex": "0x0036",
+    "name_label": "NetDll_XNetCreateKey",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 55,
+    "ordinal_hex": "0x0037",
+    "name_label": "NetDll_XNetRegisterKey",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 56,
+    "ordinal_hex": "0x0038",
+    "name_label": "NetDll_XNetUnregisterKey",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 57,
+    "ordinal_hex": "0x0039",
+    "name_label": "NetDll_XNetXnAddrToInAddr",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 58,
+    "ordinal_hex": "0x003A",
+    "name_label": "NetDll_XNetServerToInAddr",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 60,
+    "ordinal_hex": "0x003C",
+    "name_label": "NetDll_XNetInAddrToXnAddr",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 62,
+    "ordinal_hex": "0x003E",
+    "name_label": "NetDll_XNetInAddrToString",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 63,
+    "ordinal_hex": "0x003F",
+    "name_label": "NetDll_XNetUnregisterInAddr",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 64,
+    "ordinal_hex": "0x0040",
+    "name_label": "NetDll_XNetXnAddrToMachineId",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 65,
+    "ordinal_hex": "0x0041",
+    "name_label": "NetDll_XNetConnect",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 66,
+    "ordinal_hex": "0x0042",
+    "name_label": "NetDll_XNetGetConnectStatus",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 69,
+    "ordinal_hex": "0x0045",
+    "name_label": "NetDll_XNetQosListen",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 70,
+    "ordinal_hex": "0x0046",
+    "name_label": "NetDll_XNetQosLookup",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 72,
+    "ordinal_hex": "0x0048",
+    "name_label": "NetDll_XNetQosRelease",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 73,
+    "ordinal_hex": "0x0049",
+    "name_label": "NetDll_XNetGetTitleXnAddr",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 75,
+    "ordinal_hex": "0x004B",
+    "name_label": "NetDll_XNetGetEthernetLinkStatus",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 309,
+    "ordinal_hex": "0x0135",
+    "name_label": "XNetLogonGetMachineID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 310,
+    "ordinal_hex": "0x0136",
+    "name_label": "XNetLogonGetTitleID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 400,
+    "ordinal_hex": "0x0190",
+    "name_label": "XamInputGetCapabilities",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 401,
+    "ordinal_hex": "0x0191",
+    "name_label": "XamInputGetState",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 402,
+    "ordinal_hex": "0x0192",
+    "name_label": "XamInputSetState",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 405,
+    "ordinal_hex": "0x0195",
+    "name_label": "XamInputRawState",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 416,
+    "ordinal_hex": "0x01A0",
+    "name_label": "XamEnableInactivityProcessing",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 417,
+    "ordinal_hex": "0x01A1",
+    "name_label": "XamResetInactivity",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 420,
+    "ordinal_hex": "0x01A4",
+    "name_label": "XamLoaderLaunchTitle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 422,
+    "ordinal_hex": "0x01A6",
+    "name_label": "XamLoaderSetLaunchData",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 423,
+    "ordinal_hex": "0x01A7",
+    "name_label": "XamLoaderGetLaunchDataSize",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 424,
+    "ordinal_hex": "0x01A8",
+    "name_label": "XamLoaderGetLaunchData",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 425,
+    "ordinal_hex": "0x01A9",
+    "name_label": "XamLoaderTerminateTitle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 431,
+    "ordinal_hex": "0x01AF",
+    "name_label": "XamTaskSchedule",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 433,
+    "ordinal_hex": "0x01B1",
+    "name_label": "XamTaskCloseHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 435,
+    "ordinal_hex": "0x01B3",
+    "name_label": "XamTaskShouldExit",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 463,
+    "ordinal_hex": "0x01CF",
+    "name_label": "XamGetCurrentTitleId",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 474,
+    "ordinal_hex": "0x01DA",
+    "name_label": "XCustomSetDynamicActions",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 476,
+    "ordinal_hex": "0x01DC",
+    "name_label": "XCustomGetLastActionPressEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 477,
+    "ordinal_hex": "0x01DD",
+    "name_label": "XCustomRegisterDynamicActions",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 478,
+    "ordinal_hex": "0x01DE",
+    "name_label": "XCustomUnregisterDynamicActions",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 479,
+    "ordinal_hex": "0x01DF",
+    "name_label": "XCustomGetCurrentGamercard",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 490,
+    "ordinal_hex": "0x01EA",
+    "name_label": "XamAlloc",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 492,
+    "ordinal_hex": "0x01EC",
+    "name_label": "XamFree",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 500,
+    "ordinal_hex": "0x01F4",
+    "name_label": "XMsgInProcessCall",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XMsgInProcessCall wrapper (0xFE/0x2B003 only)",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 501,
+    "ordinal_hex": "0x01F5",
+    "name_label": "XMsgCompleteIORequest",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 502,
+    "ordinal_hex": "0x01F6",
+    "name_label": "XMsgSystemProcessCall",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XMsgSystemProcessCall wrapper (0xFE/0x2B003 only)",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 503,
+    "ordinal_hex": "0x01F7",
+    "name_label": "XMsgStartIORequest",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XMsgStartIORequest wrapper (0xFE/0x2B003 only)",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 504,
+    "ordinal_hex": "0x01F8",
+    "name_label": "XMsgCancelIORequest",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 507,
+    "ordinal_hex": "0x01FB",
+    "name_label": "XamGetOverlappedResult",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 508,
+    "ordinal_hex": "0x01FC",
+    "name_label": "XMsgStartIORequestEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XMsgStartIORequestEx wrapper (0xFE/0x2B003 only)",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 520,
+    "ordinal_hex": "0x0208",
+    "name_label": "XamUserGetDeviceContext",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 522,
+    "ordinal_hex": "0x020A",
+    "name_label": "XamUserGetXUID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 526,
+    "ordinal_hex": "0x020E",
+    "name_label": "XamUserGetName",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 528,
+    "ordinal_hex": "0x0210",
+    "name_label": "XamUserGetSigninState",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 529,
+    "ordinal_hex": "0x0211",
+    "name_label": "XamUserGetIndexFromXUID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 530,
+    "ordinal_hex": "0x0212",
+    "name_label": "XamUserCheckPrivilege",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 531,
+    "ordinal_hex": "0x0213",
+    "name_label": "XamUserAreUsersFriends",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 535,
+    "ordinal_hex": "0x0217",
+    "name_label": "XamUserGetMembershipTierFromXUID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 536,
+    "ordinal_hex": "0x0218",
+    "name_label": "XamUserGetOnlineCountryFromXUID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 537,
+    "ordinal_hex": "0x0219",
+    "name_label": "XamUserReadProfileSettings",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 546,
+    "ordinal_hex": "0x0222",
+    "name_label": "XamUserGetCachedUserFlags",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 551,
+    "ordinal_hex": "0x0227",
+    "name_label": "XamUserGetSigninInfo",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 561,
+    "ordinal_hex": "0x0231",
+    "name_label": "XamProfileCreateEnumerator",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 562,
+    "ordinal_hex": "0x0232",
+    "name_label": "XamProfileEnumerate",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 590,
+    "ordinal_hex": "0x024E",
+    "name_label": "XamCreateEnumeratorHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 591,
+    "ordinal_hex": "0x024F",
+    "name_label": "XamGetPrivateEnumStructureFromHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 592,
+    "ordinal_hex": "0x0250",
+    "name_label": "XamEnumerate",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 601,
+    "ordinal_hex": "0x0259",
+    "name_label": "XamContentCreateEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 602,
+    "ordinal_hex": "0x025A",
+    "name_label": "XamContentClose",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 603,
+    "ordinal_hex": "0x025B",
+    "name_label": "XamContentDelete",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 604,
+    "ordinal_hex": "0x025C",
+    "name_label": "XamContentCreateEnumerator",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 605,
+    "ordinal_hex": "0x025D",
+    "name_label": "XamContentCreateDeviceEnumerator",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 606,
+    "ordinal_hex": "0x025E",
+    "name_label": "XamContentGetDeviceData",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 610,
+    "ordinal_hex": "0x0262",
+    "name_label": "XamContentGetCreator",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 613,
+    "ordinal_hex": "0x0265",
+    "name_label": "XamContentGetDeviceState",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 614,
+    "ordinal_hex": "0x0266",
+    "name_label": "XamContentGetLicenseMask",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 615,
+    "ordinal_hex": "0x0267",
+    "name_label": "XamContentFlush",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 616,
+    "ordinal_hex": "0x0268",
+    "name_label": "XamContentResolve",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 617,
+    "ordinal_hex": "0x0269",
+    "name_label": "XamContentOpenFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 624,
+    "ordinal_hex": "0x0270",
+    "name_label": "XamContentDeleteInternal",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 625,
+    "ordinal_hex": "0x0271",
+    "name_label": "XamContentCreateInternal",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 640,
+    "ordinal_hex": "0x0280",
+    "name_label": "XamGetExecutionId",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 642,
+    "ordinal_hex": "0x0282",
+    "name_label": "XamGetSystemVersion",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 650,
+    "ordinal_hex": "0x028A",
+    "name_label": "XamNotifyCreateListener",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 651,
+    "ordinal_hex": "0x028B",
+    "name_label": "XNotifyGetNext",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 685,
+    "ordinal_hex": "0x02AD",
+    "name_label": "XamInputGetCapabilitiesEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 692,
+    "ordinal_hex": "0x02B4",
+    "name_label": "XamCacheOpenFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 693,
+    "ordinal_hex": "0x02B5",
+    "name_label": "XamCacheCloseFile",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 695,
+    "ordinal_hex": "0x02B7",
+    "name_label": "XamCacheReset",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 700,
+    "ordinal_hex": "0x02BC",
+    "name_label": "XamShowSigninUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 703,
+    "ordinal_hex": "0x02BF",
+    "name_label": "XamShowFriendsUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 705,
+    "ordinal_hex": "0x02C1",
+    "name_label": "XamShowKeyboardUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 709,
+    "ordinal_hex": "0x02C5",
+    "name_label": "XamShowAchievementsUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 711,
+    "ordinal_hex": "0x02C7",
+    "name_label": "XamShowMarketplaceUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 712,
+    "ordinal_hex": "0x02C8",
+    "name_label": "XamShowPlayersUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 714,
+    "ordinal_hex": "0x02CA",
+    "name_label": "XamShowMessageBoxUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 715,
+    "ordinal_hex": "0x02CB",
+    "name_label": "XamShowDeviceSelectorUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 717,
+    "ordinal_hex": "0x02CD",
+    "name_label": "XamShowGameInviteUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 725,
+    "ordinal_hex": "0x02D5",
+    "name_label": "XamShowGamerCardUIForXUID",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 729,
+    "ordinal_hex": "0x02D9",
+    "name_label": "XamShowDirtyDiscErrorUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 732,
+    "ordinal_hex": "0x02DC",
+    "name_label": "XamShowMessageBoxUIEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 743,
+    "ordinal_hex": "0x02E7",
+    "name_label": "XamShowMarketplaceDownloadItemsUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 748,
+    "ordinal_hex": "0x02EC",
+    "name_label": "XamIsUIActive",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 750,
+    "ordinal_hex": "0x02EE",
+    "name_label": "XamUserCreateAchievementEnumerator",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 757,
+    "ordinal_hex": "0x02F5",
+    "name_label": "XamReadTileToTexture",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 778,
+    "ordinal_hex": "0x030A",
+    "name_label": "XamParseGamerTileKey",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 780,
+    "ordinal_hex": "0x030C",
+    "name_label": "XamVoiceCreate",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XamVoiceCreate -> access denied",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 781,
+    "ordinal_hex": "0x030D",
+    "name_label": "XamVoiceHeadsetPresent",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XamVoiceHeadsetPresent -> 0",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 782,
+    "ordinal_hex": "0x030E",
+    "name_label": "XamVoiceSubmitPacket",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 783,
+    "ordinal_hex": "0x030F",
+    "name_label": "XamVoiceClose",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XamVoiceClose -> 0",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 790,
+    "ordinal_hex": "0x0316",
+    "name_label": "XamSessionCreateHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 791,
+    "ordinal_hex": "0x0317",
+    "name_label": "XamSessionRefObjByHandle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 792,
+    "ordinal_hex": "0x0318",
+    "name_label": "XamVoiceGetMicArrayStatus",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 854,
+    "ordinal_hex": "0x0356",
+    "name_label": "XamShowNuiGuideUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 971,
+    "ordinal_hex": "0x03CB",
+    "name_label": "XGetAVPack",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 972,
+    "ordinal_hex": "0x03CC",
+    "name_label": "XGetGameRegion",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 973,
+    "ordinal_hex": "0x03CD",
+    "name_label": "XGetLanguage",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 977,
+    "ordinal_hex": "0x03D1",
+    "name_label": "XGetVideoMode",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "XMediaFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1131,
+    "ordinal_hex": "0x046B",
+    "name_label": "XamShowNuiTroubleshooterUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1136,
+    "ordinal_hex": "0x0470",
+    "name_label": "XamShowNuiDeviceSelectorUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1143,
+    "ordinal_hex": "0x0477",
+    "name_label": "XamShowNuiMessageBoxUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1146,
+    "ordinal_hex": "0x047A",
+    "name_label": "XamShowNuiSigninUI",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1154,
+    "ordinal_hex": "0x0482",
+    "name_label": "XamXlfsInitializeUploadQueue",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1155,
+    "ordinal_hex": "0x0483",
+    "name_label": "XamXlfsUninitializeUploadQueue",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1156,
+    "ordinal_hex": "0x0484",
+    "name_label": "XamXlfsMountUploadQueueInstance",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1157,
+    "ordinal_hex": "0x0485",
+    "name_label": "XamXlfsUnmountUploadQueueInstance",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1166,
+    "ordinal_hex": "0x048E",
+    "name_label": "XamVoiceGetMicArrayUnderrunStatus",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1168,
+    "ordinal_hex": "0x0490",
+    "name_label": "XamVoiceGetMicArrayAudioEx",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1175,
+    "ordinal_hex": "0x0497",
+    "name_label": "XamVoiceIsActiveProcess",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XamVoiceIsActiveProcess -> 0",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1189,
+    "ordinal_hex": "0x04A5",
+    "name_label": "XamUserGetAgeGroup",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 1670,
+    "ordinal_hex": "0x0686",
+    "name_label": "XamXStudioRequest",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XamXStudioRequest -> echo request",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2017,
+    "ordinal_hex": "0x07E1",
+    "name_label": "XamGetActiveDashAppInfo",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2121,
+    "ordinal_hex": "0x0849",
+    "name_label": "XamReadBiometricData",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2122,
+    "ordinal_hex": "0x084A",
+    "name_label": "XamWriteBiometricData",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2147,
+    "ordinal_hex": "0x0863",
+    "name_label": "XamUserNuiEnableBiometric",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2149,
+    "ordinal_hex": "0x0865",
+    "name_label": "XamNuiCameraRememberFloor",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2153,
+    "ordinal_hex": "0x0869",
+    "name_label": "XamUserNuiGetUserIndex",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2154,
+    "ordinal_hex": "0x086A",
+    "name_label": "XamUserNuiGetEnrollmentIndex",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2157,
+    "ordinal_hex": "0x086D",
+    "name_label": "XamNuiCameraTiltSetCallback",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2160,
+    "ordinal_hex": "0x0870",
+    "name_label": "XamNuiCameraTiltGetStatus",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2163,
+    "ordinal_hex": "0x0873",
+    "name_label": "XamNuiIdentityGetSessionId",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2176,
+    "ordinal_hex": "0x0880",
+    "name_label": "XamNuiCameraElevationSetAngle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2177,
+    "ordinal_hex": "0x0881",
+    "name_label": "XamNuiCameraElevationGetAngle",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2179,
+    "ordinal_hex": "0x0883",
+    "name_label": "XamNuiCameraElevationStopMovement",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2181,
+    "ordinal_hex": "0x0885",
+    "name_label": "XamNuiGetDeviceStatus",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex",
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": "XamNuiGetDeviceStatus -> no-Kinect status",
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2197,
+    "ordinal_hex": "0x0895",
+    "name_label": "XamNuiCameraTiltReportStatus",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   },
+   {
+    "library": "xam.xex",
+    "ordinal": 2269,
+    "ordinal_hex": "0x08DD",
+    "name_label": "XamNuiGetDeviceSerialNumber",
+    "label_kind": "function",
+    "xex_kind": "function",
+    "imported_by": [
+     "SpeechFacade_default.xex"
+    ],
+    "version_mismatch": true,
+    "shim": null,
+    "status": "undetermined"
+   }
+  ]
+ }
+}
