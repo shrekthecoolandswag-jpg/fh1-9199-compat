@@ -189,7 +189,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
             missing_lines="KRNL support miss: 0x00C7",
         )
         plan = build_plan(import_report(), output)
-        self.assertTrue(plan["all_imports_resolved_and_verified"])
+        self.assertFalse(plan["all_imports_resolved_and_verified"])
         self.assertFalse(plan["installer_prerequisites_ready"])
         self.assertFalse(plan["ready_for_enabled_installer_build"])
 
