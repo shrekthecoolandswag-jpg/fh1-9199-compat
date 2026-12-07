@@ -21,6 +21,7 @@ static XAM_EXPORT_BASE_ORDINAL: AtomicU32 = AtomicU32::new(0);
 static XAM_EXPORT_SLOT_COUNT: AtomicU32 = AtomicU32::new(0);
 static XAM_EXPORT_EMPTY_SLOTS: AtomicU32 = AtomicU32::new(0);
 static LOG_WRITE_FAILURES: AtomicU32 = AtomicU32::new(0);
+static LOG_OPEN_FAILURES: AtomicU32 = AtomicU32::new(0);
 
 const LOOKUP_OK: u32 = 1;
 const LOOKUP_FAILED: u32 = 2;
@@ -111,7 +112,13 @@ fn log_value(handle: Handle, label: &[u8], value: u32) {
 
 fn open_usb_log() -> Option<Handle> {
     let path = b"\\Device\\Mass0\\fh1_9199_probe.log";
-    let name = AnsiString::new(path)?;
+    let name = match AnsiString::new(path) {
+        Some(value) => value,
+        None => {
+            LOG_OPEN_FAILURES.fetch_add(1, Ordering::Relaxed);
+            return None;
+        }
+    };
     let attributes = ObjectAttributes {
         root_directory: Handle::NULL,
         object_name: &name,
@@ -135,6 +142,7 @@ fn open_usb_log() -> Option<Handle> {
     if status.is_success() && !handle.is_null() {
         Some(handle)
     } else {
+        LOG_OPEN_FAILURES.fetch_add(1, Ordering::Relaxed);
         None
     }
 }
@@ -396,6 +404,11 @@ pub extern "C" fn FH1GetStartupLogWriteFailures() -> u32 {
     LOG_WRITE_FAILURES.load(Ordering::Relaxed)
 }
 
+#[unsafe(no_mangle)]
+pub extern "C" fn FH1GetStartupLogOpenFailures() -> u32 {
+    LOG_OPEN_FAILURES.load(Ordering::Relaxed)
+}
+
 extern "C" fn module_main(_module: u32, reason: u32, _reserved: u32) -> Boolean {
     match DllEntryReason::from_raw(reason) {
         Some(DllEntryReason::ProcessAttach) => {
@@ -414,6 +427,7 @@ extern "C" fn module_main(_module: u32, reason: u32, _reserved: u32) -> Boolean 
             if let Some(handle) = log {
                 log_value(handle, b"Startup inspection status=", status);
                 log_value(handle, b"USB log write failures=", LOG_WRITE_FAILURES.load(Ordering::Relaxed));
+                log_value(handle, b"USB log open failures=", LOG_OPEN_FAILURES.load(Ordering::Relaxed));
                 unsafe { NtClose(handle) };
             }
             Boolean::from(true)
