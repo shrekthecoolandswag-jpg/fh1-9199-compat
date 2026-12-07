@@ -101,7 +101,7 @@ could, in principle, be supplied by a verified export overlay. The other
 sixteen ordinals are outside the table entirely. The existing slot-fill helper
 cannot service those ordinals; a separate table-extension or importing-XEX
 ordinal-remap design would be required, and neither is implemented or
-validated. This is a major blocker beyond the 32 missing XAM slots.
+validated. This is a major blocker independent of the 32 provisional XAM slot candidates.
 
 ## Candidate SHA-2 ABI dossier
 
@@ -255,10 +255,13 @@ Not established:
   https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xam/xam_table.inc
 
 
-## Candidate cross-check against the reconstructed 9199 XAM slots
+## Provisional candidate cross-check against the recorded 9199 XAM slots
 
-The separate FH1 import audit and reconstructed 2.0.9199.0 XAM inventory allow a
-useful *ordinal-level* comparison for the candidates above. The following
+The separate FH1 import audit and currently recorded 2.0.9199.0 XAM inventory
+allow an ordinal-level comparison for the candidates above. The XAM inventory
+is provisional: its source image/decode has not been reproduced from the
+supplied base XAM XEX, whose first-block LZX digest check currently fails.
+Consequently, the slot states below are not confirmed retail-9199 availability. The following
 candidate ordinals are among the audited FH1 XAM imports:
 
 | Candidate API name (public map) | Ordinal | Reconstructed 9199 slot | Current interpretation |
@@ -272,11 +275,10 @@ candidate ordinals are among the audited FH1 XAM imports:
 | `XamVoiceSubmitPacket` | `0x030E` | Populated | Slot exists, but retail-9199 identity and ABI are not proven |
 | `XamVoiceClose` | `0x030F` | Populated | Slot exists, but retail-9199 identity and ABI are not proven |
 
-Important: "populated" means only that the reconstructed export table has a
-nonzero slot at that ordinal. It does not validate the API name, function
-signature, calling convention, or behavior. Likewise, an empty slot plus a
-public-source API-name mapping is strong prioritization evidence, not proof
-that the retail 9199 loader expects that same API at that ordinal.
+Important: "populated" means only that the provisional reconstructed export
+table has a nonzero slot at that ordinal. It does not validate the API name, function
+signature, calling convention, or behavior. Likewise, an empty slot plus a public-source API-name mapping is only a
+prioritization lead, not proof of retail-9199 availability or API identity.
 
 This comparison narrows the next semantic review: first resolve the four
 empty-slot speech/NUI candidates, then verify the four populated voice slots
