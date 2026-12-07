@@ -33,7 +33,7 @@ class PluginStartupSourceTests(unittest.TestCase):
         )
         array_body = source.split("FH1_XAM_UNAVAILABLE_ORDINALS", 1)[1]
         array_body = array_body.split("= [", 1)[1].split("];", 1)[0]
-        ordinals = [int(value) for value in re.findall(r"\\d+", array_body)]
+        ordinals = [int(value) for value in re.findall(r"\d+", array_body)]
         inventory = json.loads(
             (ROOT / "data" / "9199_import_availability.json").read_text(
                 encoding="utf-8"
