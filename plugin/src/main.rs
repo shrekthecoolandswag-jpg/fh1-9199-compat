@@ -43,6 +43,12 @@ const FH1_XAM_UNAVAILABLE_ORDINALS: [u16; 32] = [
     2160, 2163, 2176, 2177, 2179, 2181, 2197, 2269,
 ];
 
+const FH1_KERNEL_UNAVAILABLE_ORDINALS: [u16; 22] = [
+    781, 784, 785, 786, 788, 789,
+    799, 800, 801, 802, 803, 804, 818, 820, 821, 844,
+    845, 848, 849, 851, 853, 855,
+];
+
 fn read_be32(address: u32) -> Option<u32> {
     if address == 0 || (address & 3) != 0 {
         return None;
@@ -131,11 +137,23 @@ fn open_usb_log() -> Option<Handle> {
     }
 }
 
-fn log_xam_ordinal_state(handle: Handle, ordinal: u16, state: &[u8]) {
-    let mut buffer = [0u8; 40];
-    let prefix = b"FH1 XAM import 0x";
-    buffer[..prefix.len()].copy_from_slice(prefix);
-    let mut n = prefix.len();
+fn log_import_ordinal_state(handle: Handle, label: &[u8], ordinal: u16, state: &[u8]) {
+    let mut buffer = [0u8; 48];
+    let mut n = 0usize;
+    for byte in b"FH1 " {
+        buffer[n] = *byte;
+        n += 1;
+    }
+    for byte in label {
+        if n >= buffer.len() - 16 { break; }
+        buffer[n] = *byte;
+        n += 1;
+    }
+    for byte in b" import 0x" {
+        if n >= buffer.len() - 10 { break; }
+        buffer[n] = *byte;
+        n += 1;
+    }
     let digits = b"0123456789ABCDEF";
     for shift in (0..4).rev() {
         buffer[n] = digits[((ordinal as u32 >> (shift * 4)) & 0xF) as usize];
@@ -144,29 +162,32 @@ fn log_xam_ordinal_state(handle: Handle, ordinal: u16, state: &[u8]) {
     buffer[n] = b' ';
     n += 1;
     for byte in state {
-        if n >= buffer.len() {
-            break;
-        }
+        if n >= buffer.len() { break; }
         buffer[n] = *byte;
         n += 1;
     }
     log_write(handle, &buffer[..n]);
 }
 
-fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
+fn inspect_module(module_name: &'static [u8], label: &[u8], log: Option<Handle>) -> u32 {
+    if let Some(handle) = log {
+        log_write(handle, label);
+        log_write(handle, b" module export-table inspection begin");
+    }
+
     let mut module_handle = 0u32;
     let status = unsafe {
-        XexGetModuleHandle(c"xam.xex".as_ptr().cast(), &mut module_handle)
+        XexGetModuleHandle(module_name.as_ptr().cast(), &mut module_handle)
     };
     if !status.is_success() || module_handle == 0 {
         if let Some(handle) = log {
-            log_write(handle, b"XAM module lookup: FAILED");
+            log_write(handle, b"Module lookup: FAILED");
         }
         return LOOKUP_FAILED;
     }
 
     if let Some(handle) = log {
-        log_write(handle, b"XAM module lookup: OK");
+        log_write(handle, b"Module lookup: OK");
     }
 
     let entry = module_handle;
@@ -187,11 +208,9 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
         return LOADER_ENTRY_INVALID;
     }
 
-    XAM_IMAGE_BASE.store(image_base, Ordering::Relaxed);
-    XAM_IMAGE_SIZE.store(image_size, Ordering::Relaxed);
     if let Some(handle) = log {
-        log_value(handle, b"XAM image base=", image_base);
-        log_value(handle, b"XAM image size=", image_size);
+        log_value(handle, b"Image base=", image_base);
+        log_value(handle, b"Image size=", image_size);
     }
 
     let magic = match read_be32(xex_header) {
@@ -268,13 +287,11 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
     if slot_count > 0x1_0000 - base_ordinal
         || slot_count as u64 * 4
             > image_end - table_address as u64 - XEX_EXPORT_HEADER_SIZE as u64
-        || (image_base_word << 16) != image_base
     {
-        return if (image_base_word << 16) != image_base {
-            EXPORT_IMAGE_MISMATCH
-        } else {
-            EXPORT_TABLE_INVALID
-        };
+        return EXPORT_TABLE_INVALID;
+    }
+    if (image_base_word << 16) != image_base {
+        return EXPORT_IMAGE_MISMATCH;
     }
 
     let mut empty_slots = 0u32;
@@ -289,20 +306,30 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
         }
     }
 
-    XAM_EXPORT_TABLE.store(table_address, Ordering::Relaxed);
-    XAM_EXPORT_BASE_ORDINAL.store(base_ordinal, Ordering::Relaxed);
-    XAM_EXPORT_SLOT_COUNT.store(slot_count, Ordering::Relaxed);
-    XAM_EXPORT_EMPTY_SLOTS.store(empty_slots, Ordering::Relaxed);
+    if label == b"XAM" {
+        XAM_IMAGE_BASE.store(image_base, Ordering::Relaxed);
+        XAM_IMAGE_SIZE.store(image_size, Ordering::Relaxed);
+        XAM_EXPORT_TABLE.store(table_address, Ordering::Relaxed);
+        XAM_EXPORT_BASE_ORDINAL.store(base_ordinal, Ordering::Relaxed);
+        XAM_EXPORT_SLOT_COUNT.store(slot_count, Ordering::Relaxed);
+        XAM_EXPORT_EMPTY_SLOTS.store(empty_slots, Ordering::Relaxed);
+    }
+
     if let Some(handle) = log {
+        log_value(handle, b"Image export table=", table_address);
+        log_value(handle, b"Export base ordinal=", base_ordinal);
+        log_value(handle, b"Export slot count=", slot_count);
+        log_value(handle, b"Empty export slots=", empty_slots);
+        let ordinals: &[u16] = if label == b"XAM" {
+            &FH1_XAM_UNAVAILABLE_ORDINALS
+        } else {
+            &FH1_KERNEL_UNAVAILABLE_ORDINALS
+        };
         let mut fh1_empty = 0u32;
         let mut fh1_occupied = 0u32;
         let mut fh1_outside = 0u32;
-        log_value(handle, b"XAM export table=", table_address);
-        log_value(handle, b"XAM export base ordinal=", base_ordinal);
-        log_value(handle, b"XAM export slot count=", slot_count);
-        log_value(handle, b"XAM empty export slots=", empty_slots);
-        for ordinal in FH1_XAM_UNAVAILABLE_ORDINALS {
-            let ordinal32 = ordinal as u32;
+        for ordinal in ordinals {
+            let ordinal32 = *ordinal as u32;
             let state = if ordinal32 < base_ordinal
                 || ordinal32 >= base_ordinal + slot_count
             {
@@ -323,12 +350,12 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
                     None => &b"read-error"[..],
                 }
             };
-            log_xam_ordinal_state(handle, ordinal, state);
+            log_import_ordinal_state(handle, label, *ordinal, state);
         }
-        log_value(handle, b"FH1 XAM empty imports=", fh1_empty);
-        log_value(handle, b"FH1 XAM occupied imports=", fh1_occupied);
-        log_value(handle, b"FH1 XAM out-of-range imports=", fh1_outside);
-        log_write(handle, b"XAM export table inspection: PASS");
+        log_value(handle, b"FH1 empty imports=", fh1_empty);
+        log_value(handle, b"FH1 occupied imports=", fh1_occupied);
+        log_value(handle, b"FH1 out-of-range imports=", fh1_outside);
+        log_write(handle, b"Module export-table inspection: PASS");
     }
     LOOKUP_OK
 }
@@ -375,10 +402,16 @@ extern "C" fn module_main(_module: u32, reason: u32, _reserved: u32) -> Boolean 
             if let Some(handle) = log {
                 log_write(handle, b"FH1 startup XAM inspection begin");
             }
-            let status = inspect_loaded_xam(log);
+            let kernel_status = inspect_module(b"xboxkrnl.exe\\0", b"KRNL", log);
+            let xam_status = inspect_module(b"xam.xex\\0", b"XAM", log);
+            let status = if kernel_status != LOOKUP_OK {
+                kernel_status
+            } else {
+                xam_status
+            };
             XAM_INSPECTION_STATUS.store(status, Ordering::Relaxed);
             if let Some(handle) = log {
-                log_value(handle, b"XAM inspection status=", status);
+                log_value(handle, b"Startup inspection status=", status);
                 log_value(handle, b"USB log write failures=", LOG_WRITE_FAILURES.load(Ordering::Relaxed));
                 unsafe { NtClose(handle) };
             }
