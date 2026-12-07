@@ -106,12 +106,3 @@ jobs:
           assert module["all_iat_thunk_ordinals_match"], "IAT/thunk ordinal mismatch"
           print("Probe import audit self-test passed:", module["import_count"], "imports")
           PY
-
-      - name: Upload probe and audit report
-        uses: actions/upload-artifact@v4
-        with:
-          name: fh1-9199-compat-pretest
-          path: |
-            out/fh1_9199_export_probe.xex
-            out/probe-import-audit.json
-          if-no-files-found: error
