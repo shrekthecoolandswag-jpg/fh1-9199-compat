@@ -89,3 +89,77 @@ document. The export overlay and candidate shims remain inert. The installer
 gate stays disabled, and the per-ordinal retail identity allowlist stays
 empty. This finding improves the loader architecture hypothesis but does not
 make a compatibility patch installable.
+
+
+## Follow-up: module coverage and hook-chain constraints
+
+A closer read of the public DashLaunch implementation sharpens two points.
+
+### What the three FH1 images tell us
+
+| FH1 image | Public evidence for reaching the image loader | What is still unproven |
+|---|---|---|
+| `default.xex` | It is the title's primary executable and therefore enters through the system title-image load/start path. XPatch360's description of `XexStartExecutable` places that later start hook after the title image and imports have loaded. | The exact retail-9199 caller chain from title launch into `XexpLoadImage` has not been recovered from the target kernel/XAM image. |
+| `XMediaFacade_default.xex` | The FH1 import audit records `XexLoadImage` in the main title's kernel imports, and the public FH1 source describes the media facade being loaded as a separate image. DashLaunch locates its internal loader hook by following the kernel's `XexLoadImage` ordinal-409 import. | The exact callsite and whether this facade load takes the same internal branch on the user's installed 9199 build remain unverified. |
+| `SpeechFacade_default.xex` | Same public evidence: the main title loads a separate speech facade, and the audited main image imports `XexLoadImage`. | Its exact callsite and per-load ordering relative to XAM import resolution remain unverified. |
+
+The strongest defensible conclusion is that all three are expected to be
+processed as XEX image loads, and the two facade loads have a direct
+`XexLoadImage` dependency in the audited title. This makes the
+`XexpLoadImage` route a credible common-path hypothesis. It is **not yet a
+proof** that the three FH1 images enter one identical hook invocation path on
+retail 9199. In particular, the public sources do not establish whether the
+title's initial executable path calls the same internal routine as the
+facade's explicit `XexLoadImage` calls.
+
+### Why a second independent detour is not safe chaining
+
+DashLaunch's public `hookFunctionStart` implementation replaces the first
+four instructions at the target entry with a jump to its hook. It copies the
+four displaced instructions into a private save stub, relocates linked
+branches where needed, and stores the original words in a caller-owned array.
+The XEX hook then calls its private `XexpLoadImageSave` trampoline.
+
+That design is a single-owner inline detour, not a published multi-subscriber
+hook interface. The trampoline and hook state are private to DashLaunch's
+XEX-hook translation unit. A second plugin that writes another detour at the
+same entry would overwrite the DashLaunch branch or create an ordering-
+dependent trampoline chain. Neither outcome is approved.
+
+A safe integration therefore needs one of these forms, in descending order
+of confidence:
+
+1. **DashLaunch-side cooperation:** add a documented pre-load callback to
+   the existing `XexpLoadImageHook`, with a defined callback ABI, lifetime,
+   reentrancy rules, and a guaranteed call position before the original
+   loader begins import resolution.
+2. **A supported hook-chain facility:** use an existing, verified dispatcher
+   that owns the entry and explicitly chains callbacks. No such facility has
+   been identified in the reviewed public source.
+3. **A separately verified kernel loader extension point:** only if exact
+   9199 disassembly proves it is distinct from the DashLaunch-owned entry,
+   runs before import binding, and can be installed without racing or
+   replacing existing hooks.
+
+The project must not implement option 2 or 3 by guessing at function
+addresses, copying DashLaunch's trampoline, or patching the entry a second
+time. The existing `Usb:\\Apps\\xadapter\\xa.xex` plugin and
+`launch.ini` remain untouched; this research requires no console test or
+configuration change.
+
+### Updated conclusion
+
+- **Loader order:** partially constrained by source-level evidence, not yet
+  proven for retail 9199. DashLaunch's wrapper performs its pre-load work
+  before calling its saved original; the original's internal import-binding
+  sequence is still unknown.
+- **Module coverage:** both facade modules have a documented explicit
+  `XexLoadImage` route; the main executable's exact route still needs
+  target-build confirmation. A common path is plausible, not certified.
+- **Safe chaining:** no plugin-to-plugin chain API is visible in the reviewed
+  DashLaunch hook implementation. The current safe decision is to require
+  DashLaunch cooperation or a separately proven extension point, and to
+  reject a second blind inline detour.
+
+No hook code, patch bytes, installer activation, or per-ordinal approvals
+result from this analysis.
