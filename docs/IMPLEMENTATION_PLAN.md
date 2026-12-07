@@ -4,13 +4,13 @@
 
 1. Use public FH1 reverse-engineering evidence to identify the documented modules, API paths, and known import candidates.
 2. Record the known disc-revision mismatch: the public Pinyon Shift analysis uses USA MS-2505 version 0.0.0.10 (media ID 2DC7007B), while the previously documented Europe/Asia disc is version 0.0.0.7 (media ID 2B7A1346).
-3. Keep `tools/xex_import_audit.py` as the local-only path for an exact module manifest if the relevant XEX files become available in a local analysis environment. Do not require the user to upload copyrighted executables.
-4. Use `tools/generate_probe_imports.py` on the local audit report to replace the probe's provisional candidate header with the exact unique imports from the audited three-module set.
-5. Do not treat the public candidate list as the exact import manifest for the user's disc revision.
+3. The supplied three XEX modules have been locally audited; their import records and IAT/thunk ordinal pairs were structurally valid. Their hashes are recorded in the project research notes. Do not assume those inputs identify every regional/revision variant.
+4. The exact unique-import manifest was generated from those three audited modules and used for offline export-table comparison. The raw copyrighted XEX files and full local audit output are not committed.
+5. Do not treat the public candidate list as the exact import manifest for a different disc revision.
 
 ## Phase 2 — establish exact 9199 exports
 
-Current progress: the standalone probe now builds successfully as an Xbox 360 XEX in CI. Its physical-console run remains outstanding; until then, there is no exact 9199 export inventory.
+Current progress: the kernel 9199 export inventory and reconstructed XAM 2.0.9199.0 export inventory have been analyzed offline. The standalone probe also builds in CI and has been run on the console, but earlier probe attempts ended in console failures and did not produce an accepted complete inventory. Offline slot presence is not runtime resolver proof or API identity proof.
 
 Preferred evidence order:
 
@@ -41,21 +41,29 @@ A post-load IAT patch is insufficient if the stock loader rejects the module bef
 
 ## Phase 5 — shims
 
-Source-backed candidate shims now exist for the confirmed FH1 no-device paths:
-- `XamNuiGetDeviceStatus` zeroes the 24-byte status structure and returns the
-  documented no-device result;
-- `XamXStudioRequest` leaves the output untouched and preserves the request
-  value in the return register;
-- XAM app `0xFE`, message `0x2B003` succeeds through synchronous and immediate
-  overlapped XMsg entry points, while unrelated messages are forwarded.
+Candidate shim code exists, but none of its API contracts is approved for
+retail 9199.
 
-These helpers have host tests and a synthetic in-title self-test, but are not
-installed into XAM. The four voice stubs (`XamVoiceIsActiveProcess`,
-`XamVoiceCreate`, `XamVoiceClose`, and `XamVoiceHeadsetPresent`) follow the
-published Xenia no-voice contracts. Do not add `XamVoiceSubmitPacket`,
-`XamVoiceGetMicArrayStatus`, or other speculative APIs until their exact ABI and
-semantics are verified. Final shim selection depends on the verified FH1 import
-manifest and retail-9199 export inventory.
+- `XamNuiGetDeviceStatus`: Xenia confirms a 24-byte status structure with its
+  status field at offset 12 and a no-device state. FH1 ReImagined documents a
+  return value of `0xC0050006`, while the inspected Xenia stub is void and does
+  not explicitly set r3. The retail return-register contract is unresolved.
+- `XamXStudioRequest`: FH1 ReImagined documents request `0x1003` polling and
+  an unanswered request with r3 preserved. This is reference behavior, not a
+  verified retail-9199 ABI.
+- XAM app `0xFE`, message `0x2B003`: FH1 ReImagined documents a success
+  response for this exact pair and forwarding of unrelated messages. The
+  retail XMsg entry-point signatures and overlapped completion semantics remain
+  unverified.
+- `XamVoiceIsActiveProcess`, `XamVoiceCreate`, `XamVoiceClose`, and
+  `XamVoiceHeadsetPresent`: these follow published Xenia no-voice stubs only;
+  retail identity, ABI, and title-specific expectations remain unverified.
+
+These helpers have host tests and synthetic self-tests, but are not installed
+into XAM. Do not add `XamVoiceSubmitPacket`, `XamVoiceGetMicArrayStatus`, or
+other speculative APIs until their exact ABI and semantics are verified.
+Final shim selection depends on the exact FH1 import manifest, retail-9199
+export identity evidence, and a proven pre-import integration path.
 
 Every integrated shim needs:
 - verified calling convention and signature;
