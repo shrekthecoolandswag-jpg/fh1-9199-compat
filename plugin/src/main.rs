@@ -258,17 +258,17 @@ fn inspect_module(module_name: &'static [u8], label: &[u8], log: Option<Handle>)
         Some(value) if value != 0 => value,
         _ => return EXPORT_BOUNDS_INVALID,
     };
+    if table_address < image_base
+        || table_address as u64 + XEX_EXPORT_HEADER_SIZE as u64 > image_end
+    {
+        return EXPORT_BOUNDS_INVALID;
+    }
     let table_page_protection = unsafe {
         MmQueryAddressProtect(table_address & !0xFFF)
     }.bits();
     let pointer_page_protection = unsafe {
         MmQueryAddressProtect(table_field & !0xFFF)
     }.bits();
-    if table_address < image_base
-        || table_address as u64 + XEX_EXPORT_HEADER_SIZE as u64 > image_end
-    {
-        return EXPORT_BOUNDS_INVALID;
-    }
 
     let table_magic0 = read_be32(table_address);
     let table_magic1 = table_address.checked_add(4).and_then(read_be32);
