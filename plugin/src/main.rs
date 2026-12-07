@@ -18,6 +18,7 @@ static XAM_EXPORT_TABLE: AtomicU32 = AtomicU32::new(0);
 static XAM_EXPORT_BASE_ORDINAL: AtomicU32 = AtomicU32::new(0);
 static XAM_EXPORT_SLOT_COUNT: AtomicU32 = AtomicU32::new(0);
 static XAM_EXPORT_EMPTY_SLOTS: AtomicU32 = AtomicU32::new(0);
+static LOG_WRITE_FAILURES: AtomicU32 = AtomicU32::new(0);
 
 const LOOKUP_OK: u32 = 1;
 const LOOKUP_FAILED: u32 = 2;
@@ -53,6 +54,7 @@ fn read_be32(address: u32) -> Option<u32> {
 
 fn log_write(handle: Handle, line: &[u8]) {
     if line.len() > 120 {
+        LOG_WRITE_FAILURES.fetch_add(1, Ordering::Relaxed);
         return;
     }
     let mut buffer = [0u8; 128];
@@ -73,7 +75,9 @@ fn log_write(handle: Handle, line: &[u8]) {
             core::ptr::null(),
         )
     };
-    let _ = status.is_success() && io.information == length;
+    if !status.is_success() || io.information != length {
+        LOG_WRITE_FAILURES.fetch_add(1, Ordering::Relaxed);
+    }
 }
 
 fn log_value(handle: Handle, label: &[u8], value: u32) {
@@ -359,6 +363,11 @@ pub extern "C" fn FH1GetStartupXamEmptyExportSlots() -> u32 {
     XAM_EXPORT_EMPTY_SLOTS.load(Ordering::Relaxed)
 }
 
+#[unsafe(no_mangle)]
+pub extern "C" fn FH1GetStartupLogWriteFailures() -> u32 {
+    LOG_WRITE_FAILURES.load(Ordering::Relaxed)
+}
+
 extern "C" fn module_main(_module: u32, reason: u32, _reserved: u32) -> Boolean {
     match DllEntryReason::from_raw(reason) {
         Some(DllEntryReason::ProcessAttach) => {
@@ -370,6 +379,7 @@ extern "C" fn module_main(_module: u32, reason: u32, _reserved: u32) -> Boolean 
             XAM_INSPECTION_STATUS.store(status, Ordering::Relaxed);
             if let Some(handle) = log {
                 log_value(handle, b"XAM inspection status=", status);
+                log_value(handle, b"USB log write failures=", LOG_WRITE_FAILURES.load(Ordering::Relaxed));
                 unsafe { NtClose(handle) };
             }
             Boolean::from(true)
