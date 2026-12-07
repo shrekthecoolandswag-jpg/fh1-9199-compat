@@ -51,14 +51,85 @@ Source:
 Therefore `XexStartExecutable` is explicitly ruled out as the mechanism for
 repairing a missing import that prevents the title from loading.
 
-## Current loader-hook decision
+## Previous loader-hook decision (superseded by startup-overlay research)
 
 | Candidate point | Evidence | Can it repair a missing initial import? | Decision |
 |---|---|---|---|
-| DashLaunch plugin process attach | Runs during startup, before later title launches | Not by itself; plugin attach is not the title import resolver | Too early in lifecycle, but no loader interception proven |
+| DashLaunch plugin process attach | Runs during startup while XAM is already available | Potentially yes, by preparing XAM exports before later title loads | Preferred research route; export-table access/protection still unverified |
 | `XexStartExecutable` | Public hook documentation says title imports are already loaded | No | Reject for missing-import repair |
-| DashLaunch's internal `XexpLoadImage` hook | DashLaunch hooks it on 9199 and calls the original loader after its wrapper preamble | Plausible only if the preamble can safely modify XAM before import resolution | Best research lead; not approved |
+| DashLaunch's internal `XexpLoadImage` hook | DashLaunch owns a single-subscriber detour | Not needed if a startup overlay is installed earlier | Do not add a second detour; callback only if startup overlay proves impossible |
 | Post-load module export overlay | Requires module already loaded | No, if initial binding failed | Reject as sole missing-import solution |
+
+## New route to investigate: pre-title XAM export overlay at plugin startup
+
+The startup ordering above exposes a simpler possibility than a second
+XexpLoadImage hook. DashLaunch's own launchStartup runs during its DLL
+process attach and calls XAM APIs, including XamUpdateGetCurrentSystemVersion,
+before the first-run path loads configured plugins. The first-run path then
+loads each configured plugin with XexLoadImage from inside the DashLaunch
+loader wrapper, before that wrapper calls its saved original loader for the
+dashboard image.
+
+This means the XAM module is already available when DashLaunch begins loading
+plugins: DashLaunch itself has already resolved and is executing XAM imports.
+A resident plugin's process-attach routine can therefore potentially:
+
+1. obtain the already-loaded xam.xex module handle;
+2. locate and validate its export table;
+3. fill only independently verified empty ordinal slots with resident shim
+   entry points;
+4. leave the overlay in place before the user later launches FH1.
+
+If this ordering is confirmed for the installed DashLaunch build, this design
+does not require a second detour, a callback into DashLaunch's private
+trampoline, or interception of the retail import-binding routine. The loader
+would simply see the prepared XAM export table when FH1 is loaded later.
+
+### What the source establishes
+
+- DllMain(DLL_PROCESS_ATTACH) calls launchStartup.
+- launchStartup invokes XAM-dependent functions before plugin loading.
+- XexHook is installed during startup.
+- The first-run dashboard-load path calls loadPlugins before the saved
+  original XexpLoadImage.
+- loadPlugins calls XexLoadImage for each configured plugin.
+
+Pinned source reviewed:
+- https://github.com/XeFreedom/DashLaunch/blob/f57eca9ba6dbba15dbdb226059fa94ad0dfaee98/dll/launch.c
+- https://github.com/XeFreedom/DashLaunch/blob/f57eca9ba6dbba15dbdb226059fa94ad0dfaee98/dll/hooks/XexHook.c
+
+### What is not yet proven
+
+- The user's installed DashLaunch binary matches the reviewed source closely
+  enough for this exact startup ordering.
+- The xam.xex export table is writable from a plugin's process-attach
+  context, or which verified 9199 API can safely change its page protection.
+- The live export-table layout and page protections match the reconstructed
+  XAM image used by offline analysis.
+- The resident plugin's code address can be represented safely as an XAM
+  export-table relative target and remains resident for the title's lifetime.
+- The user's existing plugin arrangement provides a way to load the
+  compatibility module without replacing or changing the existing adapter
+  plugin or launch.ini.
+
+The existing XexGetModuleHandle("xam.xex") helper currently checks only
+that the module handle is non-null; it deliberately does not dereference the
+loader entry. The export-table parsing helper is host-tested, but no startup
+overlay is enabled. The memory-protection helper ordinals and every candidate
+API identity/ABI remain unverified. Therefore this is a promising integration
+architecture, not permission to patch the live table yet.
+
+### Updated architecture decision
+
+The preferred integration research target is now a pre-title XAM export
+overlay installed by an early resident plugin, not a second hook on
+XexpLoadImage. The loader-hook research remains useful for understanding
+module loads, but a loader callback may be unnecessary if the XAM table can be
+prepared before any FH1 image is loaded.
+
+No export slots are changed by the current plugin. The installer activation
+gate remains disabled, the per-ordinal verification allowlist remains empty,
+and no console test or launch.ini change is requested.
 
 ## Evidence still required
 
@@ -105,10 +176,10 @@ A closer read of the public DashLaunch implementation sharpens two points.
 
 The strongest defensible conclusion is that all three are expected to be
 processed as XEX image loads, and the two facade loads have a direct
-`XexLoadImage` dependency in the audited title. This makes the
-`XexpLoadImage` route a credible common-path hypothesis. It is **not yet a
-proof** that the three FH1 images enter one identical hook invocation path on
-retail 9199. In particular, the public sources do not establish whether the
+`XexLoadImage` dependency in the audited title. A pre-title XAM export overlay
+would cover all later FH1 image loads without depending on which internal
+loader path each one uses. It is **not yet proven** that the plugin can safely
+write the live XAM table at startup. In particular, the public sources do not establish whether the
 title's initial executable path calls the same internal routine as the
 facade's explicit `XexLoadImage` calls.
 
@@ -161,7 +232,7 @@ configuration change.
   DashLaunch cooperation or a separately proven extension point, and to
   reject a second blind inline detour.
 
-No hook code, patch bytes, installer activation, or per-ordinal approvals
+No hook code, export-slot writes, installer activation, or per-ordinal approvals
 result from this analysis.
 
 
