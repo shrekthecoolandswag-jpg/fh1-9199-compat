@@ -505,7 +505,7 @@ int main(void)
     MODULE_HANDLE kernel = 0, xam = 0;
     long kernel_status, xam_status;
 
-    if (!FH1UsbLogOpen()) return 3;
+    if (!FH1UsbLogOpenAppend()) return 3;
     queue_ascii("FH1 9199 export probe starting; USB log open");
 
     g_probe_status[1] = 1;
