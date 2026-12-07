@@ -199,3 +199,14 @@ populated slots in the reconstructed 9199 XAM table. Xenia provides
 reference-level no-voice contracts, but retail 9199 export identity and ABI
 remain unverified. These are identity checks, not newly discovered missing
 exports; preserve their slots until exact identity is established.
+
+
+## Remaining voice API evidence boundary
+
+The remaining two voice candidates are documented in
+[`VOICE_UNRESOLVED_API_DOSSIERS.md`](VOICE_UNRESOLVED_API_DOSSIERS.md):
+`XamVoiceSubmitPacket` (0x030E) and `XamVoiceGetMicArrayStatus` (0x0318).
+The reviewed Xenia voice implementation does not supply their contracts, and
+the reviewed FH1 reference code does not establish their signatures or
+no-device behavior. The former has a populated reconstructed 9199 slot; the
+latter has an empty slot. Neither is approved for a shim.
