@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-Current documentation commits: 2389ea0 (static CI passed, workflow 47732426288) and f011a0b (documentation-only follow-up; no matching push workflow was triggered). The latest branch head is f011a0b.
+Static CI passed for documentation correction 2389ea0 (workflow 47732426288). The later documentation and workflow-safety commits are recorded below; docs-only changes do not trigger the build workflow. Latest branch head recorded here: 05ef25a.
 
 ## Current six-part fix status
 
@@ -73,9 +73,10 @@ XEX import binding depends on module export tables and ordinal resolution. A gen
 A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 (`UsbdIsDeviceAuthenticated`) is not publicly exported on 9199; it uses a private 9199 address instead. This illustrates why export presence must be checked per build.
 
 A standalone diagnostic XEX has been built in CI with the pinned
-Xenon Forge toolchain. The current workflow artifact is limited to the probe
-XEX and its parser self-audit JSON; the previously generated fixed-address
-loader-patch fragment has been removed from the artifact. The probe's earlier
+Xenon Forge toolchain. The workflow still builds the legacy probe XEX and runs its parser self-audit
+inside CI, but no longer publishes a downloadable probe artifact. The
+previously generated fixed-address loader-patch fragment was removed from the
+workflow earlier. The probe's earlier
 runtime reporting design used XAM notifications and is not the user's
 requested USB-file logging implementation.
 
