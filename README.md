@@ -51,7 +51,7 @@ The project intentionally does not globally spoof the kernel version. See [the c
 
 ## Diagnostic status
 
-The previous standalone probe used XAM notifications and debug output, not the requested USB log. Its source is retained only as historical research, is not published as a downloadable artifact, and must not be run on the console. The build workflow is being retired separately from the compatibility work. See [runtime-probe status](docs/RUNTIME_PROBE.md).
+The diagnostic source now writes to the USB mass-storage root through the native kernel file APIs. CI is compiling and parsing this XEX only; no downloadable artifact is published, and no console run is requested. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md).
 
 ## Safety and scope
 
