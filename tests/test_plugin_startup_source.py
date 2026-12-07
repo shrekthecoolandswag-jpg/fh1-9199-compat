@@ -14,6 +14,8 @@ class PluginStartupSourceTests(unittest.TestCase):
         self.assertIn("read_be32", source)
         self.assertIn("XEX_EXPORT_MAGIC_0", source)
         self.assertIn("XEX_SECURITY_EXPORT_TABLE_OFFSET", source)
+        self.assertIn("FH1_XAM_UNAVAILABLE_ORDINALS: [u16; 32]", source)
+        self.assertIn("log_xam_ordinal_state", source)
         self.assertNotIn("FH1PatchEmptyXexExportSlot", source)
         self.assertNotIn("FH1SetXexExportSlotValue", source)
         self.assertNotIn("FH1ApplyXamShimInstallPlan", source)
