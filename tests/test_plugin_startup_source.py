@@ -11,12 +11,16 @@ class PluginStartupSourceTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn('XexGetModuleHandle(c"xam.xex"', source)
-        self.assertIn("FH1GetLoadedModuleImageInfo", source)
-        self.assertIn("FH1GetModuleExportTableBounds", source)
-        self.assertIn("FH1GetXexExportTableInfo", source)
+        self.assertIn("read_be32", source)
+        self.assertIn("XEX_EXPORT_MAGIC_0", source)
+        self.assertIn("XEX_SECURITY_EXPORT_TABLE_OFFSET", source)
         self.assertNotIn("FH1PatchEmptyXexExportSlot", source)
         self.assertNotIn("FH1SetXexExportSlotValue", source)
         self.assertNotIn("FH1ApplyXamShimInstallPlan", source)
+        self.assertNotIn("MmSetAddressProtect", source)
+        self.assertIn("NtCreateFile", source)
+        self.assertIn("NtWriteFile", source)
+        self.assertIn("NtClose", source)
 
     def test_plugin_logs_startup_summary_to_usb(self):
         source = (ROOT / "plugin" / "src" / "main.rs").read_text(
