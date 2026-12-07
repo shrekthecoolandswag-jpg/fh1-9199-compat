@@ -13,16 +13,16 @@ On process attach, the module:
 3. validates each live export-table address, signature, and bounds;
 4. reads each table's base ordinal, slot count, and empty-slot count;
 5. queries the page-protection flags for each export table and its XEX
-   security-info pointer field using the public MmQueryAddressProtect import;
+   security-info pointer field using the candidate MmQueryAddressProtect import (ordinal 0xC4 in a public XDK header; its 9199 identity is not independently verified);
 6. checks all 22 unavailable FH1 kernel import ordinals and all 32 unavailable
    FH1 XAM import ordinals against the live slot tables;
-7. writes both table summaries, protection flags, and all 54 per-ordinal states to the USB log
-   path through the native first mass-storage device path, then closes the file.
+7. writes both table summaries, protection flags, and all 54 per-ordinal
+   states to the USB log path through the native first mass-storage device path, then closes the file.
 
-The startup plugin truncates the log at boot using the pinned Xbox kernel
-file APIs. The standalone export probe uses append mode, so its later output
-can follow the startup summary in the same file. The intended user-visible location is Usb:\\fh1_9199_probe.log; the
-exact mapping of \\Device\\Mass0 to the console's Usb: alias has not been
+The startup plugin truncates the log at boot using the pinned SDK's kernel
+file imports. The standalone export probe uses append mode, so its later output
+can follow the startup summary in the same file. The intended user-visible location is Usb:\fh1_9199_probe.log; the
+exact mapping of \Device\Mass0 to the console's Usb: alias has not been
 verified on the user's setup.
 
 ## Deliberate limits
