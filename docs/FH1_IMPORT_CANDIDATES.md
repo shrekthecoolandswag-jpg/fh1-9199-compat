@@ -64,6 +64,45 @@ the supplied FH1 modules. It still cannot turn a populated 9199 slot into a
 definitive name-to-export binding because the target kernel export table is
 ordinal-only and the XAM identities/ABIs remain unresolved.
 
+## Kernel imports unavailable in reconstructed 9199
+
+The exact FH1 import manifest and reconstructed kernel export-slot inventory
+identify 22 imported kernel ordinals without a populated matching slot. The
+candidate names below are labels from the public Xenia export-name table only;
+they are not verified retail-9199 identities.
+
+| Ordinal | Candidate name label | Reconstructed 9199 status | Imported by |
+|---:|---|---|---|
+| 0x030D | PsCamDeviceRequest | Empty slot | default.xex |
+| 0x0310 | XeCryptSha256Init | Empty slot | default.xex |
+| 0x0311 | XeCryptSha256Update | Empty slot | default.xex |
+| 0x0312 | XeCryptSha256Final | Empty slot | default.xex |
+| 0x0314 | XeCryptSha384Init | Empty slot | default.xex |
+| 0x0315 | XeCryptSha384Update | Empty slot | default.xex |
+| 0x031F | XeCryptSha512Init | Outside table | default.xex |
+| 0x0320 | XAudioRegisterRenderDriverMECClient | Outside table | SpeechFacade_default.xex |
+| 0x0321 | XAudioUnregisterRenderDriverMECClient | Outside table | SpeechFacade_default.xex |
+| 0x0322 | XAudioCaptureRenderDriverFrame | Outside table | SpeechFacade_default.xex |
+| 0x0323 | XeCryptSha512Update | Outside table | default.xex |
+| 0x0324 | XeCryptSha512Final | Outside table | default.xex |
+| 0x0332 | EtxProducerLog | Outside table | default.xex, SpeechFacade_default.xex |
+| 0x0334 | EtxProducerRegister | Outside table | default.xex, SpeechFacade_default.xex |
+| 0x0335 | EtxProducerUnregister | Outside table | default.xex, SpeechFacade_default.xex |
+| 0x034C | XAudioGetRenderDriverTic | Outside table | SpeechFacade_default.xex |
+| 0x034D | XAudioEnableDucker | Outside table | default.xex |
+| 0x0350 | XAudioGetDuckerLevel | Outside table | default.xex |
+| 0x0351 | XAudioGetDuckerThreshold | Outside table | default.xex |
+| 0x0353 | XAudioGetDuckerAttackTime | Outside table | default.xex |
+| 0x0355 | XAudioGetDuckerReleaseTime | Outside table | default.xex |
+| 0x0357 | XAudioGetDuckerHoldTime | Outside table | default.xex |
+
+The six empty slots are within the reconstructed kernel export-table range and
+could, in principle, be supplied by a verified export overlay. The other
+sixteen ordinals are outside the table entirely. The existing slot-fill helper
+cannot service those ordinals; a separate table-extension or importing-XEX
+ordinal-remap design would be required, and neither is implemented or
+validated. This is a major blocker beyond the 32 missing XAM slots.
+
 ## Probe scope
 
 The runtime probe checks all 239 unique kernel ordinals and 182 unique XAM
