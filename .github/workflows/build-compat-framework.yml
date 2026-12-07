@@ -91,7 +91,7 @@ jobs:
           )
           EOF
 
-      - name: Prepare inert DashLaunch system module
+      - name: Prepare read-only DashLaunch diagnostic module
         run: |
           set -euo pipefail
           mkdir -p xenon-forge-template/plugin/src
@@ -102,7 +102,7 @@ jobs:
         working-directory: xenon-forge-template
         run: ./bootstrap.sh
 
-      - name: Build PowerPC framework and inert plugin XEX
+      - name: Build PowerPC framework and read-only diagnostic plugin XEX
         working-directory: xenon-forge-template
         run: |
           set -euo pipefail
