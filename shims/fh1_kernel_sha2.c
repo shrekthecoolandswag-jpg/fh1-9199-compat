@@ -187,6 +187,7 @@ void FH1Shim_XeCryptSha256Update(FH1_SHA256_STATE *state,
     if (!state || (!input && input_size)) return;
     const uint8_t *bytes = (const uint8_t *)input;
     uint32_t count = load_be32(state->count_be);
+    uint32_t original_size = input_size;
     uint32_t used = count & 63u;
     uint32_t h[8];
     sha256_load_state(state, h);
@@ -213,7 +214,7 @@ void FH1Shim_XeCryptSha256Update(FH1_SHA256_STATE *state,
         used += input_size;
     }
     for (uint32_t i = used; i < 64u; ++i) state->buffer[i] = 0;
-    store_be32(state->count_be, count + (uint32_t)(bytes - (const uint8_t *)input) + input_size);
+    store_be32(state->count_be, count + original_size);
     sha256_store_state(state, h);
 }
 
@@ -276,6 +277,7 @@ void FH1Shim_XeCryptSha512Update(FH1_SHA512_STATE *state,
     if (!state || (!input && input_size)) return;
     const uint8_t *bytes = (const uint8_t *)input;
     uint64_t count = load_be64(state->count_be);
+    uint32_t original_size = input_size;
     uint32_t used = (uint32_t)(count & 127u);
     uint64_t h[8];
     sha512_load_state(state, h);
@@ -302,8 +304,7 @@ void FH1Shim_XeCryptSha512Update(FH1_SHA512_STATE *state,
         used += input_size;
     }
     for (uint32_t i = used; i < 128u; ++i) state->buffer[i] = 0;
-    uint64_t processed = count + (uint64_t)(bytes - (const uint8_t *)input) + input_size;
-    store_be64(state->count_be, processed);
+    store_be64(state->count_be, count + original_size);
     sha512_store_state(state, h);
 }
 
