@@ -89,7 +89,6 @@ fn inspect_loaded_xam() -> u32 {
     };
     if !status.is_success() || module_handle == 0 {
         log_line(c"XAM module lookup: FAILED");
-        log_value(b"XAM lookup status=", status.0 as u32);
         return LOOKUP_FAILED;
     }
 
