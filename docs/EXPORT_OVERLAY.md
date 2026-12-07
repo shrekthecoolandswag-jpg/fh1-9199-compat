@@ -91,14 +91,14 @@ runtime safety. No console test is requested or planned.
 
 ## Host validation record
 
-The extended-table builder, pointer-redirect helper, existing slot writers, and
-read-only plugin cross-compiled in
-[workflow 47739056879](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056879).
-The compatibility archive SHA-256 is
-`ca0e79cb4102bc4ae99c26d660d1c1b0b5c44a7afc5e34fa7d1d5840d8e8303b`.
-Synthetic host tests passed in the same workflow. The archive is retained
-inside CI and is not published as a downloadable artifact. No console test
-has been performed or requested.
+The extended-table builder, pointer-redirect helper, existing slot writers,
+read-only plugin, and candidate SHA-2 wrappers cross-compiled in
+[workflow 47741374854](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47741374854).
+Synthetic host tests passed in the same workflow. The C library target emits
+PowerPC object files rather than a standalone archive, and those objects are
+not linked into the separate Rust diagnostic plugin. The corrected workflow
+now checks each expected object by filename; no downloadable artifact is
+published. No console test has been performed or requested.
 
 ## Source
 
