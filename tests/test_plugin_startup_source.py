@@ -8,11 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PluginStartupSourceTests(unittest.TestCase):
-    def test_plugin_only_reads_xam_export_metadata(self):
+    def test_plugin_only_reads_kernel_and_xam_export_metadata(self):
         source = (ROOT / "plugin" / "src" / "main.rs").read_text(
             encoding="utf-8"
         )
         self.assertIn("XexGetModuleHandle(module_name.as_ptr()", source)
+        self.assertIn('inspect_module(b"xboxkrnl.exe\\\\0", b"KRNL", log)', source)
+        self.assertIn('inspect_module(b"xam.xex\\\\0", b"XAM", log)', source)
         self.assertIn("read_be32", source)
         self.assertIn("XEX_EXPORT_MAGIC_0", source)
         self.assertIn("XEX_SECURITY_EXPORT_TABLE_OFFSET", source)
