@@ -93,7 +93,7 @@ jobs:
         working-directory: xenon-forge-template
         run: ./bootstrap.sh
 
-      - name: Cross-compile PowerPC compatibility library
+      - name: Build PowerPC framework and inert plugin XEX
         working-directory: xenon-forge-template
         run: |
           set -euo pipefail
@@ -112,5 +112,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fh1-9199-compat-framework-pretest
-          path: |\n            out/fh1_compat_framework.a\n            out/fh1_9199_plugin_scaffold.xex\n            docs/PLUGIN_SCAFFOLD.md
+          path: |
+            out/fh1_compat_framework.a
+            out/fh1_9199_plugin_scaffold.xex
+            docs/PLUGIN_SCAFFOLD.md
           if-no-files-found: error
