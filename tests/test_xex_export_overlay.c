@@ -51,6 +51,47 @@ static void test_xex_header_locator(void) {
     assert(FH1GetXexExportTableAddress(header, &table_va) == FH1_EXPORT_PATCH_BAD_SECURITY_INFO);
 }
 
+static void test_loaded_module_bounds(void) {
+    uint8_t entry[FH1_LDR_ENTRY_MIN_SIZE] = {0};
+    uint8_t header[0x240] = {0};
+    uint32_t header_address = 0, image_base = 0, image_size = 0;
+    uint32_t table_va = 0, available = 0;
+
+    put32(entry + 0x1C, 0x82000000); /* LDR_DATA_TABLE_ENTRY.ImageBase */
+    put32(entry + 0x20, 0x00010000); /* SizeOfNtImage */
+    put32(entry + 0x58, 0x90001000); /* XexHeaderBase */
+    assert(FH1GetLoadedModuleImageInfo(entry, sizeof(entry), &header_address,
+        &image_base, &image_size) == FH1_EXPORT_PATCH_OK);
+    assert(header_address == 0x90001000);
+    assert(image_base == 0x82000000 && image_size == 0x10000);
+
+    assert(FH1GetLoadedModuleImageInfo(entry, 0x58, &header_address,
+        &image_base, &image_size) == FH1_EXPORT_PATCH_INVALID_ARGUMENT);
+    put32(entry + 0x20, 0);
+    assert(FH1GetLoadedModuleImageInfo(entry, sizeof(entry), &header_address,
+        &image_base, &image_size) == FH1_EXPORT_PATCH_INVALID_TABLE);
+    put32(entry + 0x20, 0x10000);
+    put32(entry + 0x58, 0);
+    assert(FH1GetLoadedModuleImageInfo(entry, sizeof(entry), &header_address,
+        &image_base, &image_size) == FH1_EXPORT_PATCH_INVALID_TABLE);
+
+    put32(header + 0x00, 0x58455832);
+    put32(header + 0x08, 0x240);
+    put32(header + 0x10, 0x40);
+    put32(header + 0x40, 0x184);
+    put32(header + 0x40 + 0x160, 0x82003000);
+    assert(FH1GetModuleExportTableBounds(header, 0x82000000, 0x10000,
+        &table_va, &available) == FH1_EXPORT_PATCH_OK);
+    assert(table_va == 0x82003000 && available == 0xD000);
+
+    put32(header + 0x40 + 0x160, 0x8200FFF0);
+    assert(FH1GetModuleExportTableBounds(header, 0x82000000, 0x10000,
+        &table_va, &available) == FH1_EXPORT_PATCH_INVALID_TABLE);
+    put32(header + 0x40 + 0x160, 0x81003000);
+    assert(FH1GetModuleExportTableBounds(header, 0x82000000, 0x10000,
+        &table_va, &available) == FH1_EXPORT_PATCH_INVALID_TABLE);
+}
+
 static void test_export_table_info(void) {
     uint8_t table[0x38];
     uint32_t image_base = 0, count = 0, base = 0, empty = 0;
@@ -94,6 +135,7 @@ static void test_batch_installer(void) {
 
 int main(void) {
     test_xex_header_locator();
+    test_loaded_module_bounds();
     test_export_table_info();
     test_batch_installer();
     uint8_t table[0x38];
