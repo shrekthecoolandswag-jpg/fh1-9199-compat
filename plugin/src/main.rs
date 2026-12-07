@@ -19,7 +19,6 @@ static XAM_EXPORT_BASE_ORDINAL: AtomicU32 = AtomicU32::new(0);
 static XAM_EXPORT_SLOT_COUNT: AtomicU32 = AtomicU32::new(0);
 static XAM_EXPORT_EMPTY_SLOTS: AtomicU32 = AtomicU32::new(0);
 
-const LOOKUP_NOT_RUN: u32 = 0;
 const LOOKUP_OK: u32 = 1;
 const LOOKUP_FAILED: u32 = 2;
 const LOADER_ENTRY_INVALID: u32 = 3;
@@ -138,9 +137,6 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
     }
 
     let entry = module_handle;
-    if LDR_ENTRY_MIN_SIZE < 0x5C {
-        return LOADER_ENTRY_INVALID;
-    }
     let image_base = match entry.checked_add(0x1C).and_then(read_be32) {
         Some(value) if value != 0 => value,
         _ => return LOADER_ENTRY_INVALID,
@@ -149,7 +145,7 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
         Some(value) if value != 0 => value,
         _ => return LOADER_ENTRY_INVALID,
     };
-    let xex_header = match entry.checked_add(0x58).and_then(read_be32) {
+    let xex_header = match entry.checked_add(LDR_ENTRY_MIN_SIZE - 4).and_then(read_be32) {
         Some(value) if value != 0 && (value & 3) == 0 => value,
         _ => return LOADER_ENTRY_INVALID,
     };
