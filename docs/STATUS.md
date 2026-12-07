@@ -168,6 +168,12 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
   diagnostic does not query or change page protections.
 - Static source-contract and manifest tests passed in
   [workflow 47741920466](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47741920466).
+- The current-source compatibility framework and read-only startup diagnostic
+  cross-compiled successfully in [workflow 47821048926](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47821048926).
+  Its host stage passed the fail-closed installer test, XAM shim tests,
+  export-overlay tests, and SHA-2 known-answer tests. The PowerPC C objects are
+  not linked into the separate Rust diagnostic plugin XEX. No downloadable
+  XEX artifacts are published.
 - These workflows keep diagnostic binaries inside CI; no downloadable XEX
   artifacts are published.
 
