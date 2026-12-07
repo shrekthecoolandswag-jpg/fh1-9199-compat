@@ -36,7 +36,10 @@ kernel import ordinal is 855. A copied kernel table would therefore need at
 least 855 slots (base ordinal 1) to represent every imported ordinal. The 32
 unavailable FH1 XAM imports are already within the reconstructed XAM table's
 range; the six unavailable kernel imports in range could also be represented
-by ordinary empty-slot fills.
+by ordinary empty-slot fills. The 32 XAM ordinals currently flagged as
+unavailable are provisional: the source XAM inventory has not been reproduced
+from the supplied base XAM XEX, whose first-block LZX digest check currently
+fails. Do not treat those XAM slots as confirmed missing exports.
 
 ## Proposed resident copy-and-redirect design
 
