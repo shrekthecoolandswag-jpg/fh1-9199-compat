@@ -7,7 +7,7 @@ use core::sync::atomic::{AtomicU32, Ordering};
 use std::os::xbox360::release_tls_slots;
 use xbox360::sys::xboxkrnl::{
     AccessMask, AnsiString, Boolean, CreateDisposition, CreateOptions, DllEntryReason,
-    FileAttributes, Handle, IoStatusBlock, NtClose, NtCreateFile, NtWriteFile,
+    FileAttributes, Handle, IoStatusBlock, MmQueryAddressProtect, NtClose, NtCreateFile, NtWriteFile,
     ObjectAttributeFlags, ObjectAttributes, ShareAccess, XexGetModuleHandle,
 };
 
