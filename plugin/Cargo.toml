@@ -1,0 +1,12 @@
+[package]
+name = "fh1-9199-plugin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "fh1_9199_plugin"
+path = "src/main.rs"
+
+[dependencies]
+xbox360 = "0.2"
