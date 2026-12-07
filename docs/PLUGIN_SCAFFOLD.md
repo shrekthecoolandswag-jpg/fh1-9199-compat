@@ -1,35 +1,39 @@
-# DashLaunch system-module scaffold
+# DashLaunch system-module startup diagnostic
 
 plugin/ builds an Xbox 360 system-module XEX using Xenon Forge's system-module
 entry bridge and DLL module flags.
 
 ## Current behavior
 
-- On process attach, it calls XexGetModuleHandle for xam.xex and records
-  whether the module handle is non-null.
-- It deliberately does not dereference the loader entry, inspect the XAM
-  export table, change memory protection, or write any XAM export slot.
-- On process detach, it releases the system-module TLS allocation.
-- It does not install compatibility shims or modify kernel/title code.
+On process attach, the module:
 
-This is a read-only startup scaffold, not a usable FH1 compatibility plugin
-and must not be installed as one.
+1. calls XexGetModuleHandle for xam.xex;
+2. uses the host-tested loader-entry helper to read the XAM image base, image
+   size, and XEX header pointer;
+3. validates the live XAM export-table address and bounds;
+4. reads the export-table image base, base ordinal, slot count, and empty-slot
+   count;
+5. writes a short diagnostic summary to the USB log path through the native
+   first mass-storage device path, then closes the file.
 
-## Integration research
+The startup plugin truncates the log at boot. The standalone export probe uses
+append mode, so its later output can follow the startup summary in the same
+file. The intended user-visible location is Usb:\\fh1_9199_probe.log; the
+exact mapping of \\Device\\Mass0 to the console's Usb: alias has not been
+verified on the user's setup.
 
-Pinned public DashLaunch source indicates its startup code uses XAM APIs
-before loading configured plugins. That makes a pre-title XAM export overlay
-from a resident plugin a plausible route: the plugin could potentially inspect
-and prepare XAM's export table before FH1 is launched. The live loader-entry
-layout, export-table access/protection, wrapper address encoding, plugin
-residency, and user's existing plugin/configuration constraints remain
-unverified.
+## Deliberate limits
 
-The next development step is read-only validation of the live XAM loader entry
-and export table in plugin process-attach context. No export writes or
-compatibility shim activation are approved until the table and all relevant
-retail-9199 API identities/ABIs are verified.
+- It reads XAM metadata only; it does not change export slots or page
+  protections.
+- It does not patch kernel code, title imports, or game files.
+- It does not install compatibility shims.
+- It does not alter launch.ini or the existing adapter plugin.
+- It is a read-only startup diagnostic, not a usable FH1 compatibility plugin
+  and must not be installed as one.
 
-The compatibility installer remains source-gated and the per-ordinal
-verification allowlist remains empty. A successful XEX link validates
-packaging only, not runtime safety or FH1 compatibility.
+The pre-title XAM export-overlay route remains research-only. Live table
+access is being validated by source and host build evidence, but no export
+write is approved until the table protection, wrapper residency, exact
+retail-9199 API identities, and ABI contracts are proven. No console test is
+requested or planned.
