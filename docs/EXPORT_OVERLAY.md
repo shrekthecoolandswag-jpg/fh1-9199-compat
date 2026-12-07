@@ -89,6 +89,17 @@ empty-slot insertion, occupied-slot replacement, out-of-range ordinals,
 invalid bounds, and malformed headers. These tests do not establish console
 runtime safety. No console test is requested or planned.
 
+## Host validation record
+
+The extended-table builder, pointer-redirect helper, existing slot writers, and
+read-only plugin cross-compiled in
+[workflow 47739056879](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056879).
+The compatibility archive SHA-256 is
+`ca0e79cb4102bc4ae99c26d660d1c1b0b5c44a7afc5e34fa7d1d5840d8e8303b`.
+Synthetic host tests passed in the same workflow. The archive is retained
+inside CI and is not published as a downloadable artifact. No console test
+has been performed or requested.
+
 ## Source
 
 The structure and lookup formula are cross-checked against:
