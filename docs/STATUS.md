@@ -153,23 +153,24 @@ This is a safety hardening change, not a compatibility milestone: it does not
 resolve any additional FH1 imports, install a shim, or change console behavior.
 
 
-## Import binding metadata cross-check
+## Import-library metadata evidence boundary
 
-The XEX export table carries module identity and version metadata in addition
-to its ordinal slots. Xenon Forge's documented XEX toolchain states that
-`XexGetProcedureAddress` resolves using the ordinal table, while module
-ID and version compatibility are checked when a XEX imports a module by name.
-This is a toolchain/format cross-check, not a recovered retail-9199 loader
-implementation.
+XEX import-library records carry an ID, version, minimum version, and
+ordinal-import list. These values should be preserved in the FH1 audit, but
+the public references reviewed do not prove that retail kernel 9199 rejects
+imports using a particular ID/version comparison.
 
-This adds a required evidence item to the FH1 import audit: record each
-import-library ID, requested version, and minimum version, then compare them
-with the reconstructed 9199 XAM export header. A filled ordinal slot or a
-successful procedure-address query alone cannot establish that the title's
-normal import-binding step will accept XAM. The export overlay intentionally
-does not modify module ID/version metadata.
+Xenia's public `SetupLibraryImports` path stores those metadata values and
+then resolves individual imports by module name and ordinal; it does not
+visibly compare the stored metadata before resolving the imports. This is
+Xenia implementation evidence only, not proof of retail 9199 behavior:
+https://github.com/xenia-project/xenia/blob/master/src/xenia/cpu/xex_module.cc
 
-Reference: https://github.com/landaire/xenon-forge#xex-link
+The Xenon Forge XEX toolchain documentation describes XEX construction and
+ordinal linking, not a recovered retail 9199 import-loader implementation:
+https://github.com/landaire/xenon-forge#xex-link
 
-The exact retail 9199 loader comparison behavior remains unverified. No
-installer gate or shim approval changes as a result of this finding.
+Therefore, whether retail 9199 validates import-library ID/version metadata
+remains open. Preserve the metadata, recover the target loader path, and only
+then decide whether the existing version-mismatch patch is relevant. No
+installer gate or shim approval changes from this research.
