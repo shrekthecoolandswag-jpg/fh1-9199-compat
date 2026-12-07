@@ -1,0 +1,6 @@
+# DashLaunch-loadable system module scaffold.
+# No kernel/XAM patches or title hooks are installed by this build.
+load_address = 0x91c00000
+image_flags = ["SMALL_PAGES"]
+module_flags = ["DLL"]
+version = "0.1.0.0"
