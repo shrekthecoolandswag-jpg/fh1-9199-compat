@@ -1,9 +1,10 @@
 # FH1 API/import candidates
 
-This file records API names tied to public FH1 reverse-engineering evidence and the
-ordinal numbers used by the public Xenia export-name tables. It is an **input to
-the runtime probe**, not a verified import manifest for the user's disc and not a
-retail-9199 export map.
+This file records API names tied to public FH1 reverse-engineering evidence and
+candidate ordinal/name pairings from public Xenia export-name tables. The exact
+unique import ordinals decoded from the three supplied FH1 XEX files are stored
+in data/fh1_import_manifest.json and drive the runtime probe. This document's
+name labels are not a retail-9199 export map.
 
 ## Revision warning
 
@@ -13,9 +14,10 @@ is version 0.0.0.7, media ID 2B7A1346. These are not the same identified image.
 Do not treat addresses, hashes, module layouts, or an import list inferred from
 the USA image as exact for the Europe/Asia disc.
 
-The public FH1 ReImagined source also describes the title and its two facade
-modules, but does not publish the user's actual encrypted XEX modules. No
-copyrighted game binaries are included here.
+The exact manifest records hashes and ordinals for the three supplied FH1
+modules, but the files have not been independently matched against the user's
+disc revision. The public FH1 ReImagined source describes the title and its two
+facade modules; no copyrighted game binaries are included here.
 
 ## FH1-related APIs
 
@@ -57,15 +59,16 @@ are not asserted to be the exact export tables from the target 9199 console. The
 `KeTimeStampBundle` discrepancy (0xA6 in an older 1640 map versus 0xAD in the
 current Xenia map) is a concrete example of why an ordinal/name pairing must be
 matched to a specific build.
-The probe therefore reports *candidate ordinal presence*, not a definitive
-name-to-export binding for 9199.
+The probe now reports presence/emptiness for every exact imported ordinal from
+the supplied FH1 modules. It still cannot turn a populated 9199 slot into a
+definitive name-to-export binding because the target kernel export table is
+ordinal-only and the XAM identities/ABIs remain unresolved.
 
-## Broader later-build candidates
+## Probe scope
 
-The probe also checks a separate set of later-build candidate ordinals from
-public export-map research (SHA-2, NUI UI, biometrics, XAudio ducker, ETX, and
-related families). These are intentionally classified as exploratory. Their
-presence or absence does not, by itself, say whether FH1 imports or calls them.
+The runtime probe checks all 239 unique kernel ordinals and 182 unique XAM
+ordinals in the committed exact manifest. The older exploratory list of
+later-build candidates is no longer used as the probe's source of truth.
 
 ## What this establishes — and what it does not
 
@@ -79,9 +82,9 @@ Established from public source:
 - At least one main-image import thunk, `XGetAVPack`, is explicitly documented.
 
 Not established:
-- The complete ordinal list for the user's disc revision.
+- Whether the supplied three XEX files exactly match the user's disc revision.
 - Which of these APIs are actually absent from retail 9199.
-- Whether an absent candidate is reached during offline single-player.
+- Whether an absent import is reached during offline single-player.
 - Whether a safe retail-9199 shim can be installed before the loader binds imports.
 
 ## Source trail
