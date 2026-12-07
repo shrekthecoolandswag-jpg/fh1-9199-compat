@@ -51,7 +51,7 @@ The project intentionally does not globally spoof the kernel version. See [the c
 
 ## Diagnostic status
 
-The diagnostic source now writes to the USB mass-storage root through the native kernel file APIs. CI is compiling and parsing this XEX only; no downloadable artifact is published, and no console run is requested. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md).
+The diagnostic source now writes to the USB mass-storage root through the native kernel file APIs. The pinned-toolchain cross-build and import audit passed, including checks for the `NtCreateFile`, `NtWriteFile`, and `NtClose` imports. No downloadable artifact is published, and no console run is requested. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md).
 
 ## Safety and scope
 
