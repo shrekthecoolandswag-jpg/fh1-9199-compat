@@ -126,7 +126,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
             missing_lines="XAM miss: 0x030E",
         )
         plan = build_plan(report, output)
-        self.assertFalse(plan["all_import_slots_present_or_shimmable"])
+        self.assertFalse(plan["all_imports_resolved_and_verified"])
         self.assertEqual(plan["uncovered_imports"][0]["ordinal"], 0x030E)
 
     def test_refuses_provisional_or_incomplete_probe_output(self):
@@ -164,14 +164,14 @@ class CompatibilityPlannerTests(unittest.TestCase):
             )
         )
         plan = build_plan(import_report(), output)
-        self.assertFalse(plan["all_import_slots_present_or_shimmable"])
+        self.assertFalse(plan["all_imports_resolved_and_verified"])
         self.assertFalse(plan["ready_for_enabled_installer_build"])
 
 
     def test_read_only_xam_pages_block_installer_readiness(self):
         output = probe_output(protection="0x00000002/0x00000002")
         plan = build_plan(import_report(), output)
-        self.assertTrue(plan["all_import_slots_present_or_shimmable"])
+        self.assertTrue(plan["all_imports_resolved_and_verified"])
         self.assertFalse(plan["installer_prerequisites_ready"])
         self.assertFalse(plan["ready_for_enabled_installer_build"])
 
@@ -189,7 +189,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
             missing_lines="KRNL support miss: 0x00C7",
         )
         plan = build_plan(import_report(), output)
-        self.assertTrue(plan["all_import_slots_present_or_shimmable"])
+        self.assertTrue(plan["all_imports_resolved_and_verified"])
         self.assertFalse(plan["installer_prerequisites_ready"])
         self.assertFalse(plan["ready_for_enabled_installer_build"])
 
