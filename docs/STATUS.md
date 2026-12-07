@@ -411,3 +411,25 @@ launch.ini and the adapter plugin untouched still need resolution. No XAM
 slots are written, no console test is requested, and the installer gate and
 per-ordinal allowlist remain disabled. See
 [pre-title overlay research](PREIMPORT_LOADER_HOOK_RESEARCH.md).
+
+
+## Read-only startup diagnostic build
+
+The DashLaunch startup diagnostic now performs a read-only parse of the live
+XAM loader entry and export table during plugin process attach. It records
+image base/size, export-table address, base ordinal, slot count, and empty-slot
+count to the same USB log file used by the standalone probe. The plugin does
+not change XAM export slots, page protections, or kernel/title memory.
+
+- Pinned Xenon Forge cross-build and host-side safety tests passed in workflow
+  [47735687734](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47735687734).
+- Plugin XEX SHA-256:
+  `6b5752a61a3fe0560da16222ded77db7e6f0bb4ce764bf1e9dbbece41ed83ca0`.
+- Host-side source-contract tests passed in workflow
+  [47735738070](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47735738070).
+- The build workflow keeps the XEX inside CI; it does not publish a downloadable
+  plugin artifact. No console run is requested or planned.
+
+The startup inspector is not a compatibility patch. Its live loader-entry
+parsing and USB device mapping remain unvalidated on the user's console. The
+installer gate and per-ordinal verification allowlist remain disabled.
