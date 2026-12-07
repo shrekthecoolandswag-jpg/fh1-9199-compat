@@ -125,3 +125,62 @@ Therefore this correlation is not sufficient to install a shim. In particular,
 the NUI return-register behavior remains unresolved across the reference
 implementations. Keep the planner registries empty and the installer disabled
 until the retail identity, ABI, and required behavior are independently proven.
+
+
+## Semantic evidence from the current FH1 ReImagined implementation
+
+The public FH1 ReImagined source now provides useful behavior-level reference
+evidence for three of the empty-slot candidates. This is stronger than an
+ordinal-name guess, but it is still not a verified retail-9199 ABI contract.
+
+### NUI device status
+
+In `forza-recomp/src/kernel/xam_nui.cpp`, the implementation documents
+`XamNuiGetDeviceStatus(status)` as zeroing the device-status structure and
+returning `0xC0050006` (NUI device not connected). It explicitly notes that
+the SDK helper zeroes the structure but does not set the return register, which
+can leave the status pointer in the return register and appear successful.
+
+Research implication: a future compatibility implementation must distinguish
+the output-structure contents from the function return value. A generic
+success-returning stub is not equivalent to the documented no-device result.
+The exact structure layout, retail 9199 ABI, and whether the same behavior is
+required on the target remain to be verified.
+
+### XStudio request polling
+
+The same source documents `XamXStudioRequest(request, out)` as a request that
+the game polls repeatedly. Its implementation intentionally leaves the request
+unanswered, matching Xenia's behavior, and does not overwrite the return
+register. The source comments describe frequent polling during a session.
+
+Research implication: this is not evidence that the import is unused just
+because the player has no Kinect. It is an active polling path in the
+reference implementation. A replacement must preserve the correct return
+register and output-buffer behavior; blindly returning success or writing
+arbitrary output would not be justified.
+
+### XAM app message path
+
+The source also handles XAM app `0xFE`, message `0x2B003`, as a title-specific
+no-device/metadata query and returns success for that exact pair. It leaves
+unrelated messages to the SDK. The associated XMsg processing functions are
+handled in `live_xmsg.cpp`.
+
+Research implication: any future XMsg wrapper must match only the proven
+message pair and preserve normal forwarding for all other messages. This
+does not authorize a generic XMsg stub or broad message interception.
+
+### Evidence boundary
+
+Sources reviewed:
+- FH1 ReImagined `forza-recomp/src/kernel/xam_nui.cpp`:
+  https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/main/forza-recomp/src/kernel/xam_nui.cpp
+- FH1 ReImagined `forza-recomp/src/kernel/live_xmsg.cpp`:
+  https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/main/forza-recomp/src/kernel/live_xmsg.cpp
+
+These files describe the current reimplementation/reference behavior, not
+Microsoft's original retail XAM implementation. They do not prove the retail
+9199 export names, function signatures, stack/register ABI, structure layouts,
+or the correct way to install an export overlay before FH1's imports bind.
+Consequently, no shim is approved and the installer remains fail-closed.
