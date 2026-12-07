@@ -230,6 +230,12 @@ FH1_INSTALL_RESULT FH1ApplyXamShimInstallPlan(
     for (size_t i = 0; i < sizeof(result); ++i) ((uint8_t *)&result)[i] = 0;
     result.status = FH1_INSTALL_INVALID_ARGUMENT;
 
+    /* Defense in depth: block direct application as well as plan creation. */
+    if (!FH1_INSTALLER_ENABLE_VERIFIED_MANIFEST) {
+        result.status = FH1_INSTALL_PROVISIONAL_MANIFEST;
+        return result;
+    }
+
     if (!xam_table || !plan || !query_protect || !set_protect ||
         plan->patch_count > FH1_INSTALL_MAX_PATCHES) return result;
 
