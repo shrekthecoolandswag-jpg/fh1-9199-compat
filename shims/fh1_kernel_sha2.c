@@ -1,5 +1,7 @@
 #include "fh1_kernel_sha2.h"
 
+#include <stddef.h>
+
 static void zero_bytes(void *destination, size_t count) {
     uint8_t *out = (uint8_t *)destination;
     for (size_t i = 0; i < count; ++i) out[i] = 0;
