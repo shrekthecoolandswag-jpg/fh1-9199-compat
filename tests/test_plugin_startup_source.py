@@ -26,9 +26,10 @@ class PluginStartupSourceTests(unittest.TestCase):
         source = (ROOT / "plugin" / "src" / "main.rs").read_text(
             encoding="utf-8"
         )
-        self.assertIn("FH1UsbLogOpen()", source)
-        self.assertIn("FH1UsbLogWrite", source)
-        self.assertIn("FH1UsbLogClose()", source)
+        self.assertIn("fn open_usb_log()", source)
+        self.assertIn("NtCreateFile", source)
+        self.assertIn("NtWriteFile", source)
+        self.assertIn("NtClose(handle)", source)
 
 
 if __name__ == "__main__":
