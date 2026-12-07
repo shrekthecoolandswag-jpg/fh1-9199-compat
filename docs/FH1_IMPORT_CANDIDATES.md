@@ -136,6 +136,31 @@ Sources:
 - [xecorelib crypto prototypes](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_crypto.h)
 - [xecorelib crypto state layouts](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_types.h)
 
+## Candidate memory-protection APIs
+
+A public xecorelib kernel-memory header maps these functions to the following
+ordinals and contracts:
+
+| API label | Ordinal | Public prototype |
+|---|---:|---|
+| MmQueryAddressProtect | 0x00C4 | `PageProtection (void *address)` |
+| MmSetAddressProtect | 0x00C7 | `void (void *address, uint32_t region_size, PageProtection protection)` |
+
+Both corresponding slots are populated in the reconstructed 9199 kernel
+table. Because that table is ordinal-only, slot presence does not independently
+prove either identity or ABI. The read-only startup diagnostic now imports
+MmQueryAddressProtect and logs the protection flags for the live kernel/XAM
+export-table pages and their XEX security-info pointer fields. It does not call
+MmSetAddressProtect and does not change any page protections.
+
+These contracts are candidate evidence from the public header, not a verified
+retail-9199 contract. A future writer would still need to verify the function
+identity, calling convention, page-size/alignment behavior, protection flags,
+and safe restoration semantics before changing any page.
+
+Source:
+- [xecorelib kernel memory prototypes](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_mem.h)
+
 ## Probe scope
 
 The runtime probe checks all 239 unique kernel ordinals and 182 unique XAM
