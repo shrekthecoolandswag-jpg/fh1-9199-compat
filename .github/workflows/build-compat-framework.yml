@@ -13,6 +13,7 @@ on:
       - "tests/test_installer_fail_closed.c"
       - "tests/test_fh1_shims.c"
       - "tests/test_xex_export_overlay.c"
+      - "tests/test_kernel_sha2.c"
       - "plugin/**"
       - "docs/PLUGIN_SCAFFOLD.md"
       - ".github/workflows/build-compat-framework.yml"
@@ -56,6 +57,10 @@ jobs:
             shims/fh1_xex_export_overlay.c tests/test_xex_export_overlay.c \
             -o /tmp/fh1-export-overlay-tests
           /tmp/fh1-export-overlay-tests
+          cc -std=c11 -Wall -Wextra -Werror -Ishims \
+            shims/fh1_kernel_sha2.c tests/test_kernel_sha2.c \
+            -o /tmp/fh1-kernel-sha2-tests
+          /tmp/fh1-kernel-sha2-tests
           echo "All host-side safety and unit tests passed."
 
       - name: Prepare compatibility library
@@ -65,6 +70,7 @@ jobs:
           cp shims/fh1_compat_installer.c shims/fh1_compat_installer.h \
              shims/fh1_xam_shims.c shims/fh1_xam_shims.h \
              shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h \
+             shims/fh1_kernel_sha2.c shims/fh1_kernel_sha2.h \
              xenon-forge-template/shims/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
           load("@xbox360//buck:xex.bzl", "xbox360_c_library")
@@ -76,11 +82,13 @@ jobs:
                   "fh1_compat_installer.c",
                   "fh1_xam_shims.c",
                   "fh1_xex_export_overlay.c",
+                  "fh1_kernel_sha2.c",
               ],
               private_headers = [
                   "fh1_compat_installer.h",
                   "fh1_xam_shims.h",
                   "fh1_xex_export_overlay.h",
+                  "fh1_kernel_sha2.h",
               ],
               compiler_flags = ["-Wall", "-Wextra", "-Werror"],
           )
