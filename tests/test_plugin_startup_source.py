@@ -31,6 +31,10 @@ class PluginStartupSourceTests(unittest.TestCase):
         self.assertIn("NtCreateFile", source)
         self.assertIn("NtWriteFile", source)
         self.assertIn("NtClose", source)
+        self.assertIn("LOG_WRITE_FAILURES", source)
+        self.assertIn("LOG_OPEN_FAILURES", source)
+        self.assertIn("FH1GetStartupLogWriteFailures", source)
+        self.assertIn("FH1GetStartupLogOpenFailures", source)
 
 
     def test_xam_unavailable_import_list_matches_9199_inventory(self):
