@@ -109,18 +109,21 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 
 ## CI evidence
 
-- USB logger cross-build and import audit passed in
-  [workflow 47733433982](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47733433982).
-  This validated the logger source before the probe header was upgraded to the
-  exact manifest.
-- Read-only startup plugin build, including the live XAM table parser and
-  32-ordinal report, passed in
-  [workflow 47736117965](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47736117965).
-- Host-side source-contract tests passed in
-  [workflow 47736094909](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47736094909).
-- The latest static run exposed a byte-for-byte generated-header comment
-  mismatch; the header was corrected to match the generator. A fresh CI run
-  is pending. No failed check is being represented as a pass.
+- Exact-manifest standalone probe build and import audit passed in
+  [workflow 47736741917](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47736741917).
+  Probe XEX SHA-256:
+  `b20809fd02a995217010c023e8848fc562e898d5f49eab260ed76f6b85c8f929`.
+  The build parser validated six imports and confirmed the NtClose,
+  NtCreateFile, and NtWriteFile kernel imports.
+- Combined read-only startup plugin build passed in
+  [workflow 47737691763](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737691763).
+  It parses both live kernel and XAM export tables and reports all 54
+  unavailable FH1 import ordinals. Plugin XEX SHA-256:
+  `f53b485089d1d0d9bcd1d0aa6602a4a87863adb9479b2efaaf020a2d0ad1525c`.
+- Host-side source-contract and manifest tests passed in
+  [workflow 47737691762](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47737691762).
+- These workflows keep diagnostic binaries inside CI; no downloadable XEX
+  artifacts are published.
 
 All CI results are host-side checks. None establishes console runtime safety
 or FH1 compatibility.
