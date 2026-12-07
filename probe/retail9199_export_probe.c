@@ -19,28 +19,18 @@
 #include "fh1_xam_shims.h"
 #include "fh1_xex_export_overlay.h"
 #include "fh1_import_candidates.h"
+#include "usb_log.h"
 
 typedef uint32_t u32;
 typedef uint16_t u16;
 typedef uint8_t u8;
 typedef PLDR_DATA_TABLE_ENTRY MODULE_HANDLE;
-typedef void (*XNotifyQueueUI_t)(u32 type, u32 user, uint64_t areas,
-                                 const u16 *text, void *context);
-
-#define ORD_XNotifyQueueUI 656
-#define NOTIFY_TYPE 14
-#define NOTIFY_USER_ANY 0xff
-#define NOTIFY_AREAS 1
-#define NOTIFY_SLOTS 96
-#define TEXT_UNITS 96
-
 static volatile u32 g_probe_status[8] = {
     0x46483931, /* "FH91" */
     0, 0, 0, 0, 0, 0, 0
 };
-static u16 g_notify_text[NOTIFY_SLOTS][TEXT_UNITS];
-static unsigned int g_notify_count;
-static XNotifyQueueUI_t g_notify;
+static unsigned int g_log_count;
+static int g_log_failed;
 
 /*
  * The low ordinals below are FH1-related API candidates, mapped through the
@@ -241,17 +231,8 @@ static void append_hex(char *out, unsigned int *n, u16 value)
 }
 static void queue_ascii(const char *text)
 {
-    unsigned int slot = g_notify_count++;
-    if (!g_notify || slot >= NOTIFY_SLOTS) return;
-    unsigned int i = 0;
-    while (text[i] && i + 1 < TEXT_UNITS) {
-        g_notify_text[slot][i] = (u16)(unsigned char)text[i];
-        i++;
-    }
-    g_notify_text[slot][i] = 0;
-    g_notify(NOTIFY_TYPE, NOTIFY_USER_ANY, NOTIFY_AREAS,
-             g_notify_text[slot], 0);
-    DbgPrint("fh1probe: %s\n", text);
+    g_log_count++;
+    if (!FH1UsbLogWrite(text)) g_log_failed = 1;
 }
 
 static void append_hex32(char *out, unsigned int *n, u32 value)
@@ -522,26 +503,20 @@ static unsigned int probe_list(MODULE_HANDLE module, const char *label,
 int main(void)
 {
     MODULE_HANDLE kernel = 0, xam = 0;
-    void *notify_address = 0;
     long kernel_status, xam_status;
+
+    if (!FH1UsbLogOpen()) return 3;
+    queue_ascii("FH1 9199 export probe starting; USB log open");
 
     g_probe_status[1] = 1;
     kernel_status = XexGetModuleHandle("xboxkrnl.exe", &kernel);
     xam_status = XexGetModuleHandle("xam.xex", &xam);
     if (kernel_status < 0 || !kernel || xam_status < 0 || !xam) {
-        DbgPrint("fh1probe: module lookup failed kernel=%08X xam=%08X\n",
-                 (u32)kernel_status, (u32)xam_status);
+        queue_ascii("ERROR: kernel or XAM module lookup failed");
+        FH1UsbLogClose();
         return 1;
     }
 
-    XexGetProcedureAddress(xam, ORD_XNotifyQueueUI, &notify_address);
-    g_notify = (XNotifyQueueUI_t)notify_address;
-    if (!g_notify) {
-        DbgPrint("fh1probe: XNotifyQueueUI ordinal 656 unavailable\n");
-        return 2;
-    }
-
-    queue_ascii("FH1 9199 export probe starting");
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 manifest: exact local XEX audit" : "FH1 manifest: provisional candidates");
     report_module_layout(kernel, "KRNL");
     report_module_layout(xam, "XAM");
@@ -556,8 +531,9 @@ int main(void)
     probe_list(xam, "XAM support", xam_support_candidates,
                sizeof(xam_support_candidates) / sizeof(xam_support_candidates[0]));
     report_xam_export_page_protection(kernel, xam);
-    g_probe_status[4] = g_notify_count;
+    g_probe_status[4] = g_log_count;
     g_probe_status[5] = 0x444F4E45; /* "DONE" */
     queue_ascii(FH1_IMPORT_MANIFEST_EXACT ? "FH1 probe complete; exact imports" : "FH1 probe complete; candidate-only results");
-    return 0;
+    FH1UsbLogClose();
+    return g_log_failed ? 4 : 0;
 }
