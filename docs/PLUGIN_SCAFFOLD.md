@@ -20,7 +20,9 @@ On process attach, the module:
    states to the USB log path through the native first mass-storage device path, then closes the file.
 
 The startup plugin truncates the log at boot using the pinned SDK's kernel
-file imports. The standalone export probe uses append mode, so its later output
+file imports. The current source does not query page-protection flags or call
+MmQueryAddressProtect; that candidate import was removed because its 9199
+identity is unverified. The standalone export probe uses append mode, so its later output
 can follow the startup summary in the same file. The intended user-visible location is Usb:\fh1_9199_probe.log; the
 exact mapping of \Device\Mass0 to the console's Usb: alias has not been
 verified on the user's setup.
