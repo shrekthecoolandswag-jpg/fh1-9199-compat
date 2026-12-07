@@ -80,3 +80,34 @@ The repository currently contains:
 The candidate shim functions are **not yet installed into the 9199 XAM export
  table**, and the loader import-binding hook is not implemented. Those steps
 remain dependent on the exact 9199 loader path and verified missing-import list.
+
+
+## Additional import-binding requirement: module identity and version
+
+A newer cross-check against the Xenon Forge XEX toolchain documentation
+clarifies that export-slot presence is only one part of import binding.
+`XexGetProcedureAddress` resolves by ordinal from the export table's base,
+count, and address array; the module ID and version are checked separately
+when a XEX imports a module by name. The importer library ID must match the
+export table's module ID, and the versions must satisfy the loader's
+compatibility rule. See the toolchain's XEX manifest and loader notes:
+https://github.com/landaire/xenon-forge#xex-link
+
+Consequences for this project:
+
+1. Filling an empty XAM ordinal does not, by itself, prove FH1 can import it.
+2. A successful `XexGetProcedureAddress` lookup is not proof that the
+   title's import-library binding will succeed.
+3. The 9199 import-library version-mismatch patch only addresses the version
+   rejection path; it does not repair a module-ID mismatch or create a missing
+   export.
+4. The overlay must preserve the real XAM module identity and version fields.
+   We must record and compare the actual FH1 import-library ID/version/minimum
+   version against the reconstructed 9199 XAM export header before claiming
+   import compatibility.
+
+The existing export-overlay helper changes only ordinal address slots and
+does not edit module identity/version metadata. This is intentional. The exact
+9199 loader's implementation still has not been independently recovered, so
+the Xenon Forge description is a format/toolchain cross-check, not proof of
+every retail 9199 internal branch or comparison detail.
