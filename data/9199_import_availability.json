@@ -1,0 +1,92 @@
+{
+  "format": "fh1-9199-9199-import-availability-v1",
+  "evidence_scope": "Ordinal-slot availability only. This does not prove export names, signatures, calling conventions, or behavior.",
+  "fh1_manifest": "data/fh1_import_manifest.json",
+  "fh1_unique_import_ordinals": {
+    "xboxkrnl": 239,
+    "xam": 182,
+    "total": 421
+  },
+  "inventories": {
+    "xboxkrnl": {
+      "source_sha256": "16b376a2584db6585825890d661d4019dff3168e98aa7739e49b5d2d9e012021",
+      "ordinal_base": 1,
+      "slot_count": 797,
+      "populated_slots": 788,
+      "empty_slots": 9,
+      "unavailable_fh1_import_ordinals": {
+        "empty": [
+          781,
+          784,
+          785,
+          786,
+          788,
+          789
+        ],
+        "outside_table": [
+          799,
+          800,
+          801,
+          802,
+          803,
+          804,
+          818,
+          820,
+          821,
+          844,
+          845,
+          848,
+          849,
+          851,
+          853,
+          855
+        ]
+      }
+    },
+    "xam": {
+      "source_sha256": "e494d428d2e4246a2cf4790b3ff5a331685dffec5dfa30465fb5a5e062fa904f",
+      "version": "2.0.9199.0",
+      "ordinal_base": 1,
+      "slot_count": 2890,
+      "populated_slots": 1027,
+      "empty_slots": 1863,
+      "unavailable_fh1_import_ordinals": {
+        "empty": [
+          685,
+          792,
+          854,
+          1131,
+          1136,
+          1143,
+          1146,
+          1154,
+          1155,
+          1156,
+          1157,
+          1166,
+          1168,
+          1175,
+          1189,
+          1670,
+          2017,
+          2121,
+          2122,
+          2147,
+          2149,
+          2153,
+          2154,
+          2157,
+          2160,
+          2163,
+          2176,
+          2177,
+          2179,
+          2181,
+          2197,
+          2269
+        ],
+        "outside_table": []
+      }
+    }
+  }
+}
