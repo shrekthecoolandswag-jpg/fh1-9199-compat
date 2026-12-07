@@ -10,6 +10,6 @@ xbox360_title(
     rust_project = "Cargo.toml",
     std = "system",
     rewrite = True,
-    deps = ["//third-party/rust:xbox360", "//shims:fh1_compat_framework"],
+    deps = ["//third-party/rust:xbox360"],
     visibility = ["PUBLIC"],
 )
