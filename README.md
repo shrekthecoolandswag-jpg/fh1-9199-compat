@@ -11,7 +11,7 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 ### Established
 
 - The three supplied FH1 modules have a structurally validated import audit: 421 records, comprising 239 unique kernel ordinals and 182 unique XAM ordinals.
-- Reconstructed 9199 kernel and XAM export-slot inventories have been compared against those imports. The kernel table is ordinal-only, and XAM names/ABIs for missing imports remain unresolved.
+- The 9199 kernel export-slot inventory has been compared against those imports. The XAM comparison is provisional: its source image/decode has not been reproduced from the supplied base XAM XEX. Neither inventory proves export names, ABIs, or behavior.
 - Public Forza reverse-engineering work documents NUI/Kinect, speech, XAM messaging, audio, and facade-loading paths. Their exact retail-9199 requirements remain unverified.
 - Candidate shim helpers and export-table utilities have host-side tests, including a copy-and-extend table builder and guarded XEX pointer-redirect prototype. Retail acceptance of an external resident table is unproven, and no shim is approved for 9199.
 - The exact-import planner is fail-closed and approves no actions without independent identity and ABI evidence.
@@ -29,9 +29,9 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 - `docs/LOADER_PATCH.md`: historical research notes on public loader-check locations; executable fixed-address patch source and generator have been removed.
 - `tools/`: local-only XEX metadata and import analysis tools.
 - `data/fh1_import_manifest.json`: exact ordinal union from the three supplied FH1 modules (no game code).
-- `data/9199_import_availability.json`: ordinal-only comparison against reconstructed 9199 kernel/XAM export slots.
+- `data/9199_import_availability.json`: ordinal-only comparison; the XAM inventory is explicitly provisional pending reproducible source-image/decode evidence.
 - `probe/`: standalone read-only export-presence diagnostic with USB file logging.
-- `plugin/`: read-only DashLaunch startup diagnostic that inspects live kernel/XAM export tables and all 54 unavailable FH1 import ordinals; it does not patch.
+- `plugin/`: read-only DashLaunch startup diagnostic that inspects live kernel/XAM export tables and the kernel candidates and provisional XAM candidates flagged by the offline inventories; it does not patch.
 - `docs/`: evidence ledger, compatibility architecture, bounded export-overlay notes, candidate XAM shim behavior, FH1 import candidates, import-audit method, runtime-probe notes, implementation plan, and test matrix.
 - `.github/workflows/`: independent CI and probe-build workflows.
 
