@@ -275,3 +275,23 @@ existing DashLaunch hook, with explicit pre-import timing and reentrancy rules.
 Exact retail-9199 loader binding order and coverage of the initial title
 executable and both facades remain unproven. No console action, loader patch,
 or installer activation was made.
+
+
+## Loader-order comparison update
+
+The DashLaunch hook-order refinement was checked by static CI on commit
+[`6646699`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/6646699ceae36a4501b8761a87f244ffb6028eac);
+workflow [47731255002](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47731255002)
+completed successfully. This is repository structure/patch-fragment validation,
+not a console or compatibility test.
+
+A new comparison note in
+[`PREIMPORT_LOADER_HOOK_RESEARCH.md`](PREIMPORT_LOADER_HOOK_RESEARCH.md)
+records Xenia's split `XexModule::Load` / `LoadContinue` sequence: Xenia
+resolves ordinal imports in `LoadContinue`, after image loading. This is
+useful emulator evidence only. It does not prove retail 9199's internal
+sequence or a safe resident-plugin interception point.
+
+The exact retail loader disassembly/call graph is still the gating dependency.
+The DashLaunch cooperative callback remains a design hypothesis, not an
+implemented or proven install point. No compatibility code was activated.
