@@ -13,8 +13,8 @@ class PluginStartupSourceTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("XexGetModuleHandle(module_name.as_ptr()", source)
-        self.assertIn('inspect_module(b"xboxkrnl.exe\\\\0", b"KRNL", log)', source)
-        self.assertIn('inspect_module(b"xam.xex\\\\0", b"XAM", log)', source)
+        self.assertIn('inspect_module(b"xboxkrnl.exe\\0", b"KRNL", log)', source)
+        self.assertIn('inspect_module(b"xam.xex\\0", b"XAM", log)', source)
         self.assertIn("read_be32", source)
         self.assertIn("XEX_EXPORT_MAGIC_0", source)
         self.assertIn("XEX_SECURITY_EXPORT_TABLE_OFFSET", source)
