@@ -35,6 +35,13 @@ const XEX_EXPORT_MAGIC_2: u32 = 0x4800_0000;
 const XEX_EXPORT_HEADER_SIZE: u32 = 0x2C;
 const LDR_ENTRY_MIN_SIZE: u32 = 0x5C;
 
+const FH1_XAM_UNAVAILABLE_ORDINALS: [u16; 32] = [
+    685, 792, 854, 1131, 1136, 1143, 1146, 1154,
+    1155, 1156, 1157, 1166, 1168, 1175, 1189, 1670,
+    2017, 2121, 2122, 2147, 2149, 2153, 2154, 2157,
+    2160, 2163, 2176, 2177, 2179, 2181, 2197, 2269,
+];
+
 fn read_be32(address: u32) -> Option<u32> {
     if address == 0 || (address & 3) != 0 {
         return None;
@@ -118,6 +125,28 @@ fn open_usb_log() -> Option<Handle> {
     } else {
         None
     }
+}
+
+fn log_xam_ordinal_state(handle: Handle, ordinal: u16, state: &[u8]) {
+    let mut buffer = [0u8; 40];
+    let prefix = b"FH1 XAM import 0x";
+    buffer[..prefix.len()].copy_from_slice(prefix);
+    let mut n = prefix.len();
+    let digits = b"0123456789ABCDEF";
+    for shift in (0..4).rev() {
+        buffer[n] = digits[((ordinal as u32 >> (shift * 4)) & 0xF) as usize];
+        n += 1;
+    }
+    buffer[n] = b' ';
+    n += 1;
+    for byte in state {
+        if n >= buffer.len() {
+            break;
+        }
+        buffer[n] = *byte;
+        n += 1;
+    }
+    log_write(handle, &buffer[..n]);
 }
 
 fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
@@ -261,10 +290,40 @@ fn inspect_loaded_xam(log: Option<Handle>) -> u32 {
     XAM_EXPORT_SLOT_COUNT.store(slot_count, Ordering::Relaxed);
     XAM_EXPORT_EMPTY_SLOTS.store(empty_slots, Ordering::Relaxed);
     if let Some(handle) = log {
+        let mut fh1_empty = 0u32;
+        let mut fh1_occupied = 0u32;
+        let mut fh1_outside = 0u32;
         log_value(handle, b"XAM export table=", table_address);
         log_value(handle, b"XAM export base ordinal=", base_ordinal);
         log_value(handle, b"XAM export slot count=", slot_count);
         log_value(handle, b"XAM empty export slots=", empty_slots);
+        for ordinal in FH1_XAM_UNAVAILABLE_ORDINALS {
+            let ordinal32 = ordinal as u32;
+            let state = if ordinal32 < base_ordinal
+                || ordinal32 >= base_ordinal + slot_count
+            {
+                fh1_outside += 1;
+                b"outside".as_slice()
+            } else {
+                let slot_offset = XEX_EXPORT_HEADER_SIZE
+                    + (ordinal32 - base_ordinal) * 4;
+                match table_address.checked_add(slot_offset).and_then(read_be32) {
+                    Some(0) => {
+                        fh1_empty += 1;
+                        b"empty".as_slice()
+                    }
+                    Some(_) => {
+                        fh1_occupied += 1;
+                        b"occupied".as_slice()
+                    }
+                    None => b"read-error".as_slice(),
+                }
+            };
+            log_xam_ordinal_state(handle, ordinal, state);
+        }
+        log_value(handle, b"FH1 XAM empty imports=", fh1_empty);
+        log_value(handle, b"FH1 XAM occupied imports=", fh1_occupied);
+        log_value(handle, b"FH1 XAM out-of-range imports=", fh1_outside);
         log_write(handle, b"XAM export table inspection: PASS");
     }
     LOOKUP_OK
