@@ -72,6 +72,29 @@ FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableInfo(
  * This does not grow the export table, change its module ID/version, or install
  * a loader hook. It only edits a validated in-range empty ordinal slot.
  */
+/*
+ * Build a resident copy of an export table, optionally extending its slot
+ * count. The source table is never modified. target_slot_count is the number
+ * of ordinal slots, beginning at the source table's base ordinal. Export
+ * targets are relative to module_image_base, even when the new table buffer
+ * itself resides in another resident module.
+ */
+FH1_EXPORT_PATCH_RESULT FH1BuildExtendedXexExportTable(
+    const void *source_table, size_t source_table_size,
+    void *destination_table, size_t destination_table_size,
+    uint32_t module_image_base, uint32_t target_slot_count,
+    const FH1_SHIM_EXPORT *exports, size_t export_count,
+    FH1_SHIM_INSTALL_REPORT *report);
+
+/*
+ * Redirect the XEX security-info export-table pointer to a caller-owned table.
+ * This only updates the pointer field; it does not change page protection or
+ * prove that a retail loader accepts a table outside the module image.
+ */
+FH1_EXPORT_PATCH_RESULT FH1RedirectXexExportTablePointer(
+    void *xex_header, uint32_t expected_old_table_va,
+    uint32_t new_table_va, uint32_t *previous_table_va);
+
 FH1_EXPORT_PATCH_RESULT FH1InstallEmptyXexExportSlots(
     void *table, size_t table_size, uint32_t module_image_base,
     const FH1_SHIM_EXPORT *exports, size_t export_count,
