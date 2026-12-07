@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-07
 
+Current branch head at the latest recorded update: 89193fc (static CI passed; see the probe-artifact safety-cleanup entry below).
+
 ## Current six-part fix status
 
 The local FH1 import audit has been completed for the three supplied modules.
@@ -35,22 +37,15 @@ until a non-risky validation path is established.
 
 ## Confirmed source findings
 
-### Retail 9199 loader patch locations
+### Loader patch research boundary
 
-The public XeBuild 9199 assembly source contains the following patch sites:
-
-| Address | Purpose | Proposed replacement |
-|---|---|---|
-| `0x800785E4` | Media flags check path | Branch over the check |
-| `0x800785E8` | XEX minimum-version check | Three PPC NOPs |
-| `0x800791C8` | Import-library version mismatch path | `li r3, 0` |
-
-Cross-reference sources:
-- https://github.com/cOzInABox/XeBuild/blob/main/patches/9199/patches_kernel_9199.S
-- https://github.com/mitchellwaite/xbox360_xebuild_patches/blob/main/src/KHV/9199/inc/khv_9199.S
-- https://github.com/dotprofile/zero-fuse-xebuild-patches/blob/main/9199-devgl.asm
-
-These are boot-time kernel patch records in XeBuild's patch workflow, not a ready-made retail plugin. Applying them to a system that already has the same patches is redundant. The media-flags patch is not needed for a launch from the original retail disc.
+Public XeBuild 9199 sources contain boot-time kernel patch records related to
+XEX media flags, minimum-version checks, and import-library version handling.
+Those records are not a resident-plugin implementation, do not establish the
+retail loader's complete import-binding sequence, and are not approved
+installation instructions. The project workflow no longer packages generated
+fixed-address loader patch records. Do not apply those records as a substitute
+for a verified pre-import integration point.
 
 ### Game modules
 
@@ -77,22 +72,26 @@ XEX import binding depends on module export tables and ordinal resolution. A gen
 
 A documented 9199 example: a 9199-target plugin reports that kernel ordinal 745 (`UsbdIsDeviceAuthenticated`) is not publicly exported on 9199; it uses a private 9199 address instead. This illustrates why export presence must be checked per build.
 
-A standalone runtime probe has been built successfully as an Xbox 360 XEX in CI using the pinned Xenon Forge toolchain. Latest successful build: [workflow run 47699612960](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47699612960), commit `ddaf277cfd35ba3eaa5881ac535ed79925645f2e`. Artifact `fh1-9199-compat-pretest` (ID `16008427036`, expires 2027-03-06) contains a 98,304-byte probe XEX, its parser audit JSON, and the 48-byte loader-patch records. Probe SHA-256: `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1`. The audit JSON describes the diagnostic probe title, not FH1. It reads each loaded module's XEX2 security-info export-table pointer, validates the export-table bounds against the module image, and distinguishes occupied slots from zero slots and ordinals outside the table range. For occupied slots it cross-checks the reconstructed address against `XexGetProcedureAddress`. It reports results through XAM notifications. It separately checks the two
-kernel page-protection support candidates (`MmQueryAddressProtect` and
-`MmSetAddressProtect`), XAM `RtlSetLastError`, and the current protection flags
-on the XAM export-table pages. These are prerequisites for a possible resident
-export-overlay installer.
-The candidate list is provisional and is not the game's import list.
+A standalone diagnostic XEX has been built in CI with the pinned
+Xenon Forge toolchain. The current workflow artifact is limited to the probe
+XEX and its parser self-audit JSON; the previously generated fixed-address
+loader-patch fragment has been removed from the artifact. The probe's earlier
+runtime reporting design used XAM notifications and is not the user's
+requested USB-file logging implementation.
 
-Build and parser evidence:
-- Workflow: https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47699612960
-- Artifact: `fh1-9199-compat-pretest`, ID `16008427036`; ZIP size 8,641 bytes (probe XEX, JSON audit report, and loader patch records)
-- Probe XEX size: 98,304 bytes
-- Probe XEX SHA-256: `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1`
-- Loader patch fragment SHA-256: `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`
-- The parser self-test passed against the generated probe XEX and decoded 4 imports; all record types and IAT/thunk ordinal pairs validated.
-- The exact-import compatibility planner is implemented and its synthetic tests pass in CI. It consumes a local FH1 import report plus captured probe output; it does not apply patches. At present, it approves no shim actions because export identities and ABI contracts are unverified.
-- Console probe attempts were made but failed to produce a usable capture; see the current status above.
+The old probe must not be treated as an instruction to repeat the failed
+console attempts. Probe #141 caused a DashLaunch fatal/black-screen failure
+and probe #144 ended with the console powering off. No further console probe
+runs are planned. The requested USB file path Usb:\\fh1_9199_probe.log has
+not yet been implemented or validated. A successful XEX build or parser
+self-audit is host-side build evidence only, not retail-console compatibility
+evidence.
+
+The exact-import compatibility planner is implemented and its synthetic tests
+pass in CI. It consumes a local FH1 import report plus captured probe output;
+it does not apply patches. At present, it approves no shim actions because
+export identities, ABI contracts, and the pre-import installation point are
+unverified.
 
 ## Candidate shim implementation
 
@@ -115,7 +114,7 @@ installed into the 9199 XAM export table.
 
 ## Version-spoof decision
 
-The project will not globally report 17559 on a real 9199 kernel. A reported version does not add exports, and public 9199-target plugin code demonstrates that plugins may select different hard-coded addresses for 9199 versus 17559. The chosen design preserves the actual kernel version and targets the XEX loader gates plus only verified missing APIs. See [COMPATIBILITY_ARCHITECTURE.md](COMPATIBILITY_ARCHITECTURE.md).
+The project will not globally report 17559 on a real 9199 kernel. A reported version does not add exports, and public 9199-target plugin code demonstrates that plugins may select different hard-coded addresses for 9199 versus 17559. The project will preserve the actual kernel version unless target-build evidence demonstrates a specific loader check must be addressed. No loader-gate patch or API shim is currently approved. See [COMPATIBILITY_ARCHITECTURE.md](COMPATIBILITY_ARCHITECTURE.md).
 
 ## Unverified / open questions
 
