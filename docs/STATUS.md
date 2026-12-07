@@ -162,9 +162,10 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
   the separate Rust diagnostic plugin. The corrected workflow is now running to verify each named
   object instead of copying an unrelated archive. Plugin XEX SHA-256:
   `6c54e23e1bd051572256eec93d9a0a575898755ba2e0b3da1d9108cc29a01cd6`.
-  This version includes the read-only MmQueryAddressProtect page-protection
-  query; the function identity remains a candidate, not independently
-  verified for retail 9199.
+  That historical build included a read-only call to the candidate
+  MmQueryAddressProtect export. The call has since been removed because its
+  identity is not independently verified for retail 9199; the current startup
+  diagnostic does not query or change page protections.
 - Static source-contract and manifest tests passed in
   [workflow 47741920466](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47741920466).
 - These workflows keep diagnostic binaries inside CI; no downloadable XEX
