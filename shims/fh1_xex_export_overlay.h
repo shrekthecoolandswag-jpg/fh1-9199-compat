@@ -36,6 +36,22 @@ typedef enum FH1_EXPORT_PATCH_RESULT {
     FH1_EXPORT_PATCH_BAD_EXPORT_TABLE
 } FH1_EXPORT_PATCH_RESULT;
 
+/* LDR_DATA_TABLE_ENTRY fields used by the system-module resolver. These
+ * offsets match the pinned Xenon Forge Xbox 360 SDK definition:
+ * ImageBase=0x1C, SizeOfNtImage=0x20, XexHeaderBase=0x58. */
+#define FH1_LDR_ENTRY_MIN_SIZE 0x5Cu
+FH1_EXPORT_PATCH_RESULT FH1GetLoadedModuleImageInfo(
+    const void *loader_entry, size_t loader_entry_size,
+    uint32_t *xex_header_address, uint32_t *image_base,
+    uint32_t *image_size);
+
+/* Validate that the export-table VA in a loaded XEX header is wholly within
+ * the module image. Returns the readable byte count from the table VA to the
+ * end of the image; it does not dereference or modify the table. */
+FH1_EXPORT_PATCH_RESULT FH1GetModuleExportTableBounds(
+    const void *xex_header, uint32_t image_base, uint32_t image_size,
+    uint32_t *table_virtual_address, uint32_t *available_size);
+
 /* Read the export-table virtual address from a loaded XEX header's security
  * information. The XEX header and security info are big-endian. */
 FH1_EXPORT_PATCH_RESULT FH1GetXexExportTableAddress(
