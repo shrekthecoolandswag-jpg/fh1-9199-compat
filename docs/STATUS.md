@@ -95,7 +95,7 @@ evidence.
 The exact-import compatibility planner is implemented and its synthetic tests
 pass in CI. It consumes a local FH1 import report plus captured probe output;
 it does not apply patches. At present, it approves no shim actions because
-export identities, ABI contracts, and the pre-import installation point are
+export identities, ABI contracts, and the pre-title startup-overlay path are
 unverified.
 
 ## Candidate shim implementation
@@ -125,7 +125,7 @@ The project will not globally report 17559 on a real 9199 kernel. A reported ver
 
 - Call-site-level analysis linking each missing import to actual FH1 execution paths, including cold-start dependencies.
 - A safe, non-risky way to validate runtime export resolution on the target 9199 console; the previous probe builds are not to be re-tested.
-- Whether a safe pre-resolution compatibility export layer can be installed before FH1's imports are bound. The repository has tested helpers to fill an existing empty slot or replace an occupied slot while returning its previous relative address, but no resident launcher/plugin that locates and patches XAM at the required time.
+- Whether a resident DashLaunch plugin can prepare the already-loaded XAM export table during startup, before FH1 is launched. Public DashLaunch source indicates its own startup code uses XAM before loading configured plugins, making this a plausible route. Live table access, page protection, wrapper residency, and the user's installed DashLaunch build remain unverified.
 - Signatures and semantic contracts for each missing API.
 - Runtime behaviour of any proposed shim.
 - Cold launch, gameplay, save/load, audio, input, and dashboard-return behaviour.
@@ -387,3 +387,27 @@ any missing API or loader blocker.
 - No downloadable XEX artifact is published, and no console run is requested.
   The USB device path's mapping to the user's `Usb:\\` alias and actual
   runtime file output remain unverified.
+
+
+## Pre-title XAM overlay research update
+
+A closer reading of the pinned public DashLaunch source identifies a simpler
+integration route than hooking the internal image loader. DashLaunch's
+DLL_PROCESS_ATTACH path calls launchStartup, which uses XAM APIs before
+first-run plugin loading. Its XexpLoadImage hook then loads configured plugins
+before calling the saved original loader for the dashboard. This means XAM is
+already available when those plugins receive process attach.
+
+A resident compatibility plugin could therefore potentially locate the live
+xam.xex module and prepare its export table once at startup, before the user
+later launches FH1. This would avoid a second detour on DashLaunch's private
+XexpLoadImage hook and would cover the main executable and both facade loads.
+
+This is now the preferred integration research path. It is not yet an
+implemented or approved patch: live export-table page protection, module
+entry parsing in plugin context, wrapper address encoding/residency, the
+installed DashLaunch binary match, and the user's requirement to keep
+launch.ini and the adapter plugin untouched still need resolution. No XAM
+slots are written, no console test is requested, and the installer gate and
+per-ordinal allowlist remain disabled. See
+[pre-title overlay research](PREIMPORT_LOADER_HOOK_RESEARCH.md).
