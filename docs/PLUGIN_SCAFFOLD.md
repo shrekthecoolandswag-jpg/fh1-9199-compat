@@ -49,10 +49,11 @@ requested or planned.
 
 ## Host build evidence
 
-The combined kernel/XAM inspector and read-only page-protection query
-cross-compiled successfully in
-[workflow 47740200606](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47740200606).
-The plugin XEX SHA-256 is
-`6c54e23e1bd051572256eec93d9a0a575898755ba2e0b3da1d9108cc29a01cd6`.
-The build is kept inside CI; no downloadable artifact is published. This is
-host build evidence only, not a console validation or compatibility patch.
+An earlier diagnostic revision included a call to the candidate
+`MmQueryAddressProtect` export. That call was removed because its identity is
+not independently verified for retail 9199. The current source only reads
+loader metadata, export-table headers, and import-slot values; it does not
+query or change page protections. Current-source cross-compilation is tracked
+by the repository's latest GitHub Actions workflow. Builds remain inside CI;
+no downloadable artifact is published. Host build evidence is not console
+validation or proof of compatibility.
