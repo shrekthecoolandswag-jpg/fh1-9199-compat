@@ -88,5 +88,25 @@
         "outside_table": []
       }
     }
-  }
+  },
+  "diagnostic_support_candidates": [
+    {
+      "library": "xboxkrnl.exe",
+      "ordinal": 196,
+      "ordinal_hex": "0x00C4",
+      "candidate_name": "MmQueryAddressProtect",
+      "slot_status": "populated",
+      "use": "read-only page-protection query",
+      "source": "public xecorelib kernel memory header; identity not independently verified on retail 9199"
+    },
+    {
+      "library": "xboxkrnl.exe",
+      "ordinal": 199,
+      "ordinal_hex": "0x00C7",
+      "candidate_name": "MmSetAddressProtect",
+      "slot_status": "populated",
+      "use": "candidate page-protection writer; not called by project code",
+      "source": "public xecorelib kernel memory header; identity not independently verified on retail 9199"
+    }
+  ]
 }
