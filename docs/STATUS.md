@@ -42,17 +42,28 @@ committed manifest and compares it byte-for-byte.
 Offline reconstruction found:
 
 - xboxkrnl 9199: ordinal base 1, 797 slots, 788 populated, 9 empty.
-- XAM 9199 reconstruction: ordinal base 1, 2,890 slots, 1,027 populated,
-  1,863 empty.
-- 54 unique FH1 imports have no populated matching slot in those inventories:
-  22 kernel and 32 XAM.
+- XAM 9199 reconstruction (provisional): ordinal base 1, 2,890 slots,
+  1,027 populated, 1,863 empty in the currently recorded inventory.
+- The kernel comparison flags 22 FH1 imports without populated matching slots.
+  The provisional XAM comparison flags 32 more, but those XAM results are not
+  approved as established absences.
 
 The kernel export table is ordinal-only. A populated slot is not proof of API
-identity, signature, calling convention, or behavior. The XAM reconstruction
-also does not independently establish the identity/ABI of every occupied
-slot. Public Xenia names are candidate labels, not a retail-9199 export map.
+identity, signature, calling convention, or behavior. Public Xenia names are
+candidate labels, not a retail-9199 export map.
 
-The 32 unavailable XAM ordinals are:
+**XAM evidence warning:** the recorded XAM inventory source hash
+`e494d428d2e4246a2cf4790b3ff5a331685dffec5dfa30465fb5a5e062fa904f` has no
+committed derivation tying it to the supplied base XAM XEX (SHA-256
+`b735585475af402b96f3617322d64444ddecd841352cbaafa32da647c40871f4`). The
+supplied XEX declares normal encryption and LZX compression, but the tested
+first-block decryption did not match its header SHA-1. Xenia's reference framing
+confirms that the digest covers the entire decrypted block, including its
+24-byte descriptor. Therefore the 32 XAM ordinals below are provisional
+comparison results, not confirmed missing exports. Do not use them to approve
+shims or enable the installer until the source image and decode are reproduced.
+
+The 32 candidate XAM ordinals flagged by the provisional comparison are:
 685, 792, 854, 1131, 1136, 1143, 1146, 1154, 1155, 1156, 1157, 1166,
 1168, 1175, 1189, 1670, 2017, 2121, 2122, 2147, 2149, 2153, 2154, 2157,
 2160, 2163, 2176, 2177, 2179, 2181, 2197, 2269.
@@ -70,8 +81,9 @@ before calling the saved original loader for the dashboard. This makes a
 resident plugin's process-attach routine a plausible place to prepare the
 already-loaded XAM export table before FH1 is later launched.
 
-This is now the preferred integration route for the 32 missing XAM imports
-and six in-range missing kernel imports. It may avoid a second detour on
+This remains a possible integration route for confirmed missing XAM imports
+and six in-range missing kernel imports. The current 32 XAM candidates are not
+confirmed missing imports because their source inventory is provisional. It may avoid a second detour on
 DashLaunch's private XexpLoadImage hook. The other 16 kernel imports are
 outside the reconstructed export-table range and cannot be handled by the
 current bounded slot writer. It is not yet proven that:
@@ -110,7 +122,7 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
   entries, XEX headers, and live export tables.
 - Logs each image base/size, export-table address, base ordinal, slot count,
   total empty slots, and live state of all 22 FH1 kernel plus 32 FH1 XAM import
-  ordinals that were empty or outside the reconstructed inventories.
+  ordinals flagged by the offline inventories; the 32 XAM states are provisional.
 - It reads loader-entry fields, XEX security metadata, and export-table memory
   directly. Those structure offsets and pointer assumptions have not been
   validated on the user's installed console build. It deliberately does not
@@ -154,8 +166,9 @@ or FH1 compatibility.
 ## Remaining work before a patch exists
 
 1. Confirm the supplied module hashes match the user's disc revision.
-2. Resolve the identities and ABIs for all imports that are absent from the
-   reconstructed 9199 exports; determine which are actually reached by FH1.
+2. Reproduce the XAM 9199 export inventory from a traceable source image and
+   validated XEX decode. Then resolve identities/ABIs for confirmed absent
+   imports and determine which are actually reached by FH1.
 3. Prove the retail loader accepts a resident copy-and-redirect table, verify
    XEX-header/page protection and a safe write/restore method using verified
    9199 APIs, and validate resident-module lifetime.
