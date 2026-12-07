@@ -82,32 +82,36 @@ The candidate shim functions are **not yet installed into the 9199 XAM export
 remain dependent on the exact 9199 loader path and verified missing-import list.
 
 
-## Additional import-binding requirement: module identity and version
+## Import-library metadata: evidence boundary
 
-A newer cross-check against the Xenon Forge XEX toolchain documentation
-clarifies that export-slot presence is only one part of import binding.
-`XexGetProcedureAddress` resolves by ordinal from the export table's base,
-count, and address array; the module ID and version are checked separately
-when a XEX imports a module by name. The importer library ID must match the
-export table's module ID, and the versions must satisfy the loader's
-compatibility rule. See the toolchain's XEX manifest and loader notes:
+XEX import-library records carry an ID, version, minimum version, and
+ordinal-import list. These fields must be retained in the audit. However, the
+public references reviewed so far do **not** establish that retail kernel 9199
+rejects an import based on a particular ID/version comparison.
+
+The Xenon Forge project documents XEX construction and export-by-ordinal
+linking; its toolchain documentation is not a disassembly or specification of
+the retail 9199 loader's import-binding checks:
 https://github.com/landaire/xenon-forge#xex-link
 
-Consequences for this project:
+A useful contrast is Xenia's public XEX loader implementation. Its
+`SetupLibraryImports` records the import-library ID, requested version, and
+minimum version in an `ImportLibrary` structure, then resolves each thunk by
+module name and ordinal. That code path does not visibly compare those
+metadata fields before resolving the individual imports:
+https://github.com/xenia-project/xenia/blob/master/src/xenia/cpu/xex_module.cc
 
-1. Filling an empty XAM ordinal does not, by itself, prove FH1 can import it.
-2. A successful `XexGetProcedureAddress` lookup is not proof that the
-   title's import-library binding will succeed.
-3. The 9199 import-library version-mismatch patch only addresses the version
-   rejection path; it does not repair a module-ID mismatch or create a missing
-   export.
-4. The overlay must preserve the real XAM module identity and version fields.
-   We must record and compare the actual FH1 import-library ID/version/minimum
-   version against the reconstructed 9199 XAM export header before claiming
-   import compatibility.
+This is evidence about Xenia, **not** retail 9199. It means the earlier
+assumption that a module-ID/version gate is definitely part of retail import
+binding is unproven and must not drive a patch.
 
-The existing export-overlay helper changes only ordinal address slots and
-does not edit module identity/version metadata. This is intentional. The exact
-9199 loader's implementation still has not been independently recovered, so
-the Xenon Forge description is a format/toolchain cross-check, not proof of
-every retail 9199 internal branch or comparison detail.
+Required next evidence:
+1. Preserve and report each FH1 import-library ID/version/minimum-version.
+2. Recover the corresponding 9199 loader code path and determine whether,
+   where, and how those fields are validated.
+3. Only then decide whether the existing version-mismatch loader patch is
+   relevant to FH1. It must not be enabled based on XEX format assumptions.
+
+The export overlay continues to modify only ordinal address slots. It does
+not alter module identity or version metadata. No conclusion about retail
+9199's metadata checks is currently approved.
