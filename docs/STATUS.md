@@ -174,3 +174,16 @@ Therefore, whether retail 9199 validates import-library ID/version metadata
 remains open. Preserve the metadata, recover the target loader path, and only
 then decide whether the existing version-mismatch patch is relevant. No
 installer gate or shim approval changes from this research.
+
+
+## Three priority API dossiers
+
+Reference-level dossiers for `XamNuiGetDeviceStatus`, `XamXStudioRequest`,
+and `XamVoiceIsActiveProcess` are now recorded in
+[`PRIORITY_XAM_API_DOSSIERS.md`](PRIORITY_XAM_API_DOSSIERS.md). They consolidate
+the FH1 ReImagined and Xenia behavior evidence, the reconstructed 9199 empty
+slot for each candidate, and the remaining ABI/identity gaps.
+
+This closes the documentation pass for these three candidates only. It does
+**not** close their retail-9199 API verification: all three remain unapproved,
+the per-ordinal allowlist remains empty, and no shim is installed.
