@@ -124,22 +124,23 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 ## CI evidence
 
 - Exact-manifest standalone probe build and import audit passed in
-  [workflow 47739056853](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056853).
+  [workflow 47740200657](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47740200657).
   Probe XEX SHA-256:
   `b20809fd02a995217010c023e8848fc562e898d5f49eab260ed76f6b85c8f929`.
   The build parser validated six imports and confirmed the NtClose,
   NtCreateFile, and NtWriteFile kernel imports.
 - The compatibility C library and read-only kernel/XAM startup diagnostic
   cross-compiled successfully in
-  [workflow 47739056879](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056879).
+  [workflow 47740200606](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47740200606).
   C library archive SHA-256:
   `ca0e79cb4102bc4ae99c26d660d1c1b0b5c44a7afc5e34fa7d1d5840d8e8303b`.
   Plugin XEX SHA-256:
-  `f53b485089d1d0d9bcd1d0aa6602a4a87863adb9479b2efaaf020a2d0ad1525c`.
-  The host-compiled overlay tests cover table extension and guarded XEX
-  pointer redirection; these helpers are not integrated into the plugin.
+  `6c54e23e1bd051572256eec93d9a0a575898755ba2e0b3da1d9108cc29a01cd6`.
+  This version includes the read-only MmQueryAddressProtect page-protection
+  query; the function identity remains a candidate, not independently
+  verified for retail 9199.
 - Static source-contract and manifest tests passed in
-  [workflow 47739056857](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47739056857).
+  [workflow 47740200498](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47740200498).
 - These workflows keep diagnostic binaries inside CI; no downloadable XEX
   artifacts are published.
 
