@@ -82,6 +82,13 @@ current bounded slot writer. It is not yet proven that:
 - an additional resident module can be loaded while preserving the existing
   adapter plugin and launch.ini.
 
+A host-tested copy-and-extend helper can build a resident kernel table with
+855 slots and a guarded helper can redirect the XEX security-info pointer to
+caller-owned storage. This is only a data-structure prototype: the retail
+loader's acceptance of an external table pointer, header-page writability,
+and resident-module lifetime are unverified. The startup plugin does not call
+either helper.
+
 No kernel or XAM export slots are currently written. No second loader detour is planned.
 See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 
@@ -136,9 +143,9 @@ or FH1 compatibility.
 1. Confirm the supplied module hashes match the user's disc revision.
 2. Resolve the identities and ABIs for all imports that are absent from the
    reconstructed 9199 exports; determine which are actually reached by FH1.
-3. Prove live kernel/XAM export-table access and page protection, a safe
-   write/restore method using verified 9199 APIs, and a resolution strategy
-   for the 16 out-of-range kernel imports.
+3. Prove the retail loader accepts a resident copy-and-redirect table, verify
+   XEX-header/page protection and a safe write/restore method using verified
+   9199 APIs, and validate resident-module lifetime.
 4. Prove the resident plugin's lifetime and a loading method compatible with
    the requirement to leave the existing adapter plugin and launch.ini
    unchanged.
