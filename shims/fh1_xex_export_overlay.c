@@ -1,7 +1,5 @@
 #include "fh1_xex_export_overlay.h"
 
-#include <string.h>
-
 #define XEX2_MAGIC 0x58455832u
 #define XEX_SECURITY_EXPORT_TABLE_OFFSET 0x160u
 #define XEX_SECURITY_MIN_SIZE 0x164u
@@ -463,9 +461,11 @@ FH1_EXPORT_PATCH_RESULT FH1BuildExtendedXexExportTable(
         }
     }
 
-    memmove(destination, source, (size_t)source_bytes);
-    memset(destination + (size_t)source_bytes, 0,
-           (size_t)(destination_bytes - source_bytes));
+    for (size_t i = 0; i < (size_t)source_bytes; ++i)
+        destination[i] = source[i];
+    for (size_t i = (size_t)source_bytes;
+         i < (size_t)destination_bytes; ++i)
+        destination[i] = 0;
     write_be32(destination + 0x24u, target_slot_count);
 
     for (size_t i = 0; i < export_count; ++i) {
