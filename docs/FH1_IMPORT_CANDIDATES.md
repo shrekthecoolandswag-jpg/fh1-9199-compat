@@ -136,6 +136,32 @@ Sources:
 - [xecorelib crypto prototypes](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_crypto.h)
 - [xecorelib crypto state layouts](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_types.h)
 
+## Candidate XAudio kernel contracts
+
+The public nxedk header gives `XAudioEnableDucker(ULONG enabled) -> ULONG`.
+A separate public 360-rcomp HLE implementation treats this as a one-argument
+HRESULT function returning success, and treats `XAudioIsDuckerEnabled(void)`
+as a Boolean getter. It models the FH1-imported ducker getters at ordinals
+0x0350, 0x0351, 0x0353, 0x0355, and 0x0357 as
+`HRESULT (PVOID output)`, writing one 32-bit value through the output pointer.
+
+That HLE source explicitly says the getter ABI was inferred from other XAudio
+query functions and was not confirmed by a title callsite. It also says the
+initial console values are not established. Therefore these are candidate
+contracts only; do not treat them as verified FH1 ABI or copy their zero-value
+behavior into a retail shim without callsite and target-build evidence.
+
+The other imported XAudio family members
+(`XAudioRegisterRenderDriverMECClient`,
+`XAudioUnregisterRenderDriverMECClient`,
+`XAudioCaptureRenderDriverFrame`, and `XAudioGetRenderDriverTic`) remain
+signature-unknown in the public header. They are all part of the 16
+out-of-range kernel imports.
+
+Sources:
+- [nxedk XAudio declarations](https://github.com/paleauraaaa/nxedk/blob/ed1319567d321fc0ef2f03355c92ce15d722da6d/include/xboxkrnl.h)
+- [360-rcomp ducker HLE and its ABI caveat](https://github.com/Phi1ow/360-rcomp/blob/c3640f46f036753b1b43aecbaf18aaced43e4f08/runtime/src/hle_xboxkrnl_audio_ducker.cpp)
+
 ## Candidate memory-protection APIs
 
 A public xecorelib kernel-memory header maps these functions to the following
