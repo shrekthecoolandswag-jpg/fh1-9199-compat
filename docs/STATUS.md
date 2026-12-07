@@ -118,6 +118,9 @@ See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
   is not independently verified for retail 9199.
 - It does not write export slots, change page protection, or install shims.
 - It truncates the USB log at startup; the standalone probe appends afterward.
+- It separately counts log-open and log-write failures and exposes both
+  counters through diagnostic status exports. Those counters report local
+  I/O outcomes only; they do not prove the device path maps to Usb:.
 - It is a read-only diagnostic scaffold, not an installable compatibility
   plugin. The 22 missing kernel imports will require a separately verified
   resolution path; the XAM overlay alone cannot supply them. No downloadable XEX artifact is published.
