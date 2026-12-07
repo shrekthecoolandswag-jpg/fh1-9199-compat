@@ -12,9 +12,11 @@ On process attach, the module:
    image base, image size, and XEX header pointer;
 3. validates each live export-table address, signature, and bounds;
 4. reads each table's base ordinal, slot count, and empty-slot count;
-5. checks all 22 unavailable FH1 kernel import ordinals and all 32 unavailable
+5. queries the page-protection flags for each export table and its XEX
+   security-info pointer field using the public MmQueryAddressProtect import;
+6. checks all 22 unavailable FH1 kernel import ordinals and all 32 unavailable
    FH1 XAM import ordinals against the live slot tables;
-6. writes both table summaries and all 54 per-ordinal states to the USB log
+7. writes both table summaries, protection flags, and all 54 per-ordinal states to the USB log
    path through the native first mass-storage device path, then closes the file.
 
 The startup plugin truncates the log at boot using the pinned Xbox kernel
@@ -33,7 +35,7 @@ verified on the user's setup.
 - It is a read-only startup diagnostic, not a usable FH1 compatibility plugin
   and must not be installed as one.
 
-The pre-title XAM export-overlay route remains research-only. The startup
+The pre-title kernel/XAM export-overlay route remains research-only. The startup
 log can compare the live kernel/XAM slot availability against the offline
 inventory, but it cannot prove the identity or ABI of occupied exports. The
 22 missing kernel imports also need a separately verified resolution path. Live table
