@@ -136,6 +136,27 @@ Sources:
 - [xecorelib crypto prototypes](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_crypto.h)
 - [xecorelib crypto state layouts](https://github.com/OpenXeChain/xecorelib/blob/c65d67e071357acade681f04c46ae9719797f239/xboxkrnl/xboxkrnl_types.h)
 
+## ETX and camera imports remain ABI-unknown
+
+The public nxedk header declares `PsCamDeviceRequest`,
+`EtxProducerLog`, `EtxProducerRegister`, and
+`EtxProducerUnregister` with unknown parameter lists. A public RexGlue SDK
+marks the ETX producer exports as stubs, while a separate reimplementation
+documents that it stops at `EtxProducerRegister` because its output layout and
+return contract are unresolved. These references do not establish that a
+no-op is safe for FH1.
+
+The same nxedk header marks the three MEC render-driver imports
+(`XAudioRegisterRenderDriverMECClient`,
+`XAudioUnregisterRenderDriverMECClient`, and
+`XAudioCaptureRenderDriverFrame`) as signature-unknown. None of these APIs
+has an approved wrapper in this repository.
+
+Sources:
+- [nxedk declarations](https://github.com/paleauraaaa/nxedk/blob/ed1319567d321fc0ef2f03355c92ce15d722da6d/include/xboxkrnl.h)
+- [RexGlue ETX stubs](https://github.com/rexglue/rexglue-sdk/blob/0834472ee354e10b90555019c89a921dc14369f0/src/kernel/xboxkrnl/xboxkrnl_stub.cpp)
+- [ETX ABI investigation in Free-Riders-Recompiled](https://github.com/YuutaTsubasa/Free-Riders-Recompiled/blob/aab5c97ebd7a1d9c3b94764c5935d570ee0f4595/docs/etx-investigation.md)
+
 ## Candidate XAudio kernel contracts
 
 The public nxedk header gives `XAudioEnableDucker(ULONG enabled) -> ULONG`.
