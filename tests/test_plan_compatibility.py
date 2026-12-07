@@ -171,7 +171,7 @@ class CompatibilityPlannerTests(unittest.TestCase):
     def test_read_only_xam_pages_block_installer_readiness(self):
         output = probe_output(protection="0x00000002/0x00000002")
         plan = build_plan(import_report(), output)
-        self.assertTrue(plan["all_imports_resolved_and_verified"])
+        self.assertFalse(plan["all_imports_resolved_and_verified"])
         self.assertFalse(plan["installer_prerequisites_ready"])
         self.assertFalse(plan["ready_for_enabled_installer_build"])
 
