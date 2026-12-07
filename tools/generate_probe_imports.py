@@ -28,7 +28,6 @@ def collect_manifest_imports(manifest: dict[str, Any]) -> tuple[list[int], list[
         raise ValueError("manifest has no modules array")
 
     source_modules: list[str] = []
-    module_libraries: dict[str, dict[str, int]] = {}
     seen_modules: set[str] = set()
     for module in modules:
         if not isinstance(module, dict):
@@ -65,7 +64,6 @@ def collect_manifest_imports(manifest: dict[str, Any]) -> tuple[list[int], list[
             counts[family] = count
         if set(counts) != {"kernel", "xam"}:
             raise ValueError(f"{filename}: expected kernel and XAM libraries")
-        module_libraries[key] = counts
 
     if seen_modules != REQUIRED_MODULES:
         missing = REQUIRED_MODULES.difference(seen_modules)
