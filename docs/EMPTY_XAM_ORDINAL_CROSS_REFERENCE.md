@@ -1,8 +1,11 @@
-# Public-name cross-reference for all 32 empty FH1 XAM import slots
+# Public-name cross-reference for 32 provisional FH1 XAM slot candidates
 
-The audited FH1 import manifest contains 32 unique XAM ordinals whose slots
-are empty in the reconstructed 2.0.9199.0 XAM export table. This file maps
-those ordinal values against the current public Xenia XAM export-name table.
+The audited FH1 import manifest contains 32 unique XAM ordinals flagged as
+empty by the currently recorded 2.0.9199.0 XAM inventory. That inventory is
+provisional: its source image/decode has not been reproduced from the supplied
+base XAM XEX, whose first-block LZX digest check currently fails. This file
+maps the candidate ordinals against the current public Xenia XAM export-name
+table; it does not establish that the slots are actually empty on retail 9199.
 
 **Evidence boundary:** these are candidate names from a later/public XAM map.
 They are not proof that retail 9199 used the same name at each ordinal, and
@@ -46,8 +49,8 @@ behavior. In particular, this mapping does not authorize populating any slot.
 
 ## What this mapping changes
 
-It improves name-level triage: the 32 empty XAM imports are not one generic
-class. They cluster into NUI UI/camera/identity, voice/microphone, XLFS,
+It improves name-level triage if these ordinal assignments are confirmed:
+the 32 provisional XAM candidates are not one generic class. They cluster into NUI UI/camera/identity, voice/microphone, XLFS,
 profile, input, and dashboard families. Many are stateful APIs where a generic
 "no device" success stub would be unsafe or incorrect.
 
@@ -65,6 +68,7 @@ semantic analysis before any implementation is considered.
   reports/9199_import_availability.json (local research report; raw game
   executables are not committed).
 
-The ordinal/name map is a cross-reference only. It is not a retail 9199 symbol
-map. No installer allowlist entries or shim implementations were added by
+The ordinal/name map and the underlying XAM slot-availability comparison
+are provisional cross-references only. They are not a retail 9199 symbol or
+availability map. No installer allowlist entries or shim implementations were added by
 this report.
