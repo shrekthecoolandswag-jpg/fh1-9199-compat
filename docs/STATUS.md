@@ -133,3 +133,21 @@ The project will not globally report 17559 on a real 9199 kernel. A reported ver
 - The 17489 XDK recovery and 17559 version spoof are not substitutes for a retail 9199 export inventory.
 - Kinect dashboard chronology is useful context, not proof that each individual XAM ordinal is absent.
 - The runtime probe's candidate ordinals are not confirmed FH1 imports.
+
+
+## Installer fail-closed hardening
+
+A review of the C installer found an important future-proofing gap: if its
+source-level activation switch were ever changed, populated XAM slots could
+previously pass through the planner without an explicit per-ordinal identity
+approval. Slot occupancy alone is not enough to establish the imported API.
+
+The installer now has a distinct `FH1_INSTALL_UNVERIFIED_XAM_IMPORT` result
+and an explicit per-ordinal verification allowlist. That allowlist currently
+returns false for every ordinal, so even after the top-level source gate is
+eventually reconsidered, no XAM import can be treated as verified until its
+retail-9199 identity and ABI evidence is deliberately added. The activation
+gate remains disabled.
+
+This is a safety hardening change, not a compatibility milestone: it does not
+resolve any additional FH1 imports, install a shim, or change console behavior.
