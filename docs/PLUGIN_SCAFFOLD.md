@@ -14,8 +14,8 @@ On process attach, the module:
 4. reads each table's base ordinal, slot count, and empty-slot count;
 5. queries the page-protection flags for each export table and its XEX
    security-info pointer field using the candidate MmQueryAddressProtect import (ordinal 0xC4 in a public XDK header; its 9199 identity is not independently verified);
-6. checks all 22 unavailable FH1 kernel import ordinals and all 32 unavailable
-   FH1 XAM import ordinals against the live slot tables;
+6. checks all 22 kernel candidates and 32 XAM candidates flagged by the offline
+   inventories against the live slot tables; the XAM comparison is provisional;
 7. writes both table summaries, protection flags, and all 54 per-ordinal
    states to the USB log path through the native first mass-storage device path, then closes the file.
 
@@ -38,6 +38,8 @@ verified on the user's setup.
 The pre-title kernel/XAM export-overlay route remains research-only. The startup
 log can compare the live kernel/XAM slot availability against the offline
 inventory, but it cannot prove the identity or ABI of occupied exports. The
+XAM offline inventory is provisional and its 32 flagged ordinals are not
+confirmed missing exports. The
 22 missing kernel imports also need a separately verified resolution path. Live table
 access is being validated by source and host build evidence, but no export
 write is approved until the table protection, wrapper residency, exact
