@@ -1,6 +1,37 @@
 # Evidence and status ledger
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
+
+## Current six-part fix status
+
+The local FH1 import audit has been completed for the three supplied modules.
+It validated 421 import records: 239 unique xboxkrnl ordinals and 182 unique
+XAM ordinals. The reconstructed retail-9199 XAM export inventory and the
+9199 kernel export inventory have also been compared against those imports.
+This is an inventory comparison only: occupied ordinal slots do not prove
+historical API identity, ABI, or behavior.
+
+The comparison found 54 unique imported ordinals without a populated matching
+slot in the inventories (22 kernel and 32 XAM). These are candidates for
+call-site and semantic analysis, not a list of APIs that can safely be shimmed.
+The kernel export table is ordinal-only, and the XAM slot inventory likewise
+does not by itself establish the function identity for every occupied slot.
+
+The compatibility planner now deliberately treats every occupied-but-
+unidentified slot as uncovered. Its approved XAM shim and XMsg wrapper
+registries are empty pending exact 9199 identity, signature, and behavior
+evidence. The installer remains fail-closed; no compatibility shim is enabled.
+
+Static CI passed on commit
+[eb1fec9](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/eb1fec91bc4a19f903ef2f438cb63fee0e1d0986)
+(workflow [47729193370](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47729193370)).
+This validates host-side tests, not console compatibility.
+
+Earlier console probe attempts did not produce a usable validation capture:
+probe #141 caused a DashLaunch fatal/black-screen failure, and probe #144
+ended with the console powering off. Do not repeat those tests or treat either
+result as proof of FH1 compatibility. No further console tests are planned
+until a non-risky validation path is established.
 
 ## Confirmed source findings
 
@@ -38,7 +69,7 @@ The repo now includes `tools/xex_import_audit.py`. It uses `xex2ool` to obtain t
 
 The descriptor interpretation is cross-checked against Xenia's XEX loader source: top byte = record type; low 16 bits = ordinal. Type 0 records create IAT imports; a following type 1 record with the same ordinal supplies a function thunk. Variable imports may have only type 0, so record counts need not be even. CI validates this parser against a generated XEX as well as synthetic variable/function cases.
 
-This tool has synthetic unit tests in CI. It has not yet been run against the exact FH1 disc modules in this environment.
+The audit was run against the three supplied FH1 modules. All import record types and IAT/thunk ordinal matches validated. This is structural import evidence, not proof of runtime usage or compatibility.
 
 ### Export resolution
 
@@ -60,12 +91,12 @@ Build and parser evidence:
 - Probe XEX SHA-256: `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1`
 - Loader patch fragment SHA-256: `1d18b6bcaba06daaf3f59b13ae6f5ce7ce89f6cf2879b6ac876498a315ebfcdf`
 - The parser self-test passed against the generated probe XEX and decoded 4 imports; all record types and IAT/thunk ordinal pairs validated.
-- The exact-import/export compatibility planner is implemented and its synthetic tests pass in CI. It consumes a local exact FH1 import report plus captured probe output, then classifies each import and lists supported shim actions; it does not apply patches.
-- No physical-console execution has occurred.
+- The exact-import compatibility planner is implemented and its synthetic tests pass in CI. It consumes a local FH1 import report plus captured probe output; it does not apply patches. At present, it approves no shim actions because export identities and ABI contracts are unverified.
+- Console probe attempts were made but failed to produce a usable capture; see the current status above.
 
 ## Candidate shim implementation
 
-The repository includes candidate shims for the source-verified FH1 paths:
+The repository contains host-tested candidate helper implementations for public-source FH1 paths. These are research candidates only; they are not approved retail-9199 shims:
 - `XamNuiGetDeviceStatus`: zero the 24-byte status structure and return
   `0xC0050006` (no Kinect);
 - `XamXStudioRequest`: leave the output untouched and preserve the request value
@@ -88,9 +119,8 @@ The project will not globally report 17559 on a real 9199 kernel. A reported ver
 
 ## Unverified / open questions
 
-- Exact import ordinals for all three XEX files from the user's disc revision.
-- Physical-console execution of the runtime probe to capture the actual 9199
-  `xboxkrnl.exe` and `xam.xex` export ranges, occupied slots, and empty slots.
+- Call-site-level analysis linking each missing import to actual FH1 execution paths, including cold-start dependencies.
+- A safe, non-risky way to validate runtime export resolution on the target 9199 console; the previous probe builds are not to be re-tested.
 - Whether a safe pre-resolution compatibility export layer can be installed before FH1's imports are bound. The repository has tested helpers to fill an existing empty slot or replace an occupied slot while returning its previous relative address, but no resident launcher/plugin that locates and patches XAM at the required time.
 - Signatures and semantic contracts for each missing API.
 - Runtime behaviour of any proposed shim.
