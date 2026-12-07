@@ -11,7 +11,7 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 ### Established
 
 - The three supplied FH1 modules have a structurally validated import audit: 421 records, comprising 239 unique kernel ordinals and 182 unique XAM ordinals.
-- Reconstructed 9199 kernel and XAM export inventories have been compared against those imports. Slot occupancy does not establish export identity or ABI.
+- Reconstructed 9199 kernel and XAM export-slot inventories have been compared against those imports. The kernel table is ordinal-only, and XAM names/ABIs for missing imports remain unresolved.
 - Public Forza reverse-engineering work documents NUI/Kinect, speech, XAM messaging, audio, and facade-loading paths. Their exact retail-9199 requirements remain unverified.
 - Candidate shim helpers and export-table utilities have host-side tests, but no shim is approved for retail 9199.
 - The exact-import planner is fail-closed and approves no actions without independent identity and ABI evidence.
@@ -19,17 +19,17 @@ This repository is intentionally separate from the `xa-9199` wireless-adapter dr
 ### Not established
 
 - A complete import manifest from the exact game files on the user's disc.
-- Complete retail-9199 kernel and XAM export inventories.
+- A complete named retail-9199 kernel/XAM export map with verified identities and ABIs.
 - A successful run of the built runtime probe on physical retail 9199.
 - Correct implementations for any missing APIs.
 - A successful FH1 launch or gameplay test on retail 9199.
 
 ## Repository layout
 
-- `patches/9199/`: source fragment for known loader-check patch points; `tools/build_loader_patch_records.py` generates the matching 48-byte XeBuild patch-table fragment.
-- `docs/LOADER_PATCH.md`: record layout, generation instructions, and limits.
+- `docs/LOADER_PATCH.md`: historical research notes on public loader-check locations; executable fixed-address patch source and generator have been removed.
 - `tools/`: local-only XEX metadata and import analysis tools.
-- `probe/`: read-only runtime export-presence probe.
+- `probe/`: standalone read-only export-presence diagnostic with USB file logging.
+- `plugin/`: read-only DashLaunch startup diagnostic that inspects the live XAM export table; it does not patch.
 - `docs/`: evidence ledger, compatibility architecture, bounded export-overlay notes, candidate XAM shim behavior, FH1 import candidates, import-audit method, runtime-probe notes, implementation plan, and test matrix.
 - `.github/workflows/`: independent CI and probe-build workflows.
 
@@ -43,7 +43,7 @@ python3 tools/xex_import_audit.py \
   --output fh1-imports.json
 ```
 
-The audit and header generator read local files only; they do not upload or modify the game files. The generated header replaces the provisional ordinal candidates with the exact imports from the audited modules. Commit that header and run the independent probe-build workflow to produce an exact-import probe. Unknown import libraries or malformed IAT/thunk records cause generation to fail rather than being silently omitted. See [the audit method](docs/IMPORT_AUDIT.md) and [runtime probe notes](docs/RUNTIME_PROBE.md).
+The audit and header generator read local files only; they do not upload or modify the game files. The generated header replaces the provisional ordinal candidates with the exact imports from the audited modules. Commit that header and run the independent probe-build workflow to cross-compile an exact-import diagnostic. The workflow no longer publishes a downloadable XEX and does not request a console run. Unknown import libraries or malformed IAT/thunk records cause generation to fail rather than being silently omitted. See [the audit method](docs/IMPORT_AUDIT.md) and [runtime probe notes](docs/RUNTIME_PROBE.md).
 
 ## Compatibility design
 
@@ -51,7 +51,7 @@ The project intentionally does not globally spoof the kernel version. See [the c
 
 ## Diagnostic status
 
-The diagnostic source now writes to the USB mass-storage root through the native kernel file APIs. The pinned-toolchain cross-build and import audit passed, including checks for the `NtCreateFile`, `NtWriteFile`, and `NtClose` imports. No downloadable artifact is published, and no console run is requested. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md).
+The standalone diagnostic writes to the USB mass-storage root through native kernel file APIs. A separate DashLaunch startup diagnostic is being built to inspect XAM's live export table before title launch and write a summary to the same log. Neither diagnostic patches XAM, and neither is approved for console use. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md) and [plugin scaffold](docs/PLUGIN_SCAFFOLD.md).
 
 ## Safety and scope
 
