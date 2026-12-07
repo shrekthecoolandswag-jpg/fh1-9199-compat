@@ -53,7 +53,8 @@ An earlier diagnostic revision included a call to the candidate
 `MmQueryAddressProtect` export. That call was removed because its identity is
 not independently verified for retail 9199. The current source only reads
 loader metadata, export-table headers, and import-slot values; it does not
-query or change page protections. Current-source cross-compilation is tracked
-by the repository's latest GitHub Actions workflow. Builds remain inside CI;
+query or change page protections. Current-source cross-compilation passed in
+[workflow 47821048926](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47821048926).
+Builds remain inside CI;
 no downloadable artifact is published. Host build evidence is not console
 validation or proof of compatibility.
