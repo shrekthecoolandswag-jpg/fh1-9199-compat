@@ -235,3 +235,24 @@ The internal `XexpLoadImage` path is now the leading research candidate, not
 an approved hook. Safe chaining with DashLaunch's existing hook, exact 9199
 pre-resolution timing, and export-table stability remain unproven. No hook
 code or patch bytes were added; installer remains disabled.
+
+
+## Loader-path coverage and safe-chain review
+
+A follow-up review of DashLaunch's public `XexpLoadImage` hook and
+`hookFunctionStart` implementation is recorded in
+[`PREIMPORT_LOADER_HOOK_RESEARCH.md`](PREIMPORT_LOADER_HOOK_RESEARCH.md).
+
+The two FH1 facade modules are documented as separately loaded images, and
+the audited main executable imports `XexLoadImage`; this supports a likely
+shared `XexpLoadImage` path. The exact target-9199 call chain for each image,
+especially the initial `default.xex` path, is not yet proven. DashLaunch's
+hook replaces the loader entry with a single-owner detour and keeps its
+original trampoline private. No public callback/chain interface was found in
+the reviewed code, so a second plugin detour is explicitly rejected.
+
+The next safe implementation prerequisite is either a cooperative callback
+inside the existing DashLaunch hook or independent proof of a separate
+pre-import extension point. The current xadapter plugin and launch.ini remain
+untouched. No console test, hook code, or patch bytes were added. Installer
+activation remains disabled and the retail-identity allowlist remains empty.
