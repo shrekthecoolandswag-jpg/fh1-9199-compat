@@ -228,6 +228,43 @@ static void test_export_table_pointer_redirect(void) {
         FH1_EXPORT_PATCH_INVALID_ARGUMENT);
 }
 
+
+static void test_kernel_table_extension_to_855(void) {
+    enum { SOURCE_SIZE = 0xCA0, EXTENDED_SIZE = 0xD88 };
+    uint8_t source[SOURCE_SIZE];
+    uint8_t source_copy[SOURCE_SIZE];
+    uint8_t extended[EXTENDED_SIZE];
+    FH1_SHIM_EXPORT exports[] = {
+        {781, 0x90003000}, /* existing empty kernel slot */
+        {799, 0x90001000}, /* first out-of-range FH1 kernel import */
+        {855, 0x90002000}, /* highest FH1 kernel import */
+    };
+    FH1_SHIM_INSTALL_REPORT report = {0, 0, 0, 0};
+
+    memset(source, 0, sizeof(source));
+    put32(source + 0x00, 0x48000000);
+    put32(source + 0x04, 0x00485645);
+    put32(source + 0x08, 0x48000000);
+    put32(source + 0x20, 0x00008000);
+    put32(source + 0x24, 797);
+    put32(source + 0x28, 1);
+    put32(source + 0x2C, 0x00001000);
+    memcpy(source_copy, source, sizeof(source));
+    memset(extended, 0xA5, sizeof(extended));
+
+    assert(FH1BuildExtendedXexExportTable(
+        source, sizeof(source), extended, sizeof(extended),
+        0x80000000, 855, exports, 3, &report) == FH1_EXPORT_PATCH_OK);
+    assert(memcmp(source, source_copy, sizeof(source)) == 0);
+    assert(get32(extended + 0x24) == 855);
+    assert(get32(extended + 0x2C) == 0x00001000);
+    assert(get32(extended + 0x2C + (781 - 1) * 4) == 0x10003000);
+    assert(get32(extended + 0x2C + (799 - 1) * 4) == 0x10001000);
+    assert(get32(extended + 0x2C + (855 - 1) * 4) == 0x10002000);
+    assert(report.installed == 3 && report.already_present == 0);
+    assert(report.rejected == 0);
+}
+
 int main(void) {
     test_xex_header_locator();
     test_loaded_module_bounds();
@@ -235,6 +272,7 @@ int main(void) {
     test_batch_installer();
     test_extended_export_table_builder();
     test_export_table_pointer_redirect();
+    test_kernel_table_extension_to_855();
     uint8_t table[0x38];
     uint32_t previous = 0xFFFFFFFF;
 
