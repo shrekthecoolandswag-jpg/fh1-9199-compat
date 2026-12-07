@@ -8,17 +8,17 @@ entry bridge and DLL module flags.
 On process attach, the module:
 
 1. calls XexGetModuleHandle for xam.xex;
-2. uses the host-tested loader-entry helper to read the XAM image base, image
-   size, and XEX header pointer;
+2. parses the pinned 32-bit LDR_DATA_TABLE_ENTRY offsets to read the XAM image
+   base, image size, and XEX header pointer;
 3. validates the live XAM export-table address and bounds;
 4. reads the export-table image base, base ordinal, slot count, and empty-slot
    count;
 5. writes a short diagnostic summary to the USB log path through the native
    first mass-storage device path, then closes the file.
 
-The startup plugin truncates the log at boot. The standalone export probe uses
-append mode, so its later output can follow the startup summary in the same
-file. The intended user-visible location is Usb:\\fh1_9199_probe.log; the
+The startup plugin truncates the log at boot using the pinned Xbox kernel
+file APIs. The standalone export probe uses append mode, so its later output
+can follow the startup summary in the same file. The intended user-visible location is Usb:\\fh1_9199_probe.log; the
 exact mapping of \\Device\\Mass0 to the console's Usb: alias has not been
 verified on the user's setup.
 
