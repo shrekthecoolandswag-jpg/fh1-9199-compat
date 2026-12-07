@@ -4,9 +4,9 @@ Build and tooling rows may pass in CI. Console-behaviour rows are not marked pas
 
 | Stage | Expected evidence | Status |
 |---|---|---|
-| XEX metadata extraction | Three module reports, hashes and versions | Tool ready; exact disc modules not available in this environment |
-| Import ordinal extraction | Complete per-module ordinal manifest | Tool + synthetic CI tests ready; exact disc revision not audited |
-| Exact probe-header generation | Validate FH1 title ID, all three modules, and produce kernel/XAM ordinal arrays | Generator tests pass in CI; exact disc report not available here |
+| XEX metadata extraction | Three module reports, hashes and versions | Tool ready; supplied local module hashes recorded, physical disc revision not independently matched |
+| Import ordinal extraction | Complete per-module ordinal manifest | Manifest generated from supplied local modules; physical disc revision not independently matched |
+| Exact probe-header generation | Validate FH1 title ID, all three modules, and produce kernel/XAM ordinal arrays | Generator tests pass in CI; committed manifest is exact for the three supplied files only |
 | Probe XEX build | Reproducible standalone title XEX | Passed in CI; SHA-256 `143d9cd0791502b3040cbc016701aca587c1e66fb2e5864b6bacd50b73585dc1` |
 | Import-audit parser self-test | Decode a real generated XEX record stream | Passed against probe XEX; 4 imports decoded |
 | FH1 shim host tests | NUI/XStudio no-device, XAM message dispatch, and source-matched voice no-device semantics | Passed in CI |
