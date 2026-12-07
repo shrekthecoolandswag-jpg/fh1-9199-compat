@@ -1,5 +1,9 @@
 name: Cross-compile FH1 compatibility framework
 
+concurrency:
+  group: fh1-9199-framework-build
+  cancel-in-progress: true
+
 on:
   push:
     branches:
