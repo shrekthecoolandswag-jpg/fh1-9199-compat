@@ -98,3 +98,33 @@ Not established:
   https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xboxkrnl/xboxkrnl_table.inc
 - Xenia XAM ordinal table:
   https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xam/xam_table.inc
+
+
+## Candidate cross-check against the reconstructed 9199 XAM slots
+
+The separate FH1 import audit and reconstructed 2.0.9199.0 XAM inventory allow a
+useful *ordinal-level* comparison for the candidates above. The following
+candidate ordinals are among the audited FH1 XAM imports:
+
+| Candidate API name (public map) | Ordinal | Reconstructed 9199 slot | Current interpretation |
+|---|---:|---|---|
+| `XamXStudioRequest` | `0x0686` | Empty | Candidate missing import; speech polling path is documented |
+| `XamVoiceIsActiveProcess` | `0x0497` | Empty | Candidate missing import; speech-facade path is documented |
+| `XamNuiGetDeviceStatus` | `0x0885` | Empty | Candidate missing import; FH1 NUI query path is documented |
+| `XamVoiceGetMicArrayStatus` | `0x0318` | Empty | Candidate missing import; microphone path is documented |
+| `XamVoiceCreate` | `0x030C` | Populated | Slot exists, but retail-9199 identity and ABI are not proven |
+| `XamVoiceHeadsetPresent` | `0x030D` | Populated | Slot exists, but retail-9199 identity and ABI are not proven |
+| `XamVoiceSubmitPacket` | `0x030E` | Populated | Slot exists, but retail-9199 identity and ABI are not proven |
+| `XamVoiceClose` | `0x030F` | Populated | Slot exists, but retail-9199 identity and ABI are not proven |
+
+Important: "populated" means only that the reconstructed export table has a
+nonzero slot at that ordinal. It does not validate the API name, function
+signature, calling convention, or behavior. Likewise, an empty slot plus a
+public-source API-name mapping is strong prioritization evidence, not proof
+that the retail 9199 loader expects that same API at that ordinal.
+
+This comparison narrows the next semantic review: first resolve the four
+empty-slot speech/NUI candidates, then verify the four populated voice slots
+before considering any wrapper. The NUI status return-register discrepancy
+and microphone-array no-device contract remain unresolved. No shim registry
+or installer gate should be enabled from this table alone.
