@@ -13,6 +13,9 @@ class UsbLogSourceTests(unittest.TestCase):
         self.assertIn("NtWriteFile(", source)
         self.assertIn("NtClose(", source)
         self.assertIn("FILE_OVERWRITE_IF", source)
+        self.assertIn("FILE_OPEN_IF", source)
+        self.assertIn("end_of_file.QuadPart = -1", source)
+        self.assertIn("FH1UsbLogOpenAppend", source)
         self.assertIn("FILE_SYNCHRONOUS_IO_NONALERT", source)
         self.assertIn("FILE_NON_DIRECTORY_FILE", source)
 
