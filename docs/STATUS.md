@@ -322,3 +322,29 @@ The new facade-source note is commit
 its CI result is not yet known. Main executable initial-launch routing and
 retail 9199 import-binding internals remain unresolved. Installer gate remains
 closed; no console action is requested.
+
+
+## Probe artifact safety cleanup
+
+The probe build workflow no longer packages the generated 48-byte XeBuild
+loader patch-record fragment. Those records contain fixed-address kernel
+patch candidates that are not a recovered resident-plugin hook and are not an
+approved installation artifact. The probe artifact is now limited to the
+standalone diagnostic XEX and its parser self-audit. The runtime-probe notes
+also clarify that the old probe design is not a request to repeat the previous
+console attempts.
+
+Static CI completed successfully for the preceding facade-source commit
+[`4a2c6fa`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/4a2c6fa12acb683b0459e221e3e8886f4de51df8)
+(workflow [47731613504](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47731613504))
+and the follow-up evidence-ledger commit
+[`eaf2a1c`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/eaf2a1c866c94c9512fbfda3611311f46c2fab94)
+(workflow [47731639599](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47731639599)).
+Both workflows run repository/static checks only.
+
+The artifact cleanup is committed in
+[`929c042`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/929c04239d44cce248ece7ac590a362d5bce9a83)
+and
+[`8827b3a`](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/commit/8827b3a95fe7f08a944cf73d840736c7e98a80aa).
+The installer activation gate and empty per-ordinal allowlist remain
+unchanged. No console action is requested.
