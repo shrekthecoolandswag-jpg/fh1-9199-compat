@@ -1,6 +1,20 @@
-# Retail 9199 runtime export probe
+# Legacy retail 9199 export-probe design (not for console use)
 
-## Purpose
+## Status and safety boundary
+
+This document describes a legacy diagnostic implementation. Its current C
+source reports through XAM notifications and DbgPrint; that is not the
+requested USB-file logging design. It is not a user-ready probe and must not
+be run on the console. Previous attempts ended in a DashLaunch fatal/black
+screen and a console power-off; those attempts must not be repeated.
+
+The requested log destination is Usb:\\fh1_9199_probe.log. No safe, verified
+USB file-I/O implementation or target validation exists yet. The probe must
+be redesigned around a verified file-I/O contract and host-tested before it
+can be considered as a candidate artifact. This documentation does not ask
+for a console run.
+
+## Legacy implementation scope
 
 `probe/retail9199_export_probe.c` builds as a standalone Xbox 360 title. It
 looks up the loaded `xboxkrnl.exe` and `xam.xex` modules and inspects their
@@ -45,24 +59,18 @@ the candidate API names remain provisional until matched to a correct-build
 import manifest and export map. See [FH1 import candidates](FH1_IMPORT_CANDIDATES.md)
 and [export-table implementation limits](EXPORT_OVERLAY.md).
 
-## Build
+## Host build status
 
-GitHub Actions workflow: [Build retail 9199 export probe](../.github/workflows/build-probe.yml).
+The GitHub Actions workflow builds this legacy diagnostic XEX and runs a
+parser self-audit on the generated file. This proves only that the current
+source compiles and its own import records parse. It does not validate USB
+logging, safe console execution, retail import resolution, or FH1 compatibility.
+The artifact is not a user deliverable and must not be run on the console.
 
-The workflow uses a pinned Xenon Forge Xbox 360 toolchain and emits
-`fh1_9199_export_probe.xex`. It then runs the import-audit tool against the
-generated probe XEX, checks IAT/thunk record consistency, 
+The local import-audit and candidate-header generator remain research tools;
+their output is not an instruction to run this legacy probe.
 
-For an exact local FH1 import manifest, run `tools/xex_import_audit.py` on the
-three local modules, then run `tools/generate_probe_imports.py` on its JSON
-report to replace `probe/fh1_import_candidates.h`. That generated header marks
-the probe as an exact import manifest and causes it to check every unique
-kernel/XAM ordinal imported by those audited modules. The generator rejects
-unknown import libraries and malformed records instead of dropping them.
-The XEX files stay on the local machine; only the generated ordinal header is
-needed for a custom probe build.
-
-## Latest verified build
+## Historical build record
 
 - [Successful GitHub Actions run](https://github.com/shrekthecoolandswag-jpg/fh1-9199-compat/actions/runs/47698952224)
 - Artifact ID: `16008486104` (`fh1-9199-compat-pretest`, expires 2027-03-06)
@@ -71,12 +79,14 @@ needed for a custom probe build.
 
 The artifact contains the probe XEX and the audit JSON for that diagnostic probe title. The audit JSON is a build self-test; it is **not** FH1's import manifest. The committed probe header remains provisional until generated from the three local FH1 modules.
 
-## Run and interpret
+## Console use
 
-This document records the probe's original design, not an instruction to run it. Prior attempts did not produce a usable capture, and further console runs are not part of the current validation plan.
+Do not run this legacy probe. Prior attempts did not produce a usable capture,
+and further console runs are not part of the current validation plan.
 
-Notifications use XAM ordinal 656 (`XNotifyQueueUI`). If that resolver lookup
-fails, the title exits with a debug message instead of presenting the report.
+The legacy implementation uses XAM notification ordinal 656 (`XNotifyQueueUI`)
+and DbgPrint. These output mechanisms do not meet the requested USB-log
+requirement.
 
 Example output format (illustrative only):
 
