@@ -18,7 +18,7 @@ class PluginStartupSourceTests(unittest.TestCase):
         self.assertIn("read_be32", source)
         self.assertIn("XEX_EXPORT_MAGIC_0", source)
         self.assertIn("XEX_SECURITY_EXPORT_TABLE_OFFSET", source)
-        self.assertIn("FH1_XAM_UNAVAILABLE_ORDINALS: [u16; 32]", source)
+        self.assertIn("FH1_XAM_PROVISIONAL_ORDINALS: [u16; 32]", source)
         self.assertIn("log_import_ordinal_state", source)
         self.assertNotIn("MmQueryAddressProtect", source)
         self.assertNotIn("MmSetAddressProtect", source)
@@ -37,11 +37,11 @@ class PluginStartupSourceTests(unittest.TestCase):
         self.assertIn("FH1GetStartupLogOpenFailures", source)
 
 
-    def test_xam_unavailable_import_list_matches_9199_inventory(self):
+    def test_xam_provisional_import_list_matches_inventory(self):
         source = (ROOT / "plugin" / "src" / "main.rs").read_text(
             encoding="utf-8"
         )
-        array_body = source.split("FH1_XAM_UNAVAILABLE_ORDINALS", 1)[1]
+        array_body = source.split("FH1_XAM_PROVISIONAL_ORDINALS", 1)[1]
         array_body = array_body.split("= [", 1)[1].split("];", 1)[0]
         ordinals = [int(value) for value in re.findall(r"\d+", array_body)]
         inventory = json.loads(
@@ -49,7 +49,9 @@ class PluginStartupSourceTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
-        xam = inventory["inventories"]["xam"]["unavailable_fh1_import_ordinals"]
+        xam_data = inventory["inventories"]["xam"]
+        self.assertEqual(xam_data["inventory_status"], "provisional_unverified")
+        xam = xam_data["unavailable_fh1_import_ordinals"]
         expected = sorted(xam["empty"] + xam["outside_table"])
         self.assertEqual(ordinals, expected)
         self.assertEqual(len(set(ordinals)), 32)
