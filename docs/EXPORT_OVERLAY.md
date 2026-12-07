@@ -1,13 +1,12 @@
-# XEX export-table inspection and slot overlay
+# XEX export-table inspection and resident overlay prototype
 
-## Purpose
+## Export-table format
 
 The XEX2 security-information block contains a virtual address for the module's
 export table. Given a loaded XEX header base, FH1GetXexExportTableAddress
-validates the XEX2 header and security-info size, then reads that export-table
-address. FH1GetXexExportTableInfo validates the three-word export-table
-signature and reports the image base, first ordinal, slot count, and zero-slot
-count.
+validates the XEX2 header and security-info size, then reads that address.
+FH1GetXexExportTableInfo validates the three-word export-table signature and
+reports the image base, first ordinal, slot count, and zero-slot count.
 
 Xenia's XEX loader source reads the table's imagebaseaddr, count, base, and
 ordOffset[] fields, subtracts base from the requested ordinal, bounds-checks
@@ -15,45 +14,80 @@ the resulting index, then reconstructs the target as:
 
     target = ordOffset[index] + (imagebaseaddr << 16)
 
-The repository provides two narrowly scoped table-edit helpers:
+This is a reference implementation, not proof of retail-9199 loader behavior.
 
-- `FH1PatchEmptyXexExportSlot` fills an existing zero slot after validating the
-table signature, image-base encoding, ordinal range, table size, and zero
-state.
+## Available host-tested helpers
+
+- `FH1PatchEmptyXexExportSlot` fills an existing zero slot.
 - `FH1ReplaceXexExportSlot` replaces an occupied slot and returns its previous
-relative offset so a future wrapper can chain to the original implementation.
+  relative offset.
+- `FH1BuildExtendedXexExportTable` copies an existing table into a separate
+  caller-owned buffer, increases its slot count if requested, zero-fills the
+  new range, and installs only explicitly supplied wrapper addresses. The
+  source table remains unchanged, and the source/destination buffers must not
+  overlap.
+- `FH1RedirectXexExportTablePointer` updates the XEX security-info pointer only
+  when it still equals an expected old value. It does not change page
+  protection or validate that the retail loader accepts an external table.
 
-Both write the relative target offset using explicit big-endian byte operations.
-Neither helper changes memory protection or installs itself into a live module.
+The extended builder is intended to prototype a resident copy-and-redirect
+overlay. The reconstructed kernel table has 797 slots, while the highest FH1
+kernel import ordinal is 855. A copied kernel table would therefore need at
+least 855 slots (base ordinal 1) to represent every imported ordinal. The 32
+unavailable FH1 XAM imports are already within the reconstructed XAM table's
+range; the six unavailable kernel imports in range could also be represented
+by ordinary empty-slot fills.
 
-The helpers have host unit tests covering empty-slot insertion, occupied-slot
-replacement, out-of-range ordinals, invalid table bounds, and malformed
-headers. The standalone Xbox 360 probe also exercises the empty-slot writer
-against a synthetic in-memory table; it does not modify the live XAM module.
+## Proposed resident copy-and-redirect design
+
+A DashLaunch startup module could, in principle:
+
+1. read and validate the current kernel/XAM export tables;
+2. copy each table into suitably aligned storage owned by the resident module;
+3. extend the kernel copy to cover ordinal 855 and preserve all existing slots;
+4. populate only verified missing-import wrappers;
+5. temporarily make the relevant XEX security-info pointer field writable;
+6. redirect the module's export-table pointer to the resident copy; and
+7. restore the original page protection.
+
+This design could represent the 16 kernel imports currently outside the
+reconstructed table range without a second loader detour. It is only a design
+hypothesis. Several critical conditions remain unproven:
+
+- the retail 9199 resolver must follow the updated security-info pointer after
+  the module has loaded;
+- it must accept an export-table pointer outside the module's own image;
+- the security-info pointer field must be safely writable and restorable;
+- the resident module's table and wrapper code must remain mapped for the
+  lifetime of every importing title;
+- all wrapper identities, ABIs, and behavior must be independently verified.
+
+The current read-only startup plugin does not build or redirect these tables.
+The installer gate remains disabled, and no live export table is modified.
 
 ## Important limits
 
-This is a low-level building block, not an installed compatibility layer.
-
-It does not:
-- locate the loaded XEX header base from a module entry (the caller supplies it);
-- add ordinals beyond the table's existing range;
-- locate or patch a real XAM table automatically;
-- preserve wrapper chains or synchronize concurrent callers;
-- change the export table's module ID or version;
+These helpers are building blocks, not an installed compatibility layer. They
+do not:
+- locate and patch a real kernel/XAM table automatically;
+- establish that a zero slot is safe to repurpose;
+- prove that retail 9199 uses the same lookup sequence as Xenia;
+- prove that retail 9199 accepts a table pointer outside the module image;
 - change memory protection for a live system module;
-- change memory protection for a live system module;
-- install a hook before the title's imports are resolved;
-- establish that a zero slot exists for any FH1-required ordinal;
-- prove that retail 9199 uses precisely the same code path as the reference
-  XEX loader implementation.
+- synchronize concurrent import lookups;
+- preserve wrapper chains unless the caller explicitly builds them;
+- provide missing API implementations or verified calling conventions.
 
-The runtime probe checks that the export-table pointer and its declared slots
-fall inside the loaded module image before reading them. The slot writer itself
-requires a writable mapped buffer and must only be used before the loader
-resolves the importing title's ordinal. A zero slot is treated as a placeholder
-only by this helper; its meaning must be confirmed against the target module
-and loader before patching a real table.
+The read-only runtime diagnostic currently insists that an export-table pointer
+and its declared slots lie inside the loaded module image. That is a deliberate
+safety boundary for inspection; it is not evidence that the retail loader
+requires the same bound. A future redirected-table verifier would need a
+separate, explicit bounds contract for the resident buffer.
+
+Host unit tests cover synthetic table copying, extension, pointer redirection,
+empty-slot insertion, occupied-slot replacement, out-of-range ordinals,
+invalid bounds, and malformed headers. These tests do not establish console
+runtime safety. No console test is requested or planned.
 
 ## Source
 
