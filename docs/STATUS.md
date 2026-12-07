@@ -62,7 +62,7 @@ The 22 unavailable kernel ordinals comprise six empty slots
 (799, 800, 801, 802, 803, 804, 818, 820, 821, 844, 845, 848, 849, 851,
 853, 855).
 
-## Preferred integration research: pre-title XAM export overlay
+## Preferred integration research: pre-title kernel/XAM export-table overlay
 
 Pinned public DashLaunch source indicates its startup code calls XAM APIs
 before loading configured plugins. Its first-run path loads those plugins
@@ -70,8 +70,11 @@ before calling the saved original loader for the dashboard. This makes a
 resident plugin's process-attach routine a plausible place to prepare the
 already-loaded XAM export table before FH1 is later launched.
 
-This is now the preferred integration route. It may avoid a second detour on
-DashLaunch's private XexpLoadImage hook. It is not yet proven that:
+This is now the preferred integration route for the 32 missing XAM imports
+and six in-range missing kernel imports. It may avoid a second detour on
+DashLaunch's private XexpLoadImage hook. The other 16 kernel imports are
+outside the reconstructed export-table range and cannot be handled by the
+current bounded slot writer. It is not yet proven that:
 - the installed DashLaunch binary matches the reviewed source ordering;
 - the live XAM export table can be safely made writable;
 - the plugin's wrapper code can remain resident and be represented by a valid
@@ -79,7 +82,7 @@ DashLaunch's private XexpLoadImage hook. It is not yet proven that:
 - an additional resident module can be loaded while preserving the existing
   adapter plugin and launch.ini.
 
-No XAM export slots are currently written. No second loader detour is planned.
+No kernel or XAM export slots are currently written. No second loader detour is planned.
 See docs/PREIMPORT_LOADER_HOOK_RESEARCH.md.
 
 ## Read-only diagnostics
@@ -133,8 +136,9 @@ or FH1 compatibility.
 1. Confirm the supplied module hashes match the user's disc revision.
 2. Resolve the identities and ABIs for all imports that are absent from the
    reconstructed 9199 exports; determine which are actually reached by FH1.
-3. Prove the live XAM export-table page protection and a safe write/restore
-   method using verified 9199 APIs.
+3. Prove live kernel/XAM export-table access and page protection, a safe
+   write/restore method using verified 9199 APIs, and a resolution strategy
+   for the 16 out-of-range kernel imports.
 4. Prove the resident plugin's lifetime and a loading method compatible with
    the requirement to leave the existing adapter plugin and launch.ini
    unchanged.
