@@ -1,6 +1,6 @@
 {
   "format": "fh1-9199-9199-import-availability-v1",
-  "evidence_scope": "Ordinal-slot availability only. This does not prove export names, signatures, calling conventions, or behavior.",
+  "evidence_scope": "Ordinal-slot availability only. This does not prove export names, signatures, calling conventions, or behavior. The XAM inventory is provisional and is not approved as an exact 9199 availability map.",
   "fh1_manifest": "data/fh1_import_manifest.json",
   "fh1_unique_import_ordinals": {
     "xboxkrnl": 239,
@@ -41,7 +41,8 @@
           853,
           855
         ]
-      }
+      },
+      "inventory_status": "offline_source_hash_recorded"
     },
     "xam": {
       "source_sha256": "e494d428d2e4246a2cf4790b3ff5a331685dffec5dfa30465fb5a5e062fa904f",
@@ -86,7 +87,9 @@
           2269
         ],
         "outside_table": []
-      }
+      },
+      "inventory_status": "provisional_unverified",
+      "provenance_note": "The recorded source SHA-256 has no committed derivation tying it to the supplied base XAM XEX (SHA-256 b735585475af402b96f3617322d64444ddecd841352cbaafa32da647c40871f4). The supplied XEX declares normal encryption and LZX compression, but the tested first-block decryption did not match the header SHA-1. The repository's LZX framing matches Xenia's reference, which hashes the full decrypted block including its 24-byte descriptor. Until the source image and decoding are reproduced, the 32 reported XAM absences are provisional and must not drive installer decisions."
     }
   },
   "diagnostic_support_candidates": [
