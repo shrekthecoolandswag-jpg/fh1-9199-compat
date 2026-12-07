@@ -45,7 +45,7 @@ python3 tools/xex_import_audit.py \
   --output fh1-imports.json
 ```
 
-The audit and header generator read local files only; they do not upload or modify the game files. The generated header replaces the provisional ordinal candidates with the exact imports from the audited modules. Commit that header and run the independent probe-build workflow to cross-compile an exact-import diagnostic. The workflow no longer publishes a downloadable XEX and does not request a console run. Unknown import libraries or malformed IAT/thunk records cause generation to fail rather than being silently omitted. See [the audit method](docs/IMPORT_AUDIT.md) and [runtime probe notes](docs/RUNTIME_PROBE.md).
+The audit and header generator read local files only; they do not upload or modify the game files. The committed header is generated from data/fh1_import_manifest.json and checks all exact imported ordinals from the three supplied modules. If the user's disc files differ, regenerate the manifest/header from those local files, then run the independent probe-build workflow. The workflow no longer publishes a downloadable XEX and does not request a console run. Unknown import libraries or malformed IAT/thunk records cause generation to fail rather than being silently omitted. See [the audit method](docs/IMPORT_AUDIT.md) and [runtime probe notes](docs/RUNTIME_PROBE.md).
 
 ## Compatibility design
 
@@ -53,7 +53,7 @@ The project intentionally does not globally spoof the kernel version. See [the c
 
 ## Diagnostic status
 
-The standalone diagnostic writes to the USB mass-storage root through native kernel file APIs. A separate DashLaunch startup diagnostic now cross-compiles successfully; it reads both kernel and XAM loader entries/export tables before title launch, checks all 54 unavailable FH1 import ordinals, and writes the results to the same log. Neither diagnostic patches XAM, and neither is approved for console use. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md) and [plugin scaffold](docs/PLUGIN_SCAFFOLD.md).
+The standalone diagnostic writes to the USB mass-storage root through native kernel file APIs. A separate DashLaunch startup diagnostic now cross-compiles successfully; it reads both kernel and XAM loader entries/export tables before title launch, checks all 54 unavailable FH1 import ordinals, and writes the results to the same log. Neither diagnostic patches kernel or XAM exports, and neither is approved for console use. The `Mass0` device-to-`Usb:` alias mapping remains unverified. See [runtime-probe status](docs/RUNTIME_PROBE.md) and [plugin scaffold](docs/PLUGIN_SCAFFOLD.md).
 
 ## Safety and scope
 
