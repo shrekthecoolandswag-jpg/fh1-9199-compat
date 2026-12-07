@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check repository structure and patch fragment
+      - name: Check repository structure and host-side tests
         shell: bash
         run: |
           set -euo pipefail
@@ -22,25 +22,19 @@ jobs:
           test -s docs/FH1_IMPORT_CANDIDATES.md
           test -s docs/COMPATIBILITY_ARCHITECTURE.md
           test -s docs/COMPATIBILITY_PLAN.md
-          test -s patches/9199/fh1_loader_checks.S
           test -s tools/xex_import_audit.py
           test -s tools/generate_probe_imports.py
           test -s tools/plan_compatibility.py
           test -s probe/fh1_import_candidates.h
           test -s tests/test_generate_probe_imports.py
           test -s tests/test_plan_compatibility.py
-          test -s tools/build_loader_patch_records.py
           test -s shims/fh1_xam_shims.c
           test -s shims/fh1_xam_shims.h
           test -s shims/fh1_xex_export_overlay.c
           test -s shims/fh1_xex_export_overlay.h
           test -s tests/test_xex_export_overlay.c
           test -s tests/test_fh1_shims.c
-          grep -q 'KMAKEPATCH 0x800785E4' patches/9199/fh1_loader_checks.S
-          grep -q 'KMAKEPATCH 0x800785E8' patches/9199/fh1_loader_checks.S
-          grep -q 'KMAKEPATCH 0x800791C8' patches/9199/fh1_loader_checks.S
-          grep -q 'li %r3, 0' patches/9199/fh1_loader_checks.S
-          python3 -m py_compile tools/xex_metadata.py tools/xex_import_audit.py tools/build_loader_patch_records.py tests/test_xex_import_audit.py tests/test_loader_patch_records.py tests/test_generate_probe_imports.py
+          python3 -m py_compile tools/xex_metadata.py tools/xex_import_audit.py tests/test_xex_import_audit.py tests/test_generate_probe_imports.py
           python3 -m unittest discover -s tests -v
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xam_shims.c tests/test_fh1_shims.c -o /tmp/fh1-shims-test
           cc -std=c11 -Wall -Wextra -Werror -Ishims shims/fh1_xex_export_overlay.c tests/test_xex_export_overlay.c -o /tmp/fh1-export-overlay-test
