@@ -104,5 +104,24 @@ jobs:
           assert module["import_count"] > 0, "probe XEX has no decoded imports"
           assert module["all_record_types_valid"], "unexpected IAT/thunk record types"
           assert module["all_iat_thunk_ordinals_match"], "IAT/thunk ordinal mismatch"
+          kernel_libraries = [
+              lib for lib in module["libraries"]
+              if (lib.get("name") or "").lower() in {"xboxkrnl", "xboxkrnl.exe"}
+          ]
+          assert kernel_libraries, "probe has no xboxkrnl import library"
+          kernel_ordinals = {
+              item["ordinal"]
+              for lib in kernel_libraries
+              for item in lib["imports"]
+              if item.get("iat_address") is not None
+          }
+          required_file_io = {0x00CF, 0x00D2, 0x00FF}
+          assert required_file_io <= kernel_ordinals, (
+              "USB logger kernel imports missing: "
+              + ", ".join(f"0x{x:04X}" for x in sorted(required_file_io - kernel_ordinals))
+          )
           print("Probe import audit self-test passed:", module["import_count"], "imports")
+          print("USB logger imports verified:", ", ".join(
+              f"0x{x:04X}" for x in sorted(required_file_io)
+          ))
           PY
