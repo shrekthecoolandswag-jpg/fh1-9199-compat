@@ -7,16 +7,15 @@ entry bridge and DLL module flags.
 
 On process attach, the module:
 
-1. calls XexGetModuleHandle for xam.xex;
-2. parses the pinned 32-bit LDR_DATA_TABLE_ENTRY offsets to read the XAM image
-   base, image size, and XEX header pointer;
-3. validates the live XAM export-table address and bounds;
-4. reads the export-table image base, base ordinal, slot count, and empty-slot
-   count;
-5. checks the live slot state of all 32 XAM ordinals that the exact FH1 import
-   audit found empty or outside the reconstructed 9199 XAM table;
-6. writes the export-table summary and per-ordinal states to the USB log path
-   through the native first mass-storage device path, then closes the file.
+1. calls XexGetModuleHandle for xboxkrnl.exe and xam.xex;
+2. parses the pinned 32-bit LDR_DATA_TABLE_ENTRY offsets to read each module's
+   image base, image size, and XEX header pointer;
+3. validates each live export-table address, signature, and bounds;
+4. reads each table's base ordinal, slot count, and empty-slot count;
+5. checks all 22 unavailable FH1 kernel import ordinals and all 32 unavailable
+   FH1 XAM import ordinals against the live slot tables;
+6. writes both table summaries and all 54 per-ordinal states to the USB log
+   path through the native first mass-storage device path, then closes the file.
 
 The startup plugin truncates the log at boot using the pinned Xbox kernel
 file APIs. The standalone export probe uses append mode, so its later output
@@ -26,8 +25,8 @@ verified on the user's setup.
 
 ## Deliberate limits
 
-- It reads XAM metadata and import-slot values only; it does not change export
-  slots or page protections.
+- It reads kernel/XAM metadata and import-slot values only; it does not change
+  export slots or page protections.
 - It does not patch kernel code, title imports, or game files.
 - It does not install compatibility shims.
 - It does not alter launch.ini or the existing adapter plugin.
@@ -35,8 +34,9 @@ verified on the user's setup.
   and must not be installed as one.
 
 The pre-title XAM export-overlay route remains research-only. The startup
-log can confirm whether the live XAM table agrees with the offline slot
-inventory, but it cannot prove the identity or ABI of occupied exports. Live table
+log can compare the live kernel/XAM slot availability against the offline
+inventory, but it cannot prove the identity or ABI of occupied exports. The
+22 missing kernel imports also need a separately verified resolution path. Live table
 access is being validated by source and host build evidence, but no export
 write is approved until the table protection, wrapper residency, exact
 retail-9199 API identities, and ABI contracts are proven. No console test is
