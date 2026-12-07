@@ -139,6 +139,7 @@ static void test_extended_export_table_builder(void) {
     uint8_t source_copy[0x38];
     uint8_t destination[0x40];
     uint8_t second_destination[0x40];
+    uint8_t overlap_buffer[0x40];
     FH1_SHIM_EXPORT exports[] = {
         {0x01F5, 0x90001000}, /* existing empty slot */
         {0x01F8, 0x90002000}, /* newly extended slot */
@@ -191,8 +192,9 @@ static void test_extended_export_table_builder(void) {
     assert(FH1BuildExtendedXexExportTable(
         source, sizeof(source), second_destination, 0x3F,
         0x82000000, 5, exports, 2, NULL) == FH1_EXPORT_PATCH_TABLE_TOO_SMALL);
+    make_table(overlap_buffer, sizeof(overlap_buffer));
     assert(FH1BuildExtendedXexExportTable(
-        source, sizeof(source), source, sizeof(source),
+        overlap_buffer, sizeof(source), overlap_buffer, sizeof(overlap_buffer),
         0x82000000, 5, exports, 2, NULL) == FH1_EXPORT_PATCH_INVALID_ARGUMENT);
 }
 
