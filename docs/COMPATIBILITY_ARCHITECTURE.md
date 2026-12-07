@@ -40,13 +40,18 @@ A runtime detour on the public `XexGetProcedureAddress` export is not assumed to
 intercept the loader's internal import-binding path. That must be established
 from the exact 9199 loader implementation before relying on such a hook.
 
-The possible research paths, none currently validated, are:
+The current research paths are:
 
-1. Prove the required exports already exist on 9199; then the loader-gate
-   patches may be sufficient.
-2. If a required export is absent, identify a safe pre-load point to expose a
-   compatible implementation to the loader.
-3. Implement a shim only after the exact signature, calling convention,
+1. Prove the required exports already exist on 9199; no compatibility shim is
+   needed for those imports.
+2. If an imported export is absent, prepare the XAM export table before FH1
+   loads. Public DashLaunch source indicates its configured plugins load
+   during startup while XAM is already available, making a process-attach
+   export overlay a plausible route. The installed DashLaunch build, live
+   table permissions, and plugin residency still need verification.
+3. Use a loader callback only if the startup overlay proves unavailable. Do
+   not add a second detour to DashLaunch's private XexpLoadImage hook.
+4. Implement a shim only after the exact signature, calling convention,
    structure layout, lifetime, and expected return semantics are known.
 
 A post-load IAT patch cannot solve an import failure that prevents the title
@@ -56,9 +61,11 @@ The repository now has XEX2 export-table inspection helpers and a bounded slot
 writer. Given a loaded XEX header base, they locate the export-table pointer in
 security info, validate the table signature and ordinal bounds, and can fill an
 existing zero slot with a relative target offset. They do not install themselves: the caller must locate the XEX header base,
-provide a writable table, handle memory protection, preserve wrapper chains,
-and run before the importing title is loaded. They cannot extend the table or
-install a pre-import loader hook. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
+provide a writable table, handle memory protection, ensure wrapper code remains
+resident, and run before the importing title is loaded. A DashLaunch plugin
+process-attach overlay may provide that timing without hooking the loader, but
+its live-table access and page-protection prerequisites remain unverified.
+The helpers cannot extend the table. See [EXPORT_OVERLAY.md](EXPORT_OVERLAY.md).
 
 ## Layer 3: title behaviour
 
@@ -79,8 +86,9 @@ The repository currently contains:
 - evidence and test documentation.
 
 The candidate shim functions are **not yet installed into the 9199 XAM export
- table**, and the loader import-binding hook is not implemented. Those steps
-remain dependent on the exact 9199 loader path and verified missing-import list.
+table**. The preferred startup-overlay plugin is not implemented; it remains
+dependent on proving live XAM table access/protection, plugin residency, and
+the verified missing-import list. A second loader detour is not planned.
 
 
 ## Import-library metadata: evidence boundary
