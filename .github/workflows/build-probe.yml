@@ -1,4 +1,4 @@
-name: Build retail 9199 export probe
+name: Build USB-logging retail 9199 diagnostic (host validation only)
 
 concurrency:
   group: fh1-9199-probe-build
@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p xenon-forge-template/title xenon-forge-template/shims
-          cp probe/retail9199_export_probe.c probe/fh1_import_candidates.h xenon-forge-template/title/
+          cp probe/retail9199_export_probe.c probe/usb_log.c probe/usb_log.h probe/fh1_import_candidates.h xenon-forge-template/title/
           cp shims/fh1_xam_shims.c shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.c shims/fh1_xex_export_overlay.h xenon-forge-template/shims/
           cp shims/fh1_xam_shims.h shims/fh1_xex_export_overlay.h xenon-forge-template/title/
           cat > xenon-forge-template/shims/BUCK <<'EOF'
@@ -61,7 +61,7 @@ jobs:
 
           xbox360_c_title(
               name = "fh1-9199-export-probe",
-              srcs = ["retail9199_export_probe.c"],
+              srcs = ["retail9199_export_probe.c", "usb_log.c"],
               deps = ["@xbox360//src/sdk:crt", "//shims:fh1_xam_shims"],
               manifest = "xex.toml",
           )
